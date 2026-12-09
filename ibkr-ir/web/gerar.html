@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerar relatório — IBKR para IRPF</title>
+  <meta name="description" content="Gere no seu navegador o relatório do IRPF a partir do extrato (Activity Statement) da Interactive Brokers.">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="./"><span class="brand-mark">IR</span> IBKR para IRPF</a>
+    <nav class="nav">
+      <a href="./#como-funciona" class="hide-sm">Como funciona</a>
+      <a href="./#exportar">Exportar extrato</a>
+      <a href="./#arquivos" class="hide-sm">Arquivos</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container narrow">
+  <div class="page-title">
+    <h1>Gerar relatório do IRPF</h1>
+    <p>Tudo acontece no seu navegador: o extrato não é enviado para nenhum servidor.
+    Só as cotações do dólar (PTAX) são buscadas no site do Banco Central.</p>
+  </div>
+
+  <form id="generator" novalidate>
+    <section class="card form-step">
+      <h2><span class="step-num">1</span> Extrato da IBKR (CSV)</h2>
+      <p class="hint">O <strong>Activity Statement</strong> em CSV, de 1º de janeiro a 31 de dezembro.
+      Não sabe exportar? <a href="./#exportar" target="_blank" rel="noopener">Veja o passo a passo</a>.</p>
+      <label class="dropzone" id="statement-zone">
+        <input type="file" id="statement" accept=".csv,text/csv">
+        <div class="dz-title" data-default="Clique para escolher o arquivo ou arraste aqui">Clique para escolher o arquivo ou arraste aqui</div>
+        <div class="dz-sub">Arquivo .csv exportado da IBKR</div>
+      </label>
+      <p class="status" style="margin-top:0.75rem">Só quer ver como funciona?
+        <a href="#" id="use-example">Usar um extrato de exemplo</a>.</p>
+    </section>
+
+    <section class="card form-step">
+      <h2><span class="step-num">2</span> Ano dos investimentos</h2>
+      <p class="hint">O ano do extrato (ano-calendário). Exemplo: na declaração entregue em 2026, escolha <strong>2025</strong>.
+      Preenchemos sozinhos quando você escolhe o extrato.</p>
+      <label class="field-label" for="year">Ano</label>
+      <select id="year"></select>
+      <div class="callout callout-warn" id="year-warning" hidden style="margin-top:0.75rem"></div>
+    </section>
+
+    <section class="card form-step">
+      <h2><span class="step-num">3</span> Valores do ano anterior</h2>
+      <p class="hint">O IRPF pede o valor de cada ação no fim do ano declarado <strong>e</strong> no fim do ano anterior.
+      Escolha a opção que vale para você:</p>
+      <div class="choice" role="radiogroup">
+        <label>
+          <input type="radio" name="prior" value="json">
+          <span><strong>Já usei esta ferramenta no ano passado</strong>
+          <small>Envie o arquivo <code>irpf-<span class="prev-year">ANO</span>.json</code> que você guardou.</small></span>
+        </label>
+        <label>
+          <input type="radio" name="prior" value="first">
+          <span><strong>Abri minha conta na IBKR neste ano</strong>
+          <small>Os valores do ano anterior são R$ 0,00.</small></span>
+        </label>
+        <label>
+          <input type="radio" name="prior" value="statement">
+          <span><strong>Já tinha conta, mas não tenho o arquivo .json</strong>
+          <small>Envie também o extrato do ano anterior (opcional, mas recomendado).</small></span>
+        </label>
+      </div>
+
+      <div class="prior-upload" id="prior-json-box" hidden>
+        <label class="dropzone" id="prior-json-zone">
+          <input type="file" id="prior-json" accept=".json,application/json">
+          <div class="dz-title" data-default="Escolher o arquivo irpf-ANO.json do ano passado">Escolher o arquivo irpf-ANO.json do ano passado</div>
+          <div class="dz-sub">Gerado e baixado por esta ferramenta no ano passado</div>
+        </label>
+      </div>
+
+      <div class="prior-upload" id="prior-statement-box" hidden>
+        <label class="dropzone" id="prior-statement-zone">
+          <input type="file" id="prior-statement" accept=".csv,text/csv">
+          <div class="dz-title" data-default="Escolher o extrato CSV do ano anterior (opcional)">Escolher o extrato CSV do ano anterior (opcional)</div>
+          <div class="dz-sub">Activity Statement de 1º/jan a 31/dez do ano anterior</div>
+        </label>
+        <p class="status">Sem esse extrato, a coluna do ano anterior fica zerada e você copia os valores da sua declaração passada.</p>
+      </div>
+    </section>
+
+    <div class="callout callout-danger form-error" id="form-error" role="alert"></div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary" id="submit">Gerar relatório</button>
+      <span class="status" id="status" aria-live="polite"></span>
+    </div>
+  </form>
+
+  <section class="card result" id="result" aria-live="polite">
+    <h2>Pronto! Agora baixe e guarde os arquivos</h2>
+    <p>Os arquivos <strong>não ficam salvos neste site</strong>. Baixe os dois e guarde-os junto com o extrato
+    numa pasta sua (por exemplo, <code>IRPF</code>), no computador ou no seu armazenamento em nuvem.</p>
+
+    <ol class="download-list">
+      <li class="download-item" id="dl-html-item">
+        <div class="dl-text"><strong>1. Relatório <code id="html-name">irpf-ANO.html</code></strong>
+          <span>Os valores para copiar no programa do IRPF. Abre em qualquer navegador, mesmo sem internet.</span></div>
+        <span class="done-mark">✓ Baixado</span>
+        <button type="button" class="btn btn-primary btn-small" id="dl-html">Baixar relatório</button>
+      </li>
+      <li class="download-item" id="dl-json-item">
+        <div class="dl-text"><strong>2. Arquivo <code id="json-name">irpf-ANO.json</code> <span class="tag tag-warn">importante</span></strong>
+          <span>Guarde! No ano que vem você envia este arquivo aqui para preencher os valores do ano anterior.</span></div>
+        <span class="done-mark">✓ Baixado</span>
+        <button type="button" class="btn btn-primary btn-small" id="dl-json">Baixar .json</button>
+      </li>
+    </ol>
+
+    <div id="result-notes"></div>
+
+    <div class="form-actions">
+      <button type="button" class="btn btn-secondary" id="open-tab">Abrir relatório em nova aba</button>
+      <button type="button" class="btn btn-secondary" id="restart">Gerar outro</button>
+    </div>
+
+    <iframe class="preview-frame" id="preview" title="Prévia do relatório"></iframe>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container narrow">
+    <p>Ferramenta não oficial, sem ligação com a Interactive Brokers. <strong>Não é assessoria fiscal</strong> — confira os valores com um contador.</p>
+    <p>Código aberto: <a href="https://github.com/joaovictornsv/ibkr-ir">github.com/joaovictornsv/ibkr-ir</a></p>
+  </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

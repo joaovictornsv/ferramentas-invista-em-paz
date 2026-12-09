@@ -1,0 +1,14 @@
+{
+  "name": "ibkr-ir",
+  "private": true,
+  "type": "module",
+  "description": "Relatório do IRPF a partir do Activity Statement da Interactive Brokers, gerado no navegador.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080 --directory web"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,38 @@
+name: Site
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.x"
+      - name: Unit tests
+        run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy to Quave ONE
+        uses: quaveone/quaveone-deploy-action@main
+        with:
+          env-token: ${{ secrets.QUAVEONE_ENV_TOKEN }}
+          env: "joaovictornsv-ibkr-ir-production"
+          commit-sha: ${{ github.sha }}

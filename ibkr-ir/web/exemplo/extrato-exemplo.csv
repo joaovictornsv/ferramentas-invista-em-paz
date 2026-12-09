@@ -1,0 +1,31 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2025 - December 31, 2025"
+Statement,Data,Base Currency,USD
+Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change
+Net Asset Value,Data,Cash,0,1400.12,0,1400.12,1400.12
+Net Asset Value,Data,Stock,0,750,0,750,750
+Net Asset Value,Data,Total,0,2150.12,0,2150.12,2150.12
+Change in NAV,Header,Field Name,Field Value
+Change in NAV,Data,Starting Value,0
+Change in NAV,Data,Ending Value,2150.12
+Change in NAV,Data,Change,2150.12
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,USD,AAPL,5,1,140.1,700.5,150,750,49.5,
+Cash Report,Header,Currency Summary,Currency,Total,Securities,Futures
+Cash Report,Data,Starting Cash,Base Currency Summary,0,0,0
+Cash Report,Data,Ending Cash,Base Currency Summary,1400.12,1400.12,0
+Cash Report,Data,Starting Cash,USD,0,0,0
+Cash Report,Data,Ending Cash,USD,1400.12,1400.12,0
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Exchange,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,AAPL,"2025-03-10, 09:30:00",-,10,140,140,-1400,-1,1401,0,0,O
+Trades,Data,Order,Stocks,USD,AAPL,"2025-06-16, 10:00:00",-,-5,160,160,800,-1,-700.5,98.5,0,C
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2025-05-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share (Ordinary Dividend),2.50
+Dividends,Data,Total,,,2.50
+Withholding Tax,Header,Currency,Date,Description,Amount
+Withholding Tax,Data,USD,2025-05-15,AAPL(US0378331005) Cash Dividend USD 0.25 per Share - US Tax,-0.38
+Deposits & Withdrawals,Header,Currency,Settle Date,Description,Amount
+Deposits & Withdrawals,Data,USD,2025-01-06,Electronic Fund Transfer,2000
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Listing Exchange,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,NASDAQ,1,COMMON,

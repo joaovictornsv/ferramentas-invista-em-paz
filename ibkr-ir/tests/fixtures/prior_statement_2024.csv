@@ -1,0 +1,12 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2024 - December 31, 2024"
+Statement,Data,Base Currency,USD
+Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change
+Net Asset Value,Data,Total,0,10000,0,10000,10000
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,USD,MSFT,20,1,400,8000,421.505,8430.1,430.1,
+Open Positions,Data,Summary,Stocks,USD,OLD,5,1,10,50,11.11,55.55,5.55,
+Cash Report,Header,Field Name,Currency,Total,Securities,Futures
+Cash Report,Data,Ending Cash,USD,1514.35,1514.35,0
+Cash Report,Data,Ending Cash,Base Currency Summary,1514.35,1514.35,0
