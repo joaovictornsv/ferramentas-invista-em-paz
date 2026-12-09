@@ -300,7 +300,6 @@ function showResult({ report, html, json }) {
         .join("")}</ul></div>`
     : "";
 
-  $("preview").srcdoc = html;
   resultEl.classList.add("visible");
   form.hidden = true;
   resultEl.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -232,7 +232,8 @@ select, input[type="number"] {
 .download-item .dl-text span { color: var(--muted); font-size: 0.92rem; }
 .done-mark { color: var(--ok); font-weight: 700; display: none; }
 .download-item.done .done-mark { display: inline; }
-.preview-frame { width: 100%; height: 720px; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+.open-report { margin: 4px 0 28px; }
+.open-report .status { margin-top: 10px; }
 .notes-list { margin: 0.5rem 0 0; padding-left: 1.2rem; }
 
 /* ---------- Landing v2 ---------- */

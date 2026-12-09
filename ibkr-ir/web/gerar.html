@@ -110,7 +110,15 @@
   </form>
 
   <section class="card result" id="result" aria-live="polite">
-    <h2>Pronto! Agora baixe e guarde os arquivos</h2>
+    <h2>Pronto! Seu relatório foi gerado</h2>
+    <div class="open-report">
+      <button type="button" class="btn btn-primary" id="open-tab">Abrir relatório em nova aba</button>
+      <p class="status">A aba mostra o relatório direto da memória do seu navegador — o código estranho no endereço
+      (<code>blob:…</code>) é só um nome temporário, não um arquivo salvo em algum servidor. Ao fechar esta página
+      ele deixa de existir, por isso baixe os arquivos abaixo.</p>
+    </div>
+
+    <h3>Agora baixe e guarde os arquivos</h3>
     <p>Os arquivos <strong>não ficam salvos neste site</strong>. Baixe os dois e guarde-os junto com o extrato
     numa pasta sua (por exemplo, <code>IRPF</code>), no computador ou no seu armazenamento em nuvem.</p>
 
@@ -141,11 +149,8 @@
     </div>
 
     <div class="form-actions">
-      <button type="button" class="btn btn-secondary" id="open-tab">Abrir relatório em nova aba</button>
       <button type="button" class="btn btn-secondary" id="restart">Gerar outro</button>
     </div>
-
-    <iframe class="preview-frame" id="preview" title="Prévia do relatório"></iframe>
   </section>
 </main>
 
