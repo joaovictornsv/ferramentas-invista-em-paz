@@ -5,6 +5,8 @@ import {
   computeIrpf,
   parsePriorYearJson,
   priorFromStatement,
+  priorLotsFromStatement,
+  priorTradeDates,
   ptaxDatesFor,
   statementEndDate,
 } from "./core/calculator.js";
@@ -218,11 +220,11 @@ async function generate() {
   setProgress("read");
   const statement = parseStatement(state.statementText);
 
-  let priorJsonPositions = null;
+  let priorJson = null;
   if (choice === "json") {
     const file = priorJsonInput.files[0];
     if (!file) throw new Error(`Escolha o arquivo irpf-${year - 1}.json do ano passado (passo 3).`);
-    priorJsonPositions = parsePriorYearJson(await readText(file), year);
+    priorJson = parsePriorYearJson(await readText(file), year);
   }
 
   let priorStatement = null;
@@ -232,13 +234,22 @@ async function generate() {
 
   setProgress("ptax");
   const dates = ptaxDatesFor(statement, year);
-  if (priorStatement) dates.add(statementEndDate(priorStatement, year - 1));
+  if (priorStatement) {
+    dates.add(statementEndDate(priorStatement, year - 1));
+    for (const d of priorTradeDates(priorStatement)) dates.add(d);
+  }
   const ptax = await fetchPtaxLookup(dates);
 
   setProgress("calc");
   let prior = { positions: null, source: "missing" };
-  if (priorJsonPositions) prior = { positions: priorJsonPositions, source: "json" };
-  else if (priorStatement) prior = { positions: priorFromStatement(priorStatement, year, ptax), source: "prior_statement" };
+  if (priorJson) prior = { positions: priorJson.positions, lots: priorJson.lots, source: "json" };
+  else if (priorStatement) {
+    prior = {
+      positions: priorFromStatement(priorStatement, year, ptax),
+      lots: priorLotsFromStatement(priorStatement, ptax),
+      source: "prior_statement",
+    };
+  }
 
   const report = computeIrpf(statement, year, ptax, prior);
   if (choice === "first" && !report.isFirstIbkrYear) {

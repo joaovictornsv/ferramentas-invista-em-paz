@@ -39,8 +39,13 @@ export function ptaxDatesFor(statement, year) {
   return dates;
 }
 
-function computeAverageCostGains(trades, ptax) {
+/**
+ * Average-cost gains in BRL. `startLots` (symbol -> { qty, cost }) carries the cost of shares bought before
+ * the trades given. Returns the sales and the lots left at the end.
+ */
+export function computeAverageCostGains(trades, ptax, startLots = null) {
   const lots = new Map(); // symbol -> { qty, cost } (cost in BRL)
+  for (const [symbol, lot] of startLots ?? []) lots.set(symbol, { qty: lot.qty, cost: lot.cost });
   const sales = [];
   const ordered = [...trades].sort((a, b) =>
     a.date === b.date ? (a.symbol < b.symbol ? -1 : a.symbol > b.symbol ? 1 : 0) : a.date < b.date ? -1 : 1,
@@ -81,14 +86,25 @@ function computeAverageCostGains(trades, ptax) {
       missingCost,
     });
   }
-  return sales;
+  return { sales, lots };
+}
+
+/** Keep only lots whose quantity matches the open position, so the carried cost covers every share held. */
+function lotsMatchingPositions(lots, positions) {
+  const matched = new Map();
+  for (const position of positions) {
+    const lot = lots.get(position.symbol);
+    if (lot && lot.qty.gt(0) && lot.qty.eq(position.quantity)) matched.set(position.symbol, lot);
+  }
+  return matched;
 }
 
 /**
  * @param statement parsed statement
  * @param year tax year
  * @param ptax sync (isoDate) => Big lookup
- * @param prior { positions: Map<symbol, Big> | null, source: "json"|"prior_statement"|"nav_zero"|"missing" }
+ * @param prior { positions: Map<symbol, Big> | null, source: "json"|"prior_statement"|"nav_zero"|"missing",
+ *   lots?: Map<symbol, { qty: Big, cost: Big }> } — lots: average cost (BRL) carried from the prior year
  */
 export function computeIrpf(statement, year, ptax, prior = { positions: null, source: "missing" }) {
   const filtered = filterByYear(statement, year);
@@ -112,6 +128,7 @@ export function computeIrpf(statement, year, ptax, prior = { positions: null, so
     totalDividendsBrl: ZERO,
     totalCapitalGainBrl: ZERO,
     cbe: null,
+    costBasis: new Map(),
     validationNotes: [],
     unsupportedNotes: [],
   };
@@ -148,7 +165,9 @@ export function computeIrpf(statement, year, ptax, prior = { positions: null, so
     report.totalDividendsBrl = report.totalDividendsBrl.plus(amountBrl);
   }
 
-  report.capitalGains = computeAverageCostGains(filtered.trades, ptax);
+  const gains = computeAverageCostGains(filtered.trades, ptax, prior.lots);
+  report.capitalGains = gains.sales;
+  report.costBasis = lotsMatchingPositions(gains.lots, statement.positions);
   report.totalCapitalGainBrl = sum(report.capitalGains.map((s) => s.gainBrl));
 
   const monthly = new Map();
@@ -215,7 +234,7 @@ export function unsupportedNotes(statement, filtered, report) {
     notes.push(
       `Vendas de ações compradas antes do período do extrato (${symbolList(missing)}). O custo dessas compras não ` +
         "está no extrato, então o custo ficou incompleto e o ganho aparece maior do que é. Use o custo de aquisição " +
-        "da sua declaração anterior para corrigir.",
+        "da sua declaração anterior para corrigir, ou gere de novo enviando o irpf-ANO.json do ano passado.",
     );
   }
   return notes;
@@ -241,10 +260,17 @@ function validate(statement, report, endPtax) {
   }
 }
 
-/** Values that next year's run needs as "31/12 do ano anterior". Same shape as the old CLI JSON. */
+/**
+ * Values that next year's run needs as "31/12 do ano anterior". Same shape as the old CLI JSON, plus
+ * `cost_basis` (quantity and total average cost in BRL per stock) so next year's gains use the real cost.
+ */
 export function buildYearJson(report) {
   const positions = {};
   for (const item of report.bensDireitos) positions[item.symbol] = item.valueBrl.toFixed(2);
+  const costBasis = {};
+  for (const [symbol, lot] of report.costBasis ?? []) {
+    costBasis[symbol] = { quantity: lot.qty.toFixed(), cost_brl: lot.cost.toFixed(2) };
+  }
   return {
     ferramenta: "ibkr-ir",
     aviso: "Guarde este arquivo. Ele é necessário para gerar o relatório do próximo ano.",
@@ -252,12 +278,16 @@ export function buildYearJson(report) {
     valuation_date: report.valuationDate,
     positions,
     cash_brl: report.cashBrl.toFixed(2),
+    cost_basis: costBasis,
   };
 }
 
 export class PriorYearError extends Error {}
 
-/** Parse last year's JSON. Throws PriorYearError with a user-facing message when it does not fit. */
+/**
+ * Parse last year's JSON into { positions, lots }. Files without `cost_basis` (older versions) give empty lots.
+ * Throws PriorYearError with a user-facing message when it does not fit.
+ */
 export function parsePriorYearJson(text, year) {
   let data;
   try {
@@ -275,7 +305,20 @@ export function parsePriorYearJson(text, year) {
   }
   const positions = new Map();
   for (const [symbol, value] of Object.entries(data.positions)) positions.set(symbol, dec(String(value)));
-  return positions;
+  const lots = new Map();
+  const costBasis = data.cost_basis && typeof data.cost_basis === "object" ? data.cost_basis : {};
+  for (const [symbol, entry] of Object.entries(costBasis)) {
+    let qty;
+    let cost;
+    try {
+      qty = dec(String(entry?.quantity));
+      cost = dec(String(entry?.cost_brl));
+    } catch {
+      continue; // unreadable entry: that stock falls back to the missing-cost warning
+    }
+    if (qty.gt(0) && cost.gte(0)) lots.set(symbol, { qty, cost });
+  }
+  return { positions, lots };
 }
 
 /** Prior-year values from last year's Activity Statement (valued at that statement's end date). */
@@ -285,4 +328,18 @@ export function priorFromStatement(priorStatement, year, ptax) {
   const positions = new Map();
   for (const p of priorStatement.positions) positions.set(p.symbol, cents(p.value.times(rate)));
   return positions;
+}
+
+/** Trade dates of the prior statement, whose PTAX priorLotsFromStatement needs. */
+export function priorTradeDates(priorStatement) {
+  return new Set(priorStatement.trades.map((t) => t.date));
+}
+
+/**
+ * Average cost (BRL) at the end of last year's statement, from its trades. Only stocks whose bought quantity
+ * matches the open position are kept: otherwise the statement does not cover every purchase still held.
+ */
+export function priorLotsFromStatement(priorStatement, ptax) {
+  const { lots } = computeAverageCostGains(priorStatement.trades, ptax);
+  return lotsMatchingPositions(lots, priorStatement.positions);
 }

@@ -12,6 +12,8 @@ import {
   parsePriorYearJson,
   PriorYearError,
   priorFromStatement,
+  priorLotsFromStatement,
+  priorTradeDates,
   ptaxDatesFor,
 } from "../web/js/core/calculator.js";
 import { fetchPtaxLookup, makePtaxLookup, PtaxError } from "../web/js/core/ptax.js";
@@ -143,7 +145,7 @@ test("calculator: prior-year values from the prior statement", () => {
 test("year JSON round-trip feeds next year's report", () => {
   const report2024 = computeIrpf(parseStatement(PRIOR_2024), 2024, synthetic);
   const json = JSON.stringify(buildYearJson(report2024));
-  const positions = parsePriorYearJson(json, 2025);
+  const { positions } = parsePriorYearJson(json, 2025);
   assert.equal(positions.get("MSFT").toFixed(2), "43345.05");
   const report = computeIrpf(parseStatement(RICH), 2025, synthetic, { positions, source: "json" });
   assert.equal(report.priorYearSource, "json");
@@ -153,7 +155,76 @@ test("year JSON round-trip feeds next year's report", () => {
 
 test("year JSON stays compatible with files from the old CLI", () => {
   const legacy = '{"year": 2024, "valuation_date": "2024-12-31", "positions": {"MSFT": "43345.05"}, "cash_brl": "7786.33"}';
-  assert.equal(parsePriorYearJson(legacy, 2025).get("MSFT").toFixed(2), "43345.05");
+  const parsed = parsePriorYearJson(legacy, 2025);
+  assert.equal(parsed.positions.get("MSFT").toFixed(2), "43345.05");
+  assert.equal(parsed.lots.size, 0);
+});
+
+// Two-year scenario: NVDA bought in 2024, partly sold in 2025.
+function miniStatement(year, priorTotal, positions, trades) {
+  return [
+    "Statement,Header,Field Name,Field Value",
+    "Statement,Data,Title,Activity Statement",
+    `Statement,Data,Period,"January 1, ${year} - December 31, ${year}"`,
+    "Statement,Data,Base Currency,USD",
+    "Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change",
+    `Net Asset Value,Data,Total,${priorTotal},0,0,0,0`,
+    "Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code",
+    ...positions.map(([sym, qty, value]) => `Open Positions,Data,Summary,Stocks,USD,${sym},${qty},1,0,0,0,${value},0,`),
+    "Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Exchange,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code",
+    ...trades.map(([sym, date, qty, proceeds]) => `Trades,Data,Order,Stocks,USD,${sym},"${date}, 10:00:00",-,${qty},0,0,${proceeds},-1,0,0,0,`),
+    "",
+  ].join("\n");
+}
+const NVDA_2024 = miniStatement(2024, 0, [["NVDA", 10, 1300]], [["NVDA", "2024-03-01", 10, -1000]]);
+const NVDA_2025 = miniStatement(2025, 1300, [["NVDA", 6, 900]], [["NVDA", "2025-06-02", -4, 600]]);
+const byYear = (iso) => new Big(iso.startsWith("2024") ? 5 : 6);
+
+test("average cost carries over from the prior year JSON", () => {
+  const report2024 = computeIrpf(parseStatement(NVDA_2024), 2024, byYear);
+  const json2024 = buildYearJson(report2024);
+  assert.deepEqual(json2024.cost_basis, { NVDA: { quantity: "10", cost_brl: "5005.00" } });
+
+  const prior = parsePriorYearJson(JSON.stringify(json2024), 2025);
+  const report = computeIrpf(parseStatement(NVDA_2025), 2025, byYear, { ...prior, source: "json" });
+  const [sale] = report.capitalGains;
+  // Cost of 4 shares at the 2024 average cost: 5005 / 10 × 4 = 2002; proceeds 600 × 6 = 3600.
+  assert.equal(sale.costBrl.toFixed(2), "2002.00");
+  assert.equal(sale.gainBrl.toFixed(2), "1598.00");
+  assert.equal(sale.missingCost, false);
+  assert.deepEqual(report.unsupportedNotes, []);
+  assert.deepEqual(buildYearJson(report).cost_basis, { NVDA: { quantity: "6", cost_brl: "3003.00" } });
+});
+
+test("average cost carries over from the prior-year statement", () => {
+  const priorSt = parseStatement(NVDA_2024);
+  assert.deepEqual([...priorTradeDates(priorSt)], ["2024-03-01"]);
+  const lots = priorLotsFromStatement(priorSt, byYear);
+  assert.equal(lots.get("NVDA").cost.toFixed(2), "5005.00");
+  const positions = priorFromStatement(priorSt, 2025, byYear);
+  const report = computeIrpf(parseStatement(NVDA_2025), 2025, byYear, { positions, lots, source: "prior_statement" });
+  assert.equal(report.capitalGains[0].costBrl.toFixed(2), "2002.00");
+});
+
+test("prior-year statement that misses purchases gives no carried cost", () => {
+  // Statement says 10 NVDA held but shows no purchase: the cost cannot be rebuilt.
+  const partial = miniStatement(2024, 500, [["NVDA", 10, 1300]], []);
+  assert.equal(priorLotsFromStatement(parseStatement(partial), byYear).size, 0);
+});
+
+test("old JSON without cost keeps the missing-cost warning", () => {
+  const legacy = '{"year": 2024, "valuation_date": "2024-12-31", "positions": {"NVDA": "6500.00"}, "cash_brl": "0"}';
+  const prior = parsePriorYearJson(legacy, 2025);
+  const report = computeIrpf(parseStatement(NVDA_2025), 2025, byYear, { ...prior, source: "json" });
+  assert.equal(report.capitalGains[0].costBrl.toFixed(2), "0.00");
+  assert.equal(report.capitalGains[0].missingCost, true);
+  assert.match(report.unsupportedNotes.join("\n"), /compradas antes do período do extrato \(NVDA\)/);
+});
+
+test("prior JSON with an unreadable cost entry still loads", () => {
+  const bad = '{"year": 2024, "positions": {}, "cost_basis": {"NVDA": {"quantity": "x", "cost_brl": "1"}, "AAPL": {"quantity": "2", "cost_brl": "100"}}}';
+  const { lots } = parsePriorYearJson(bad, 2025);
+  assert.deepEqual([...lots.keys()], ["AAPL"]);
 });
 
 test("ptax: lookup falls back to the previous business day", () => {

@@ -297,7 +297,7 @@ export function generateReportHtml(report, { generatedAt = new Date() } = {}) {
     ${table(["Ativo", "Data", "USD", "PTAX", "BRL"], divRows, "Nenhum dividendo no ano.", divFooter)}
 
     <h3>Ganho de capital (custo médio em reais)</h3>
-    <p>Custo médio calculado em reais considerando todas as compras do extrato (regra brasileira, não o FIFO da IBKR).</p>
+    <p>Custo médio calculado em reais considerando todas as compras do extrato e o custo das ações que você já tinha, vindo do arquivo <code>.json</code> ou do extrato do ano anterior (regra brasileira, não o FIFO da IBKR).</p>
     ${table(
       ["Ativo", "Data", "Qtd", "Proventos USD", "PTAX", "Proventos BRL", "Custo BRL", "Ganho BRL"],
       gainRows,
