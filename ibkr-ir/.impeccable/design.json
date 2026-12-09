@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T17:17:57+00:00",
+  "title": "Design System: IBKR para IRPF",
+  "extensions": {
+    "colorMeta": {
+      "desk": {
+        "role": "neutral",
+        "displayName": "Desk Grey",
+        "canonical": "#e3e7ec",
+        "oklch": "oklch(92.6% 0.008 254)",
+        "tonalRamp": [
+          "oklch(15% 0.003 254)",
+          "oklch(26% 0.005 254)",
+          "oklch(37% 0.006 254)",
+          "oklch(49% 0.008 254)",
+          "oklch(61% 0.007 254)",
+          "oklch(73% 0.005 254)",
+          "oklch(85% 0.003 254)",
+          "oklch(95% 0.003 254)"
+        ]
+      },
+      "desk-line": {
+        "role": "neutral",
+        "displayName": "Desk Edge",
+        "canonical": "#c4cbd5",
+        "oklch": "oklch(84.0% 0.016 257)",
+        "tonalRamp": [
+          "oklch(15% 0.006 257)",
+          "oklch(26% 0.009 257)",
+          "oklch(37% 0.012 257)",
+          "oklch(49% 0.016 257)",
+          "oklch(61% 0.013 257)",
+          "oklch(73% 0.010 257)",
+          "oklch(85% 0.006 257)",
+          "oklch(95% 0.006 257)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel Ofício",
+        "canonical": "#fbfcfd",
+        "oklch": "oklch(99.1% 0.002 248)",
+        "tonalRamp": [
+          "oklch(15% 0.001 248)",
+          "oklch(26% 0.001 248)",
+          "oklch(37% 0.001 248)",
+          "oklch(49% 0.002 248)",
+          "oklch(61% 0.001 248)",
+          "oklch(73% 0.001 248)",
+          "oklch(85% 0.001 248)",
+          "oklch(95% 0.001 248)"
+        ]
+      },
+      "paper-2": {
+        "role": "neutral",
+        "displayName": "Carbon Copy",
+        "canonical": "#f2f4f7",
+        "oklch": "oklch(96.6% 0.005 258)",
+        "tonalRamp": [
+          "oklch(15% 0.002 258)",
+          "oklch(26% 0.003 258)",
+          "oklch(37% 0.004 258)",
+          "oklch(49% 0.004 258)",
+          "oklch(61% 0.004 258)",
+          "oklch(73% 0.003 258)",
+          "oklch(85% 0.002 258)",
+          "oklch(95% 0.002 258)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Blue-Black Ink",
+        "canonical": "#1b2130",
+        "oklch": "oklch(24.9% 0.030 267)",
+        "tonalRamp": [
+          "oklch(15% 0.012 267)",
+          "oklch(26% 0.018 267)",
+          "oklch(37% 0.023 267)",
+          "oklch(49% 0.029 267)",
+          "oklch(61% 0.024 267)",
+          "oklch(73% 0.018 267)",
+          "oklch(85% 0.012 267)",
+          "oklch(95% 0.012 267)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#1b2130",
+        "oklch": "oklch(24.9% 0.030 267)",
+        "tonalRamp": [
+          "oklch(15% 0.012 267)",
+          "oklch(26% 0.018 267)",
+          "oklch(37% 0.023 267)",
+          "oklch(49% 0.029 267)",
+          "oklch(61% 0.024 267)",
+          "oklch(73% 0.018 267)",
+          "oklch(85% 0.012 267)",
+          "oklch(95% 0.012 267)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#485062",
+        "oklch": "oklch(43.1% 0.032 266)",
+        "tonalRamp": [
+          "oklch(15% 0.013 266)",
+          "oklch(26% 0.019 266)",
+          "oklch(37% 0.025 266)",
+          "oklch(49% 0.031 266)",
+          "oklch(61% 0.026 266)",
+          "oklch(73% 0.019 266)",
+          "oklch(85% 0.013 266)",
+          "oklch(95% 0.007 266)"
+        ]
+      },
+      "pencil": {
+        "role": "neutral",
+        "displayName": "Pencil",
+        "canonical": "#6b7383",
+        "oklch": "oklch(55.4% 0.027 264)",
+        "tonalRamp": [
+          "oklch(15% 0.011 264)",
+          "oklch(26% 0.016 264)",
+          "oklch(37% 0.021 264)",
+          "oklch(49% 0.026 264)",
+          "oklch(61% 0.022 264)",
+          "oklch(73% 0.016 264)",
+          "oklch(85% 0.011 264)",
+          "oklch(95% 0.011 264)"
+        ]
+      },
+      "hair": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#cfd5de",
+        "oklch": "oklch(87.1% 0.014 258)",
+        "tonalRamp": [
+          "oklch(15% 0.006 258)",
+          "oklch(26% 0.008 258)",
+          "oklch(37% 0.011 258)",
+          "oklch(49% 0.014 258)",
+          "oklch(61% 0.011 258)",
+          "oklch(73% 0.009 258)",
+          "oklch(85% 0.006 258)",
+          "oklch(95% 0.006 258)"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Stamp-Pad Violet",
+        "canonical": "#5a2ca0",
+        "oklch": "oklch(42.3% 0.176 296)",
+        "tonalRamp": [
+          "oklch(15% 0.071 296)",
+          "oklch(26% 0.104 296)",
+          "oklch(37% 0.137 296)",
+          "oklch(49% 0.173 296)",
+          "oklch(61% 0.143 296)",
+          "oklch(73% 0.107 296)",
+          "oklch(85% 0.071 296)",
+          "oklch(95% 0.041 296)"
+        ]
+      },
+      "violet-soft": {
+        "role": "primary",
+        "displayName": "Violet Wash",
+        "canonical": "#f0eaf8",
+        "oklch": "oklch(94.6% 0.020 305)",
+        "tonalRamp": [
+          "oklch(15% 0.008 305)",
+          "oklch(26% 0.012 305)",
+          "oklch(37% 0.015 305)",
+          "oklch(49% 0.019 305)",
+          "oklch(61% 0.016 305)",
+          "oklch(73% 0.012 305)",
+          "oklch(85% 0.008 305)",
+          "oklch(95% 0.008 305)"
+        ]
+      },
+      "green": {
+        "role": "secondary",
+        "displayName": "Security Green",
+        "canonical": "#0f6b4f",
+        "oklch": "oklch(47.0% 0.093 166)",
+        "tonalRamp": [
+          "oklch(15% 0.037 166)",
+          "oklch(26% 0.055 166)",
+          "oklch(37% 0.072 166)",
+          "oklch(49% 0.091 166)",
+          "oklch(61% 0.075 166)",
+          "oklch(73% 0.056 166)",
+          "oklch(85% 0.037 166)",
+          "oklch(95% 0.022 166)"
+        ]
+      },
+      "green-soft": {
+        "role": "secondary",
+        "displayName": "Green Wash",
+        "canonical": "#e3f1eb",
+        "oklch": "oklch(94.6% 0.017 168)",
+        "tonalRamp": [
+          "oklch(15% 0.007 168)",
+          "oklch(26% 0.010 168)",
+          "oklch(37% 0.013 168)",
+          "oklch(49% 0.017 168)",
+          "oklch(61% 0.014 168)",
+          "oklch(73% 0.010 168)",
+          "oklch(85% 0.007 168)",
+          "oklch(95% 0.007 168)"
+        ]
+      },
+      "warn": {
+        "role": "tertiary",
+        "displayName": "Sealing-Wax Amber",
+        "canonical": "#8a4b00",
+        "oklch": "oklch(47.9% 0.112 60)",
+        "tonalRamp": [
+          "oklch(15% 0.046 60)",
+          "oklch(26% 0.067 60)",
+          "oklch(37% 0.088 60)",
+          "oklch(49% 0.111 60)",
+          "oklch(61% 0.091 60)",
+          "oklch(73% 0.068 60)",
+          "oklch(85% 0.046 60)",
+          "oklch(95% 0.026 60)"
+        ]
+      },
+      "warn-soft": {
+        "role": "tertiary",
+        "displayName": "Amber Wash",
+        "canonical": "#fbf0dc",
+        "oklch": "oklch(95.8% 0.029 83)",
+        "tonalRamp": [
+          "oklch(15% 0.012 83)",
+          "oklch(26% 0.017 83)",
+          "oklch(37% 0.023 83)",
+          "oklch(49% 0.028 83)",
+          "oklch(61% 0.024 83)",
+          "oklch(73% 0.018 83)",
+          "oklch(85% 0.012 83)",
+          "oklch(95% 0.012 83)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Protest Red",
+        "canonical": "#a3221a",
+        "oklch": "oklch(46.8% 0.166 29)",
+        "tonalRamp": [
+          "oklch(15% 0.067 29)",
+          "oklch(26% 0.098 29)",
+          "oklch(37% 0.129 29)",
+          "oklch(49% 0.163 29)",
+          "oklch(61% 0.135 29)",
+          "oklch(73% 0.101 29)",
+          "oklch(85% 0.067 29)",
+          "oklch(95% 0.039 29)"
+        ]
+      },
+      "danger-soft": {
+        "role": "tertiary",
+        "displayName": "Red Wash",
+        "canonical": "#fbe9e7",
+        "oklch": "oklch(94.8% 0.020 25)",
+        "tonalRamp": [
+          "oklch(15% 0.008 25)",
+          "oklch(26% 0.012 25)",
+          "oklch(37% 0.015 25)",
+          "oklch(49% 0.020 25)",
+          "oklch(61% 0.016 25)",
+          "oklch(73% 0.012 25)",
+          "oklch(85% 0.008 25)",
+          "oklch(95% 0.008 25)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing H1 only: condensed black caps, one violet word at most."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "One per sheet: the sheet's H2."
+      },
+      "page-title": {
+        "displayName": "Page Title",
+        "purpose": "The generator's H1."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "The two trust answers; generator step headings and guide rows sit just below it."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Demo report section titles and the 'O que você recebe' terms."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All prose; leads 1.1-1.3rem in faded ink, 54-62ch."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero and section leads in faded ink."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase spaced field labels and table headers."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Condensed caps on every button."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Verification stamps; size scales per placement (0.8-1.45rem)."
+      },
+      "typed-value": {
+        "displayName": "Typed Value",
+        "purpose": "Every value the visitor will copy, tabular figures."
+      },
+      "typed-note": {
+        "displayName": "Typed Note",
+        "purpose": "Folio, figure captions, time estimates, guide counts, in pencil."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-on-desk",
+        "value": "0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 22px 40px -30px rgba(27, 33, 48, 0.45)",
+        "purpose": "Every top-level sheet lying on the desk. The only lift in the system."
+      },
+      {
+        "name": "report-on-sheet",
+        "value": "0 18px 30px -26px rgba(27, 33, 48, 0.6)",
+        "purpose": "The embedded report demo; the downloaded report's sections use the same shape at 0.5 alpha and drop it in print."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing: stamp press and all state transitions."
+      },
+      {
+        "name": "stamp-press",
+        "value": "0.55s (hero) / 0.5s (generator): scale 1.15 → 0.97 → 1, opacity 0.55 → 1, blur 1px → 0, on the stamp's own rotation",
+        "purpose": "A stamp pressing down once. Hero stagger 0.2s, 0.4s, 0.6s, field stamp 0.95s."
+      },
+      {
+        "name": "state-transition",
+        "value": "0.2s (buttons, dropzone, choice rows); 0.3s (step number); 0.25s (details toggle)",
+        "purpose": "Color changes on hover and state."
+      },
+      {
+        "name": "ink-fill",
+        "value": "0.9s steps(2) infinite",
+        "purpose": "The active progress row's marker blinking between half and full ink."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation behind prefers-reduced-motion: no-preference",
+        "purpose": "With reduced motion, stamps rest in place at their rotation and the progress marker stays half-filled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "trust-strip",
+        "value": "640px"
+      },
+      {
+        "name": "nav-compact",
+        "value": "680px (max)"
+      },
+      {
+        "name": "notice-slip",
+        "value": "760px"
+      },
+      {
+        "name": "trust-columns",
+        "value": "860px"
+      },
+      {
+        "name": "folio-column",
+        "value": "900px"
+      },
+      {
+        "name": "hero-stamps",
+        "value": "1000px"
+      }
+    ],
+    "fonts": {
+      "selfHosted": [
+        "web/fonts/archivo-var-latin.woff2 (wght 100-900, wdth 62-125%)",
+        "web/fonts/courier-prime-400-latin.woff2",
+        "web/fonts/courier-prime-700-latin.woff2"
+      ],
+      "report": "web/js/core/report-fonts.js: base64 subsets 'Report Archivo' (wdth 75%, 850) and 'Report Courier' (Courier Prime 700); report prose uses system-ui.",
+      "reason": "CSP font-src is 'self' data:; no font CDN is allowed."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The sheet's signature action: a solid ink block that turns violet on hover. Once per view.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Gerar meu relatório →</a>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.95rem 1.5rem; background: var(--ink, #1b2130); color: var(--paper, #fbfcfd); border: 2px solid var(--ink, #1b2130); border-radius: 0; font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-weight: 800; font-stretch: 80%; font-size: 1.1rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary:hover { background: var(--violet, #5a2ca0); border-color: var(--violet, #5a2ca0); } .ds-btn-primary:active { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ink-outlined square button that inverts to ink on hover; secondary actions and small utility buttons.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\">Copiar texto</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 2.5rem; padding: 0.5rem 0.9rem; background: transparent; color: var(--ink, #1b2130); border: 2px solid var(--ink, #1b2130); border-radius: 0; font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-weight: 800; font-stretch: 80%; font-size: 0.92rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer; transition: background 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:hover { background: var(--ink, #1b2130); color: var(--paper, #fbfcfd); } .ds-btn-secondary:focus-visible { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Stamp",
+      "kind": "custom",
+      "refersTo": "stamp",
+      "description": "The verification mark: condensed black caps in violet ink, 3px border, slight rotation, pressed once on load.",
+      "html": "<span class=\"ds-stamp\" style=\"--r:-4deg\">Seu extrato não sai do seu computador</span> <span class=\"ds-stamp ds-stamp-warn\" style=\"--r:-2deg\">Não é assessoria fiscal.</span>",
+      "css": ".ds-stamp { display: inline-block; max-width: 17rem; padding: 0.4rem 0.75rem; color: var(--violet, #5a2ca0); border: 3px solid currentColor; border-radius: 6px; font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-weight: 900; font-stretch: 64%; font-size: 1.3rem; line-height: 1.02; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; mix-blend-mode: multiply; transform: rotate(var(--r, 0deg)); } .ds-stamp-warn { color: var(--warn, #8a4b00); } @keyframes ds-stamp-press { 0% { opacity: 0.55; transform: scale(1.15) rotate(var(--r, 0deg)); filter: blur(1px); } 60% { opacity: 1; transform: scale(0.97) rotate(var(--r, 0deg)); filter: blur(0); } 100% { opacity: 1; transform: scale(1) rotate(var(--r, 0deg)); } } @media (prefers-reduced-motion: no-preference) { .ds-stamp { animation: ds-stamp-press 0.55s cubic-bezier(0.16, 1, 0.3, 1) both 0.2s; } }"
+    },
+    {
+      "name": "PTAX Selo",
+      "kind": "custom",
+      "refersTo": "stamp-seal",
+      "description": "The only green mark: a round, double-ruled seal for the Banco Central's PTAX.",
+      "html": "<span class=\"ds-selo\">Dólar oficial (PTAX) do Banco Central</span>",
+      "css": ".ds-selo { display: grid; place-items: center; width: 10.5rem; height: 10.5rem; padding: 1rem; color: var(--green, #0f6b4f); border: 7px double currentColor; border-radius: 50%; font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-weight: 900; font-stretch: 64%; font-size: 1.1rem; line-height: 1.02; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; mix-blend-mode: multiply; transform: rotate(5deg); }"
+    },
+    {
+      "name": "Ruled Field",
+      "kind": "card",
+      "refersTo": "field",
+      "description": "A numbered campo of the example form: label, typed value, sub-line and a copy chip, boxed by the ink rule.",
+      "html": "<ul class=\"ds-fields\"><li class=\"ds-field\"><span class=\"ds-field-label\">Bens e Direitos · 04/03</span><span class=\"ds-field-value\">R$ 4.126,80</span><span class=\"ds-field-foot\"><span>AAPL · 5 ações</span><button class=\"ds-chip ds-chip-done\" type=\"button\">Copiado</button></span></li><li class=\"ds-field\"><span class=\"ds-field-label\">Rendimentos Isentos · 05</span><span class=\"ds-field-value\">R$ 14,08</span><span class=\"ds-field-foot\"><span>Dividendos AAPL</span><button class=\"ds-chip\" type=\"button\">Copiar</button></span></li></ul>",
+      "css": ".ds-fields { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-top: 1px solid var(--ink, #1b2130); border-left: 1px solid var(--ink, #1b2130); background: var(--paper, #fbfcfd); color: var(--ink, #1b2130); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); } .ds-field { display: flex; flex-direction: column; min-height: 8.5rem; padding: 0.7rem 1rem 1rem; border-right: 1px solid var(--ink, #1b2130); border-bottom: 1px solid var(--ink, #1b2130); } .ds-field-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2, #485062); } .ds-field-value { margin-top: auto; padding-top: 0.75rem; font-family: var(--typed, \"Courier Prime\", \"Courier New\", ui-monospace, monospace); font-weight: 700; font-size: 1.9rem; line-height: 1.1; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-field-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.35rem; font-size: 0.92rem; color: var(--ink-2, #485062); } .ds-chip { background: none; border: 1px solid var(--ink, #1b2130); border-radius: 0; padding: 0.05rem 0.45rem; color: var(--ink, #1b2130); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; cursor: pointer; } .ds-chip:hover { background: var(--ink, #1b2130); color: var(--paper, #fbfcfd); } .ds-chip:focus-visible { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; } .ds-chip-done { border-color: var(--violet, #5a2ca0); color: var(--violet, #5a2ca0); }"
+    },
+    {
+      "name": "Dropzone",
+      "kind": "input",
+      "refersTo": "dropzone",
+      "description": "File input as a dashed pencil box; violet on hover, solid green with the typed file name once filled.",
+      "html": "<label class=\"ds-dropzone\"><input type=\"file\" accept=\".csv\"><span class=\"ds-dz-title\">Clique para escolher o arquivo ou arraste aqui</span><span class=\"ds-dz-sub\">Arquivo .csv exportado da IBKR</span></label><label class=\"ds-dropzone ds-dropzone-filled\"><span class=\"ds-dz-title\">extrato-2025.csv</span><span class=\"ds-dz-sub\">Arquivo .csv exportado da IBKR</span></label>",
+      "css": ".ds-dropzone { position: relative; display: block; margin-bottom: 0.75rem; padding: 1.6rem 1rem; text-align: center; border: 2px dashed var(--pencil, #6b7383); border-radius: 0; background: var(--paper-2, #f2f4f7); color: var(--ink, #1b2130); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); cursor: pointer; transition: border-color 0.2s, background 0.2s; } .ds-dropzone input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-dropzone:hover { border-color: var(--violet, #5a2ca0); background: var(--violet-soft, #f0eaf8); } .ds-dropzone:focus-within { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; } .ds-dz-title { display: block; font-weight: 700; font-size: 1.05rem; } .ds-dz-sub { display: block; color: var(--ink-2, #485062); font-size: 0.92rem; } .ds-dropzone-filled, .ds-dropzone-filled:hover { border-style: solid; border-color: var(--green, #0f6b4f); background: var(--green-soft, #e3f1eb); } .ds-dropzone-filled .ds-dz-title { font-family: var(--typed, \"Courier Prime\", \"Courier New\", ui-monospace, monospace); color: var(--green, #0f6b4f); }"
+    },
+    {
+      "name": "Year Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Square select with the typed value; border turns violet on hover.",
+      "html": "<label class=\"ds-select-label\" for=\"ds-year\">Ano</label><select class=\"ds-select\" id=\"ds-year\"><option>2025</option><option>2024</option></select>",
+      "css": ".ds-select-label { display: block; margin-bottom: 0.35rem; font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-weight: 700; color: var(--ink, #1b2130); } .ds-select { min-width: 10rem; min-height: 2.9rem; padding: 0.55rem 0.8rem; background: var(--paper, #fbfcfd); color: var(--ink, #1b2130); border: 1px solid var(--ink, #1b2130); border-radius: 0; font-family: var(--typed, \"Courier Prime\", \"Courier New\", ui-monospace, monospace); font-weight: 700; font-size: 1.15rem; cursor: pointer; } .ds-select:hover { border-color: var(--violet, #5a2ca0); } .ds-select:focus-visible { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; }"
+    },
+    {
+      "name": "Generator Step",
+      "kind": "custom",
+      "refersTo": "step-num",
+      "description": "State is ink: a pending step rests in pencil, a done step fills violet and receives the 'Conferido' stamp.",
+      "html": "<div class=\"ds-step\"><h2><span class=\"ds-step-num\">1</span> Extrato da IBKR (CSV)</h2><span class=\"ds-step-stamp\">Conferido</span></div><div class=\"ds-step\"><h2><span class=\"ds-step-num ds-step-pending\">2</span> Ano dos investimentos</h2></div>",
+      "css": ".ds-step { position: relative; padding: 1.5rem 0 1.75rem; border-bottom: 1px solid var(--ink, #1b2130); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); color: var(--ink, #1b2130); } .ds-step:first-child { border-top: 1px solid var(--ink, #1b2130); } .ds-step h2 { display: flex; align-items: center; gap: 0.85rem; margin: 0; padding-right: 7.5rem; font-size: 1.5rem; font-weight: 850; font-stretch: 74%; line-height: 1.1; letter-spacing: 0.01em; text-transform: uppercase; } .ds-step-num { display: grid; place-items: center; flex: none; width: 2.2rem; height: 2.2rem; background: var(--violet, #5a2ca0); border: 2px solid var(--violet, #5a2ca0); color: #fff; font-family: var(--typed, \"Courier Prime\", \"Courier New\", ui-monospace, monospace); font-weight: 700; font-size: 1.05rem; transition: background 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-step-pending { background: transparent; border-color: var(--pencil, #6b7383); color: var(--pencil, #6b7383); } .ds-step-stamp { position: absolute; top: 1.35rem; right: 0; padding: 0.4rem 0.75rem; color: var(--violet, #5a2ca0); border: 3px solid currentColor; border-radius: 6px; font-weight: 900; font-stretch: 64%; font-size: 1rem; line-height: 1.02; letter-spacing: 0.05em; text-transform: uppercase; mix-blend-mode: multiply; transform: rotate(-5deg); opacity: 0.92; }"
+    },
+    {
+      "name": "Callout",
+      "kind": "card",
+      "refersTo": "callout",
+      "description": "Square ruled note on carbon copy; warn, ok and danger swap border and wash, text stays ink.",
+      "html": "<div class=\"ds-callout\">Dica: guarde o extrato junto com o relatório.</div><div class=\"ds-callout ds-callout-warn\">Confira o período: 1º de janeiro a 31 de dezembro.</div><div class=\"ds-callout ds-callout-ok\"><strong>Próximos passos</strong></div>",
+      "css": ".ds-callout { margin-bottom: 0.75rem; padding: 0.9rem 1.1rem; background: var(--paper-2, #f2f4f7); border: 1px solid var(--ink, #1b2130); border-radius: 0; color: var(--ink, #1b2130); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); font-size: 1rem; line-height: 1.6; } .ds-callout-warn { background: var(--warn-soft, #fbf0dc); border-color: var(--warn, #8a4b00); } .ds-callout-ok { background: var(--green-soft, #e3f1eb); border-color: var(--green, #0f6b4f); }"
+    },
+    {
+      "name": "Header and Folio",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Desk-band header with the wordmark and plain links (ink-underlined CTA), plus the folio margin of numbered folhas.",
+      "html": "<header class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\">IBKR <span>para</span> IRPF</a><nav class=\"ds-nav\"><a href=\"#\">É seguro?</a><a href=\"#\">Como funciona</a><a class=\"ds-nav-cta\" href=\"#\">Gerar relatório</a></nav></header><ol class=\"ds-folio\"><li>fls.</li><li><a href=\"#\" aria-current=\"true\">01</a></li><li><a href=\"#\">02</a></li><li><a href=\"#\">03</a></li></ol>",
+      "css": ".ds-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 16px 0.9rem; background: var(--desk, #e3e7ec); font-family: var(--sans, \"Archivo\", \"Arial Narrow\", system-ui, sans-serif); } .ds-brand { font-weight: 850; font-stretch: 72%; font-size: 1.25rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ink, #1b2130); text-decoration: none; } .ds-brand span { color: var(--violet, #5a2ca0); } .ds-nav { display: flex; gap: 1.5rem; align-items: center; font-size: 0.98rem; } .ds-nav a { color: var(--ink-2, #485062); text-decoration: none; } .ds-nav a:hover { color: var(--ink, #1b2130); text-decoration: underline; } .ds-nav a.ds-nav-cta { color: var(--ink, #1b2130); font-weight: 700; border-bottom: 2px solid var(--ink, #1b2130); padding-bottom: 1px; } .ds-nav a.ds-nav-cta:hover { color: var(--violet, #5a2ca0); border-color: var(--violet, #5a2ca0); text-decoration: none; } .ds-nav a:focus-visible, .ds-folio a:focus-visible { outline: 3px solid var(--violet, #5a2ca0); outline-offset: 3px; } .ds-folio { list-style: none; margin: 0; padding: 2rem 0.5rem; width: 76px; display: flex; flex-direction: column; align-items: center; gap: 0.7rem; background: var(--paper, #fbfcfd); border-right: 1px solid var(--hair, #cfd5de); font-family: var(--typed, \"Courier Prime\", \"Courier New\", ui-monospace, monospace); font-size: 0.85rem; color: var(--pencil, #6b7383); } .ds-folio a { color: var(--pencil, #6b7383); font-weight: 700; text-decoration: none; } .ds-folio a:hover { color: var(--violet, #5a2ca0); text-decoration: underline; } .ds-folio a[aria-current] { color: var(--violet, #5a2ca0); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Cartório: carimbo e selo",
+    "overview": "Every page is a document lying on a cool grey desk, and the tool has visibly checked it. Bond sheets of *papel ofício* carry blue-black ink, one uniform hairline of ink boxes every form and table, and each trust fact lands on the sheet as a violet rubber stamp. The single green mark is the security seal of the Banco Central's PTAX. Nothing floats, glows or tilts except the stamps, which are the only things a clerk would press onto a page by hand.\n\nThe density is that of an official form: numbered folhas in a margin column, numbered campos in ruled grids, typewritten values that look exactly like what the visitor will paste into the IRPF program. Hierarchy comes from scale contrast between condensed black capitals and quiet regular prose, never from ornament. State is ink: a step that hasn't happened rests in pencil grey, the current one is inked, a finished one gets stamped. The same world runs, with more restraint, through the generator and the downloaded report.\n\nIt refuses the fintech look outright: no split hero with a floating product card, no badge row, no shadowed cards, no icon tiles, no emoji. The visitor is wary of handing over financial data; the page earns trust by looking like a checked document, not like a product pitch.",
+    "keyCharacteristics": [
+      "Cool grey desk, near-white sheets, blue-black ink; light theme only.",
+      "One 1px ink rule for every box, grid and table inside a sheet; a lighter hairline for row dividers.",
+      "Violet stamp ink for verification marks and active/done state; green only for the PTAX selo and success.",
+      "Archivo condensed black caps for headlines, buttons and stamps; Archivo regular for prose; Courier Prime for typed values.",
+      "Square corners everywhere except the stamps.",
+      "Motion is a stamp pressing down once; with reduced motion the stamps simply rest in place."
+    ],
+    "rules": [
+      {
+        "name": "The Stamp Ink Rule",
+        "body": "Violet means \"checked\" or \"this is where you are\": verification marks, the active or done state, links and focus. It is never a background block, a decorative fill or a section color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Selo Rule",
+        "body": "Green appears only on the PTAX selo and on success (file accepted, next steps, ok tags). A green button or a green heading breaks the seal's meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Limits Are Stamped Rule",
+        "body": "Caveats use the same stamp and tag forms as claims, in amber. A limit is never hidden in grey small print.",
+        "section": "colors"
+      },
+      {
+        "name": "The Typed Value Rule",
+        "body": "Any figure the visitor will copy into the IRPF (R$ amounts, USD, PTAX, dates in tables, file names in labels) is set in Courier Prime with tabular figures. Prose numbers stay in Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Condensed Caps Rule",
+        "body": "Uppercase belongs to condensed Archivo at 800+ (headings, buttons, stamps, summaries) and to small spaced labels. Body text and leads are never uppercase.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Paper Lifts Rule",
+        "body": "A shadow means \"a separate sheet of paper\". Nothing smaller than a sheet is ever lifted: no shadowed cards, buttons, chips, popovers or hover lifts.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every fact that answers \"is it safe?\" or \"is the math right?\" on the page as a stamp, in violet, rotated a few degrees, pressed once on load.",
+      "**Do** box forms, grids and tables with the single 1px ink rule (#1b2130) and divide rows with the hairline (#cfd5de); build new grids with the shared top-left / right-bottom rule construction.",
+      "**Do** set every value the visitor will copy in Courier Prime 700 with tabular figures.",
+      "**Do** show state as ink: pencil for pending, ink for current, violet fill plus a stamp for done.",
+      "**Do** give every new sheet a folio with its folha number and one condensed caps headline.",
+      "**Do** self-host any new font file under `web/fonts/` and embed a subset in `report-fonts.js` if the report needs it; the CSP permits only `'self'` and `data:` for fonts.",
+      "**Do** keep copy in fixed pt-BR exactly as approved; layout may change, claims and facts may not.",
+      "**Do** stamp limits in amber as loudly as claims, and keep \"Não é assessoria fiscal\" visible.",
+      "**Do** gate every animation behind `prefers-reduced-motion: no-preference` and leave stamps resting in place otherwise."
+    ],
+    "donts": [
+      "**Don't** use violet for backgrounds, decoration or section colors; it is reserved for verification marks, the active/done state, links and focus.",
+      "**Don't** use green anywhere but the PTAX selo and success states.",
+      "**Don't** add shadows to anything smaller than a sheet: no shadowed cards, buttons, chips or hover lifts.",
+      "**Don't** round corners on boxes, buttons or inputs; only stamps are rounded.",
+      "**Don't** use emoji, icon fonts, icon tiles or glyph icons; draw marks with CSS borders in the current color.",
+      "**Don't** load fonts, scripts or images from a CDN or Google Fonts; it would break the CSP and the \"only this site and the Banco Central\" promise.",
+      "**Don't** build a fintech split hero with a floating product card or a badge row.",
+      "**Don't** add a dark theme; the site and the report are light only."
+    ]
+  }
+}

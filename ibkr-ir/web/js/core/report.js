@@ -1,47 +1,61 @@
 // Build the standalone IRPF report HTML (the file the user downloads and keeps).
 import { fmtBrl, fmtUsd, plain } from "./decimal.js";
+import { REPORT_FONT_CSS } from "./report-fonts.js";
 
 export const SITE_URL = "https://ibkr-ir.joaovictornsv.dev";
 
 const REPORT_CSS = `
 :root {
-  --bg: #f4f6f9; --card: #ffffff; --text: #1a2332; --muted: #5c6578;
-  --accent: #2563eb; --border: #e2e8f0; --warn: #b45309; --warn-bg: #fef3c7;
-  --ok: #15803d; --ok-bg: #dcfce7;
+  --desk: #e3e7ec; --paper: #fbfcfd; --paper-2: #f2f4f7; --ink: #1b2130; --muted: #485062;
+  --rule: #1b2130; --hair: #cfd5de; --violet: #5a2ca0; --violet-soft: #f0eaf8;
+  --warn: #8a4b00; --warn-bg: #fbf0dc; --ok: #0f6b4f; --ok-bg: #e3f1eb;
+  --cond: "Report Archivo", "Arial Narrow", sans-serif;
+  --typed: "Report Courier", "Courier New", monospace;
 }
 * { box-sizing: border-box; }
-body { margin: 0; font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
-h1, h2, h3 { line-height: 1.2; }
-h1 { font-size: 1.8rem; margin-bottom: 0.25rem; }
-.subtitle { color: var(--muted); margin-bottom: 2rem; }
-section { background: var(--card); border-radius: 12px; padding: 1.25rem 1.25rem; margin-bottom: 1.25rem; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06); }
-.table-wrap { overflow-x: auto; }
+::selection { background: var(--violet); color: #fff; }
+body { margin: 0; font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--desk); color: var(--ink); line-height: 1.55; }
+main { max-width: 1120px; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1, h2 { font-family: var(--cond); font-stretch: 75%; font-weight: 850; text-transform: uppercase; letter-spacing: 0.01em; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 2.8rem); line-height: 1; margin: 0.5rem 0 0.35rem; }
+h2 { font-size: 1.5rem; margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--rule); }
+h3 { font-size: 1.05rem; margin: 1.75rem 0 0.4rem; }
+h2 + h3 { margin-top: 0.5rem; }
+a { color: var(--violet); text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
+.subtitle { color: var(--muted); margin: 0 0 1.5rem; font-variant-numeric: tabular-nums; }
+section { background: var(--paper); padding: 1.5rem clamp(1rem, 3vw, 2rem); margin-bottom: 1.25rem; border: 1px solid #c4cbd5; box-shadow: 0 18px 30px -26px rgba(27, 33, 48, 0.5); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); }
 table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-th, td { padding: 0.55rem 0.45rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-th { color: var(--muted); font-weight: 600; }
-td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.55rem 0.6rem; border-bottom: 1px solid var(--hair); text-align: left; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { color: var(--muted); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--paper-2); border-bottom: 1px solid var(--rule); }
+td.num { white-space: nowrap; font-family: var(--typed); font-weight: 700; font-size: 0.95rem; }
 ol, ul { padding-left: 1.25rem; }
-.disclaimer { border-left: 4px solid var(--warn); color: var(--muted); background: var(--warn-bg); border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; }
-.unsupported { background: var(--warn-bg); border: 1px solid #f59e0b; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; color: #78350f; }
+.disclaimer { border: 1px solid var(--warn); background: var(--warn-bg); color: var(--ink); padding: 0.85rem 1.1rem; box-shadow: none; }
+.disclaimer p { margin: 0; }
+.unsupported { background: var(--warn-bg); border: 3px double var(--warn); padding: 0.9rem 1.1rem; margin: 1rem 0; color: var(--ink); }
+.unsupported strong:first-child { color: var(--warn); }
 .unsupported ul { margin: 0.5rem 0 0; }
 .unsupported li { margin-bottom: 0.35rem; }
-.guide-note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; color: #1e3a5f; }
-.guide-note strong { color: #1e40af; }
-.guide-note a { color: var(--accent); font-weight: 600; }
-.badge { display: inline-block; padding: 0.15rem 0.55rem; border-radius: 999px; font-size: 0.85rem; }
-.badge.warn { background: var(--warn-bg); color: var(--warn); }
-.badge.ok { background: var(--ok-bg); color: var(--ok); }
-button.copy { background: #f1f5f9; color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 0.2rem 0.55rem; cursor: pointer; font-size: 0.8rem; white-space: nowrap; }
-button.copy:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
-code { background: #f1f5f9; padding: 0.1rem 0.35rem; border-radius: 4px; border: 1px solid var(--border); font-size: 0.9em; }
+.guide-note { background: var(--paper); border: 1px solid var(--rule); padding: 0.85rem 1.1rem; margin: 1rem 0; }
+.guide-note strong:first-child { color: var(--violet); }
+.guide-note a { font-weight: 700; }
+.badge { display: inline-block; padding: 0 0.4rem; border: 2px solid currentColor; font-family: var(--cond); font-stretch: 75%; font-weight: 850; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85rem; }
+.badge.warn { color: var(--warn); }
+.badge.ok { color: var(--ok); }
+button.copy { background: var(--paper); color: var(--ink); border: 1px solid var(--ink); padding: 0.2rem 0.55rem; cursor: pointer; font: 700 0.75rem/1.2 system-ui, sans-serif; text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; margin-left: 0.2rem; }
+button.copy:hover { background: var(--ink); color: var(--paper); }
+button.copy:active { background: var(--violet); border-color: var(--violet); color: #fff; }
+code { background: var(--paper-2); padding: 0 0.3rem; border: 1px solid var(--hair); font-size: 0.9em; }
 h4 { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
 h4:first-child { margin-top: 0; }
-.obligation-card { border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.15rem; margin-bottom: 0.85rem; background: #fafbfc; }
+.obligation-card { border-top: 1px solid var(--hair); padding: 1rem 0 0.25rem; }
 .obligation-card h4 { margin-top: 0; }
 .obligation-card p:last-child { margin-bottom: 0; }
 small { color: var(--muted); }
-@media print { button.copy { display: none; } section { box-shadow: none; break-inside: avoid; } }
+@media print { body { background: #fff; } button.copy { display: none; } section { box-shadow: none; break-inside: avoid; } }
 `;
 
 const COPY_SCRIPT = `
@@ -266,7 +280,7 @@ export function generateReportHtml(report, { generatedAt = new Date() } = {}) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IRPF ${report.year} — Relatório IBKR</title>
-  <style>${REPORT_CSS}</style>
+  <style>${REPORT_FONT_CSS}${REPORT_CSS}</style>
 </head>
 <body>
 <main>

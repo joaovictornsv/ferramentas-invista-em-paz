@@ -5,62 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IBKR para IRPF — relatório do imposto de renda a partir do extrato da Interactive Brokers</title>
   <meta name="description" content="Ferramenta gratuita que lê o extrato (Activity Statement) da Interactive Brokers e gera os valores para a declaração do IRPF: Bens e Direitos, dividendos e ganho de capital. Seu extrato não sai do seu computador.">
+  <link rel="canonical" href="https://ibkr-ir.joaovictornsv.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="IBKR para IRPF">
+  <meta property="og:url" content="https://ibkr-ir.joaovictornsv.dev/">
+  <meta property="og:title" content="IBKR para IRPF — declare suas ações da IBKR em minutos, não em horas">
+  <meta property="og:description" content="Ferramenta gratuita que lê o extrato (Activity Statement) da Interactive Brokers e gera os valores para a declaração do IRPF: Bens e Direitos, dividendos e ganho de capital. Seu extrato não sai do seu computador.">
+  <meta property="og:image" content="https://ibkr-ir.joaovictornsv.dev/img/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="IBKR para IRPF: declare suas ações da IBKR em minutos, não em horas. Seu extrato não sai do seu computador; grátis, sem cadastro e sem senha; dólar oficial (PTAX) do Banco Central.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="IBKR para IRPF — declare suas ações da IBKR em minutos, não em horas">
+  <meta name="twitter:description" content="Ferramenta gratuita que lê o extrato (Activity Statement) da Interactive Brokers e gera os valores para a declaração do IRPF: Bens e Direitos, dividendos e ganho de capital. Seu extrato não sai do seu computador.">
+  <meta name="twitter:image" content="https://ibkr-ir.joaovictornsv.dev/img/og-image.png">
+  <meta name="twitter:image:alt" content="IBKR para IRPF: declare suas ações da IBKR em minutos, não em horas. Seu extrato não sai do seu computador; grátis, sem cadastro e sem senha; dólar oficial (PTAX) do Banco Central.">
+  <meta name="theme-color" content="#e3e7ec">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/archivo-var-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="./"><span class="brand-mark">IR</span> IBKR para IRPF</a>
-    <nav class="nav">
-      <a href="#seguro" class="hide-sm">É seguro?</a>
-      <a href="#como-funciona" class="hide-sm">Como funciona</a>
-      <a href="gerar.html" class="btn btn-primary btn-small">Gerar relatório</a>
-    </nav>
-  </div>
+<header class="desk-bar">
+  <a class="brand" href="./">IBKR <span>para</span> IRPF</a>
+  <nav class="nav" aria-label="Principal">
+    <a href="#seguro" class="hide-sm">É seguro?</a>
+    <a href="#como-funciona" class="hide-sm">Como funciona</a>
+    <a href="gerar.html" class="nav-cta">Gerar relatório</a>
+  </nav>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <h1>Declare suas ações da IBKR em <em>minutos</em>, não em horas</h1>
-        <p class="lead">Envie o extrato da Interactive Brokers e receba tudo pronto para copiar no programa do IRPF:
-        ações, dividendos e vendas, já convertidos para reais com o dólar oficial do Banco Central.</p>
-        <div class="hero-actions">
-          <a href="gerar.html" class="btn btn-primary">Gerar meu relatório →</a>
-          <a href="gerar.html?exemplo" class="btn btn-secondary">Testar com um exemplo</a>
-        </div>
-        <div class="badges">
-          <div class="badge"><span class="badge-icon" aria-hidden="true">🔒</span> Seu extrato não sai do seu computador</div>
-          <div class="badge"><span class="badge-icon" aria-hidden="true">💸</span> Grátis, sem cadastro e sem senha</div>
-          <div class="badge"><span class="badge-icon" aria-hidden="true">🏦</span> Dólar oficial (PTAX) do Banco Central</div>
-        </div>
-      </div>
-      <div class="hero-visual" aria-hidden="true">
-        <div class="card ticket">
-          <p class="ticket-title">Seu relatório (exemplo)</p>
-          <div class="ticket-row"><div>AAPL · 5 ações<small>Bens e Direitos · 04/03</small></div><b>R$ 4.126,80 <span class="copy-chip done">✓ Copiado</span></b></div>
-          <div class="ticket-row"><div>Dividendos AAPL<small>Rendimentos Isentos · 05</small></div><b>R$ 14,08 <span class="copy-chip">Copiar</span></b></div>
-          <div class="ticket-row"><div>Saldo em dólar<small>Bens e Direitos</small></div><b>R$ 7.704,02 <span class="copy-chip">Copiar</span></b></div>
-          <div class="ticket-row"><div>Venda AAPL<small>Ganho de capital</small></div><b>R$ 351,84 <span class="copy-chip">Copiar</span></b></div>
-        </div>
-        <span class="ticket-float">✓ Sem DARF neste ano</span>
-      </div>
+<main class="desk">
+  <article class="sheet hero" id="inicio">
+    <div class="folio">
+      <span>fls.</span> <b class="folio-current">01</b>
+      <nav aria-label="Folhas desta página">
+        <ol class="folio-index">
+          <li><a href="#inicio" aria-current="true"><span class="visually-hidden">Início, folha </span>01</a></li>
+          <li><a href="#seguro"><span class="visually-hidden">É seguro?, folha </span>02</a></li>
+          <li><a href="#como-funciona"><span class="visually-hidden">Como funciona, folha </span>03</a></li>
+          <li><a href="#o-que-recebe"><span class="visually-hidden">O que você recebe, folha </span>04</a></li>
+          <li><a href="#guia"><span class="visually-hidden">Guia de consulta, folha </span>05</a></li>
+          <li><a href="#comecar"><span class="visually-hidden">Começar, folha </span>06</a></li>
+        </ol>
+      </nav>
     </div>
-  </section>
+    <div class="sheet-body">
+      <div class="hero-grid">
+        <div>
+          <h1>Declare suas ações da IBKR em <em>minutos</em>, não em horas</h1>
+          <p class="lead">Envie o extrato da Interactive Brokers e receba tudo pronto para copiar no programa do IRPF:
+          ações, dividendos e vendas, já convertidos para reais com o dólar oficial do Banco Central.</p>
+          <div class="hero-actions">
+            <a href="gerar.html" class="btn btn-primary">Gerar meu relatório →</a>
+            <a href="gerar.html?exemplo" class="link-action">Testar com um exemplo</a>
+          </div>
+        </div>
+        <ul class="hero-stamps">
+          <li class="stamp stamp-press" style="--r:-6deg;--d:0.2s">Seu extrato não sai do seu computador</li>
+          <li class="stamp stamp-press" style="--r:-2deg;--d:0.4s">Grátis, sem cadastro e sem senha</li>
+          <li class="stamp stamp-round stamp-green stamp-press" style="--r:5deg;--d:0.6s">Dólar oficial (PTAX) do Banco Central</li>
+        </ul>
+        <figure class="form-fields">
+          <figcaption>Seu relatório (exemplo)</figcaption>
+          <span class="stamp sample-stamp">Exemplo</span>
+          <ul class="fields">
+            <li class="field">
+              <span class="field-label">Bens e Direitos · 04/03</span>
+              <span class="field-value">R$ 4.126,80</span>
+              <span class="field-foot"><span class="field-sub">AAPL · 5 ações</span><span class="copy-chip done">Copiado</span></span>
+            </li>
+            <li class="field">
+              <span class="field-label">Rendimentos Isentos · 05</span>
+              <span class="field-value">R$ 14,08</span>
+              <span class="field-foot"><span class="field-sub">Dividendos AAPL</span><span class="copy-chip">Copiar</span></span>
+            </li>
+            <li class="field">
+              <span class="field-label">Bens e Direitos</span>
+              <span class="field-value">R$ 7.704,02</span>
+              <span class="field-foot"><span class="field-sub">Saldo em dólar</span><span class="copy-chip">Copiar</span></span>
+            </li>
+            <li class="field">
+              <span class="field-label">Ganho de capital</span>
+              <span class="field-value">R$ 351,84</span>
+              <span class="field-foot"><span class="field-sub">Venda AAPL</span><span class="copy-chip">Copiar</span></span>
+              <span class="stamp field-stamp stamp-press" style="--r:-4deg;--d:0.95s">Sem DARF neste ano</span>
+            </li>
+          </ul>
+        </figure>
+      </div>
 
-  <section class="section" id="seguro">
-    <div class="container">
+    </div>
+  </article>
+
+  <section class="sheet" id="seguro">
+    <div class="folio"><span>fls.</span><b>02</b></div>
+    <div class="sheet-body">
       <h2>Antes de começar: duas perguntas justas</h2>
       <p class="section-lead">Você vai usar dados da sua conta de investimentos. É normal querer saber onde eles vão
       parar e se as contas estão certas.</p>
 
       <div class="trust-grid">
-        <div class="card trust-card trust-safe">
-          <div class="trust-icon" aria-hidden="true">🔒</div>
+        <article class="trust-col">
           <h3>É seguro?</h3>
-          <p class="trust-answer"><strong>Sim.</strong> O arquivo é lido pelo seu próprio navegador e
+          <p class="trust-answer"><strong class="stamp">Sim.</strong> O arquivo é lido pelo seu próprio navegador e
           <strong>não é enviado para lugar nenhum</strong> — nem para este site. Não tem cadastro, senha nem histórico.</p>
           <details class="more">
             <summary>Saiba mais</summary>
@@ -89,12 +140,11 @@
               </li>
             </ul>
           </details>
-        </div>
+        </article>
 
-        <div class="card trust-card trust-math">
-          <div class="trust-icon" aria-hidden="true">🧮</div>
+        <article class="trust-col">
           <h3>Dá para confiar nas contas?</h3>
-          <p class="trust-answer"><strong>São contas fixas</strong>, sem inteligência artificial e sem chute: o mesmo
+          <p class="trust-answer"><strong class="stamp">São contas fixas</strong>, sem inteligência artificial e sem chute: o mesmo
           extrato sempre gera o mesmo resultado. O dólar vem do Banco Central, dia a dia.</p>
           <details class="more">
             <summary>Saiba mais</summary>
@@ -112,50 +162,53 @@
                 relatório avisa logo no início.</span></li>
             </ul>
           </details>
-        </div>
+        </article>
       </div>
 
-      <div class="callout callout-warn" style="margin-top:1rem">
-        <p>⚖️ <strong>Não é assessoria fiscal.</strong> A ferramenta organiza os números do seu extrato. Confira os
+      <div class="notice-slip">
+        <strong class="stamp stamp-warn">Não é assessoria fiscal.</strong>
+        <p>A ferramenta organiza os números do seu extrato. Confira os
         valores e, se tiver dúvida, fale com um contador antes de enviar a declaração.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" id="como-funciona">
-    <div class="container">
+  <section class="sheet" id="como-funciona">
+    <div class="folio"><span>fls.</span><b>03</b></div>
+    <div class="sheet-body">
       <h2>Como funciona</h2>
       <p class="section-lead">Você só precisa do extrato e de um navegador (Chrome, Edge, Firefox ou Safari).</p>
-      <div class="grid-3">
-        <div class="card step-card">
-          <span class="step-num">1</span>
+      <ol class="steps-form">
+        <li>
+          <span class="step-n" aria-hidden="true">1</span>
           <h3>Baixe o extrato na IBKR</h3>
           <p>O <em>Activity Statement</em> do ano, em CSV. <a href="#exportar">Veja como, passo a passo</a>.</p>
-        </div>
-        <div class="card step-card">
-          <span class="step-num">2</span>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">2</span>
           <h3>Envie aqui</h3>
           <p>Escolha o arquivo e diga se já usou a ferramenta antes. As contas são feitas no seu computador.</p>
-        </div>
-        <div class="card step-card">
-          <span class="step-num">3</span>
+        </li>
+        <li>
+          <span class="step-n" aria-hidden="true">3</span>
           <h3>Copie para o IRPF</h3>
           <p>Baixe o relatório, <a href="#arquivos">guarde os 2 arquivos</a> e use os botões <em>Copiar</em> no
           programa da Receita.</p>
-        </div>
-      </div>
-      <div class="time-row"><span>⏱ ~10 min na primeira vez</span><span>⏱ ~2 min nos anos seguintes</span></div>
+        </li>
+      </ol>
+      <div class="time-row"><span>~10 min na primeira vez</span><span>~2 min nos anos seguintes</span></div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container">
+  <section class="sheet" id="o-que-recebe">
+    <div class="folio"><span>fls.</span><b>04</b></div>
+    <div class="sheet-body">
       <h2>O que você recebe</h2>
       <p class="section-lead">Um relatório que abre em qualquer navegador, mesmo sem internet, com um botão de copiar
       ao lado de cada valor.</p>
 
       <figure class="demo" aria-label="Exemplo de trecho do relatório">
-        <div class="demo-bar"><span></span><span></span><span></span><em>irpf-2025.html</em></div>
+        <div class="demo-bar"><b>irpf-2025.html</b><span>IRPF 2025 — Relatório IBKR</span></div>
         <div class="demo-body">
           <h3 class="demo-title">Bens e Direitos — Grupo 04 / Código 03</h3>
           <div class="table-wrap">
@@ -180,77 +233,79 @@
         <figcaption>Trecho do relatório gerado com o extrato de exemplo (dados fictícios, PTAX real).</figcaption>
       </figure>
 
-      <div class="grid-4" style="margin-top:1rem">
-        <div class="card feature"><h3>Bens e Direitos</h3><p>Grupo 04, Código 03: cada ação e o saldo em dólar, com a discriminação pronta.</p></div>
-        <div class="card feature"><h3>Dividendos</h3><p>Rendimentos Isentos, Código 05: convertidos pela PTAX do dia do pagamento.</p></div>
-        <div class="card feature"><h3>Ganho de capital</h3><p>Cada venda, com custo médio em reais (regra brasileira).</p></div>
-        <div class="card feature"><h3>Avisos</h3><p>Quando há DARF (vendas acima de R$ 35 mil no mês), GCAP ou declaração ao Banco Central (CBE).</p></div>
-      </div>
+      <dl class="receives">
+        <div><dt>Bens e Direitos</dt><dd>Grupo 04, Código 03: cada ação e o saldo em dólar, com a discriminação pronta.</dd></div>
+        <div><dt>Dividendos</dt><dd>Rendimentos Isentos, Código 05: convertidos pela PTAX do dia do pagamento.</dd></div>
+        <div><dt>Ganho de capital</dt><dd>Cada venda, com custo médio em reais (regra brasileira).</dd></div>
+        <div><dt>Avisos</dt><dd>Quando há DARF (vendas acima de R$ 35 mil no mês), GCAP ou declaração ao Banco Central (CBE).</dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="section ref">
-    <div class="container">
+  <section class="sheet ref" id="guia">
+    <div class="folio"><span>fls.</span><b>05</b></div>
+    <div class="sheet-body">
       <h2>Guia de consulta</h2>
       <p class="section-lead">Abra só o que precisar.</p>
 
-      <details class="ref-item" id="exportar">
-        <summary>Como baixar o extrato da IBKR <small>6 passos</small></summary>
-        <div class="ref-body">
-          <p>Use o <strong>Activity Statement</strong> (extrato de atividades) em <strong>CSV</strong>. Ele lista tudo o
-          que aconteceu na conta: compras, vendas, dividendos, saldo e posições.</p>
-          <div class="callout callout-warn" style="margin-bottom:1.25rem">
-            <p><strong>Não use o arquivo "Transactions" nem o PDF.</strong> Eles têm outro formato e não funcionam aqui.</p>
+      <div class="ref-list">
+        <details class="ref-item" id="exportar">
+          <summary>Como baixar o extrato da IBKR <small>6 passos</small></summary>
+          <div class="ref-body">
+            <p>Use o <strong>Activity Statement</strong> (extrato de atividades) em <strong>CSV</strong>. Ele lista tudo o
+            que aconteceu na conta: compras, vendas, dividendos, saldo e posições.</p>
+            <div class="callout callout-warn">
+              <p><strong>Não use o arquivo "Transactions" nem o PDF.</strong> Eles têm outro formato e não funcionam aqui.</p>
+            </div>
+            <ol class="steps">
+              <li>Acesse <strong>interactivebrokers.com</strong> e entre no <strong>Client Portal</strong> (portal do cliente).</li>
+              <li>No menu, abra <strong>Performance &amp; Reports</strong> (Desempenho e Relatórios) → <strong>Statements</strong> (Extratos).</li>
+              <li>Escolha o extrato do tipo <strong>Activity</strong> (Atividade) e selecione sua conta (começa com <code>U</code>, como <code>U12345678</code>).</li>
+              <li>Em <strong>Period</strong>, escolha <strong>Custom</strong> (Personalizado): de <strong>1º de janeiro</strong> a
+              <strong>31 de dezembro</strong> do ano que você vai declarar.</li>
+              <li>Em <strong>Format</strong>, escolha <strong>CSV</strong>.</li>
+              <li>Clique em <strong>Run</strong> e baixe o arquivo. Guarde-o na sua pasta do IRPF.</li>
+            </ol>
+            <div class="callout">
+              <p><strong>Quando exportar?</strong> Para a declaração, depois de 31 de dezembro, com o ano completo.
+              Durante o ano você pode exportar até hoje para ter uma prévia — o relatório avisa que os valores são provisórios.</p>
+              <p><strong>Usa o aplicativo TWS?</strong> O caminho é <em>Account → Reports → Activity</em>, com o mesmo período e formato CSV.</p>
+            </div>
           </div>
-          <ol class="steps">
-            <li>Acesse <strong>interactivebrokers.com</strong> e entre no <strong>Client Portal</strong> (portal do cliente).</li>
-            <li>No menu, abra <strong>Performance &amp; Reports</strong> (Desempenho e Relatórios) → <strong>Statements</strong> (Extratos).</li>
-            <li>Escolha o extrato do tipo <strong>Activity</strong> (Atividade) e selecione sua conta (começa com <code>U</code>, como <code>U12345678</code>).</li>
-            <li>Em <strong>Period</strong>, escolha <strong>Custom</strong> (Personalizado): de <strong>1º de janeiro</strong> a
-            <strong>31 de dezembro</strong> do ano que você vai declarar.</li>
-            <li>Em <strong>Format</strong>, escolha <strong>CSV</strong>.</li>
-            <li>Clique em <strong>Run</strong> e baixe o arquivo. Guarde-o na sua pasta do IRPF.</li>
-          </ol>
-          <div class="callout">
-            <p><strong>Quando exportar?</strong> Para a declaração, depois de 31 de dezembro, com o ano completo.
-            Durante o ano você pode exportar até hoje para ter uma prévia — o relatório avisa que os valores são provisórios.</p>
-            <p><strong>Usa o aplicativo TWS?</strong> O caminho é <em>Account → Reports → Activity</em>, com o mesmo período e formato CSV.</p>
-          </div>
-        </div>
-      </details>
+        </details>
 
-      <details class="ref-item" id="arquivos">
-        <summary>Quais arquivos guardar (e por quê) <small>importante</small></summary>
-        <div class="ref-body">
-          <p>Este site <strong>não guarda nada</strong>: não há conta, login nem histórico. Por isso, depois de gerar o
-          relatório, baixe os arquivos e guarde-os numa pasta sua — no computador, num pen drive ou no seu
-          armazenamento em nuvem.</p>
-          <div class="files">
-            <div class="file-row">
-              <div class="file-icon">CSV</div>
-              <div>
-                <h3>Extrato da IBKR <code>.csv</code></h3>
-                <p>O arquivo que você exportou da Interactive Brokers. É a origem de todos os números.</p>
+        <details class="ref-item" id="arquivos">
+          <summary>Quais arquivos guardar (e por quê) <small>importante</small></summary>
+          <div class="ref-body">
+            <p>Este site <strong>não guarda nada</strong>: não há conta, login nem histórico. Por isso, depois de gerar o
+            relatório, baixe os arquivos e guarde-os numa pasta sua — no computador, num pen drive ou no seu
+            armazenamento em nuvem.</p>
+            <div class="files">
+              <div class="file-row">
+                <div class="file-label">CSV</div>
+                <div>
+                  <h3>Extrato da IBKR <code>.csv</code></h3>
+                  <p>O arquivo que você exportou da Interactive Brokers. É a origem de todos os números.</p>
+                </div>
+              </div>
+              <div class="file-row">
+                <div class="file-label">HTML</div>
+                <div>
+                  <h3>Relatório <code>irpf-2025.html</code></h3>
+                  <p>Os valores para copiar no IRPF. Abre em qualquer navegador, mesmo sem internet.</p>
+                </div>
+              </div>
+              <div class="file-row">
+                <div class="file-label">JSON</div>
+                <div>
+                  <h3>Arquivo <code>irpf-2025.json</code> <span class="tag tag-warn">não perca</span></h3>
+                  <p>Guarda o valor em reais de cada ação no fim do ano. <strong>No ano que vem, você envia este arquivo</strong>
+                  na página de geração e a coluna &ldquo;situação no ano anterior&rdquo; é preenchida sozinha.</p>
+                </div>
               </div>
             </div>
-            <div class="file-row">
-              <div class="file-icon">HTML</div>
-              <div>
-                <h3>Relatório <code>irpf-2025.html</code></h3>
-                <p>Os valores para copiar no IRPF. Abre em qualquer navegador, mesmo sem internet.</p>
-              </div>
-            </div>
-            <div class="file-row">
-              <div class="file-icon">JSON</div>
-              <div>
-                <h3>Arquivo <code>irpf-2025.json</code> <span class="tag tag-warn">não perca</span></h3>
-                <p>Guarda o valor em reais de cada ação no fim do ano. <strong>No ano que vem, você envia este arquivo</strong>
-                na página de geração e a coluna &ldquo;situação no ano anterior&rdquo; é preenchida sozinha.</p>
-              </div>
-            </div>
-          </div>
-          <h3 style="margin-top:1.5rem">Exemplo de pasta</h3>
-          <pre class="card" style="overflow:auto;font-size:0.9rem;line-height:1.5;margin:0"><code style="border:0;background:none;padding:0">IRPF/
+            <h3 style="margin-top:1.5rem">Exemplo de pasta</h3>
+            <pre class="folder"><code style="border:0;background:none;padding:0">IRPF/
 ├── 2025/
 │   ├── extrato-ibkr-2025.csv
 │   ├── irpf-2025.html
@@ -259,64 +314,66 @@
     ├── extrato-ibkr-2026.csv
     ├── irpf-2026.html
     └── irpf-2026.json</code></pre>
-          <div class="callout" style="margin-top:1.25rem">
-            <p><strong>Perdeu o .json?</strong> Sem problema: na página de geração, escolha
-            &ldquo;Já tinha conta, mas não tenho o arquivo .json&rdquo; e envie também o extrato do ano anterior.</p>
+            <div class="callout" style="margin-top:1.25rem">
+              <p><strong>Perdeu o .json?</strong> Sem problema: na página de geração, escolha
+              &ldquo;Já tinha conta, mas não tenho o arquivo .json&rdquo; e envie também o extrato do ano anterior.</p>
+            </div>
           </div>
-        </div>
-      </details>
+        </details>
 
-      <details class="ref-item" id="duvidas">
-        <summary>Dúvidas e problemas comuns <small>5 perguntas</small></summary>
-        <div class="ref-body faq">
-          <details>
-            <summary>Apareceu um erro ao ler o arquivo</summary>
-            <p>Confira se exportou o <strong>Activity Statement</strong> (não o "Transactions") em <strong>CSV</strong> (não o PDF).</p>
-          </details>
-          <details>
-            <summary>O relatório diz que os valores são provisórios</summary>
-            <p>O extrato não cobre o ano inteiro. Exporte de novo em janeiro, de 1º de janeiro a 31 de dezembro.</p>
-          </details>
-          <details>
-            <summary>Os valores do ano anterior ficaram zerados</summary>
-            <p>Gere de novo enviando o <code>irpf-ANO.json</code> do ano passado ou o extrato do ano anterior. Também dá para
-            copiar os valores da sua última declaração.</p>
-          </details>
-          <details>
-            <summary>Deu erro ao buscar a PTAX</summary>
-            <p>A página precisa de internet para buscar as cotações no Banco Central. Confira a conexão e tente de novo
-            em alguns minutos.</p>
-          </details>
-          <details>
-            <summary>O relatório mostrou um aviso de &ldquo;parte deste extrato não é calculada corretamente&rdquo;</summary>
-            <p>Seu extrato tem algo que a ferramenta não trata (opções, desdobramentos, operações em outras moedas ou
-            vendas de ações compradas antes do período do extrato). Os itens citados no aviso precisam ser calculados à
-            parte — na dúvida, com um contador.</p>
-          </details>
-          <p style="margin-top:1.25rem">Algo não funcionou? Abra uma <a href="https://github.com/joaovictornsv/ibkr-ir/issues">issue no GitHub</a>
-          ou escreva para <a href="mailto:hi@joaovictornsv.dev">hi@joaovictornsv.dev</a>.</p>
-        </div>
-      </details>
+        <details class="ref-item" id="duvidas">
+          <summary>Dúvidas e problemas comuns <small>5 perguntas</small></summary>
+          <div class="ref-body faq">
+            <details>
+              <summary>Apareceu um erro ao ler o arquivo</summary>
+              <p>Confira se exportou o <strong>Activity Statement</strong> (não o "Transactions") em <strong>CSV</strong> (não o PDF).</p>
+            </details>
+            <details>
+              <summary>O relatório diz que os valores são provisórios</summary>
+              <p>O extrato não cobre o ano inteiro. Exporte de novo em janeiro, de 1º de janeiro a 31 de dezembro.</p>
+            </details>
+            <details>
+              <summary>Os valores do ano anterior ficaram zerados</summary>
+              <p>Gere de novo enviando o <code>irpf-ANO.json</code> do ano passado ou o extrato do ano anterior. Também dá para
+              copiar os valores da sua última declaração.</p>
+            </details>
+            <details>
+              <summary>Deu erro ao buscar a PTAX</summary>
+              <p>A página precisa de internet para buscar as cotações no Banco Central. Confira a conexão e tente de novo
+              em alguns minutos.</p>
+            </details>
+            <details>
+              <summary>O relatório mostrou um aviso de &ldquo;parte deste extrato não é calculada corretamente&rdquo;</summary>
+              <p>Seu extrato tem algo que a ferramenta não trata (opções, desdobramentos, operações em outras moedas ou
+              vendas de ações compradas antes do período do extrato). Os itens citados no aviso precisam ser calculados à
+              parte — na dúvida, com um contador.</p>
+            </details>
+            <p style="margin-top:1.25rem">Algo não funcionou? Abra uma <a href="https://github.com/joaovictornsv/ibkr-ir/issues">issue no GitHub</a>
+            ou escreva para <a href="mailto:hi@joaovictornsv.dev">hi@joaovictornsv.dev</a>.</p>
+          </div>
+        </details>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container" style="text-align:center">
-      <h2>Pronto para começar?</h2>
-      <p class="section-lead" style="margin-left:auto;margin-right:auto">Tenha o extrato CSV da IBKR em mãos. Ou teste antes com dados de exemplo.</p>
-      <div class="hero-actions" style="justify-content:center;margin:0">
+  <section class="sheet" id="comecar">
+    <div class="folio"><span>fls.</span><b>06</b></div>
+    <div class="sheet-body closing">
+      <div>
+        <h2>Pronto para começar?</h2>
+        <p class="section-lead">Tenha o extrato CSV da IBKR em mãos. Ou teste antes com dados de exemplo.</p>
+      </div>
+      <div class="hero-actions">
         <a href="gerar.html" class="btn btn-primary">Gerar meu relatório →</a>
-        <a href="gerar.html?exemplo" class="btn btn-secondary">Testar com um exemplo</a>
+        <a href="gerar.html?exemplo" class="link-action">Testar com um exemplo</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
-  <div class="container">
-    <p>Ferramenta não oficial, sem ligação com a Interactive Brokers. <strong>Não é assessoria fiscal</strong> — confira os valores com um contador.</p>
-    <p>Código aberto (licença MIT): <a href="https://github.com/joaovictornsv/ibkr-ir">github.com/joaovictornsv/ibkr-ir</a></p>
-  </div>
+  <p>Ferramenta não oficial, sem ligação com a Interactive Brokers. <strong>Não é assessoria fiscal</strong> — confira os valores com um contador.</p>
+  <p>Código aberto (licença MIT): <a href="https://github.com/joaovictornsv/ibkr-ir">github.com/joaovictornsv/ibkr-ir</a></p>
 </footer>
 
 <script src="js/landing.js"></script>

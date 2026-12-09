@@ -6,7 +6,7 @@
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(prompt.textContent.trim());
-        button.textContent = "✓ Copiado";
+        button.textContent = "Copiado";
       } catch {
         const range = document.createRange();
         range.selectNodeContents(prompt);

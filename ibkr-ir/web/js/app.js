@@ -102,7 +102,7 @@ function markZone(zone, fileName) {
   const title = zone.querySelector(".dz-title");
   if (fileName) {
     zone.classList.add("has-file");
-    title.textContent = `✓ ${fileName}`;
+    title.textContent = fileName;
   } else {
     zone.classList.remove("has-file");
     title.textContent = title.dataset.default;
