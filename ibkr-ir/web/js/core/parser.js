@@ -292,6 +292,19 @@ function parseInstruments(sectionRows) {
   return instruments;
 }
 
+function parseCorporateActions(sectionRows) {
+  const header = headerMap(sectionRows);
+  const items = [];
+  for (const row of dataRows(sectionRows)) {
+    const description = get(row, header, "Description");
+    const dtStr = get(row, header, "Date/Time", get(row, header, "Report Date"));
+    const date = dtStr ? parseIbkrDate(dtStr) : null;
+    if (!description || !date) continue;
+    items.push({ symbol: extractSymbol(description), date, description });
+  }
+  return items;
+}
+
 function parseNav(sectionRows) {
   const header = headerMap(sectionRows);
   const nav = { priorTotal: ZERO, currentTotal: ZERO, change: ZERO, cash: ZERO, stock: ZERO, dividendAccruals: ZERO };
@@ -363,6 +376,7 @@ export function parseStatement(text) {
     dividends: [],
     withholdingTaxes: [],
     depositsWithdrawals: [],
+    corporateActions: [],
     instruments: new Map(),
     nav: parseNav(sections.get("Net Asset Value") ?? []),
     changeInNav: parseChangeInNav(sections.get("Change in NAV") ?? []),
@@ -383,6 +397,9 @@ export function parseStatement(text) {
   if (sections.has("Withholding Tax")) statement.withholdingTaxes = parseCashEvents(sections.get("Withholding Tax"));
   if (sections.has("Deposits & Withdrawals")) {
     statement.depositsWithdrawals = parseDeposits(sections.get("Deposits & Withdrawals"));
+  }
+  if (sections.has("Corporate Actions")) {
+    statement.corporateActions = parseCorporateActions(sections.get("Corporate Actions"));
   }
   if (sections.has("Financial Instrument Information")) {
     statement.instruments = parseInstruments(sections.get("Financial Instrument Information"));
@@ -410,5 +427,6 @@ export function filterByYear(statement, year) {
     dividends: statement.dividends.filter(inYear),
     withholdingTaxes: statement.withholdingTaxes.filter(inYear),
     depositsWithdrawals: statement.depositsWithdrawals.filter(inYear),
+    corporateActions: (statement.corporateActions ?? []).filter(inYear),
   };
 }

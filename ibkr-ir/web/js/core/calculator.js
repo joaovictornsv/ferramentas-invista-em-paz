@@ -58,6 +58,7 @@ function computeAverageCostGains(trades, ptax) {
     }
 
     const sellQty = trade.quantity.abs();
+    const missingCost = lot.qty.lt(sellQty);
     const avgCost = lot.qty.lte(0) ? ZERO : lot.cost.div(lot.qty);
     const costBrl = cents(avgCost.times(sellQty));
     const proceedsBrl = cents(trade.proceeds.times(rate));
@@ -77,6 +78,7 @@ function computeAverageCostGains(trades, ptax) {
       costBrl,
       gainBrl,
       ptax: rate,
+      missingCost,
     });
   }
   return sales;
@@ -111,6 +113,7 @@ export function computeIrpf(statement, year, ptax, prior = { positions: null, so
     totalCapitalGainBrl: ZERO,
     cbe: null,
     validationNotes: [],
+    unsupportedNotes: [],
   };
 
   for (const position of statement.positions) {
@@ -170,8 +173,52 @@ export function computeIrpf(statement, year, ptax, prior = { positions: null, so
     reason: reasons.length ? reasons.join("; ") : "abaixo dos limites informativos",
   };
 
+  report.unsupportedNotes = unsupportedNotes(statement, filtered, report);
   validate(statement, report, endPtax);
   return report;
+}
+
+const OPTION_CATEGORIES = new Set(["Equity and Index Options", "Warrants"]);
+
+function symbolList(items) {
+  return [...new Set(items.map((i) => i.symbol).filter(Boolean))].sort().join(", ");
+}
+
+/** Warnings for statement contents the calculations do not handle correctly. */
+export function unsupportedNotes(statement, filtered, report) {
+  const notes = [];
+  const foreignTrades = filtered.trades.filter((t) => t.currency !== "USD");
+  const foreignDividends = filtered.dividends.filter((d) => d.currency !== "USD");
+  if (foreignTrades.length || foreignDividends.length) {
+    const currencies = [...new Set([...foreignTrades, ...foreignDividends].map((i) => i.currency))].sort().join(", ");
+    notes.push(
+      `Operações em outras moedas (${currencies}): ${symbolList([...foreignTrades, ...foreignDividends])}. ` +
+        "Esta ferramenta trata esses valores como se fossem em dólar, então compras, vendas, ganho e dividendos " +
+        "desses ativos estão errados no relatório. Calcule-os à parte ou com um contador.",
+    );
+  }
+  const options = [...statement.positions, ...filtered.trades].filter((i) => OPTION_CATEGORIES.has(i.assetCategory));
+  if (options.length) {
+    notes.push(
+      `Opções ou warrants no extrato (${symbolList(options)}). A tributação de opções é diferente da de ações e ` +
+        "não é tratada por esta ferramenta. Confira esses itens com um contador.",
+    );
+  }
+  if (filtered.corporateActions.length) {
+    notes.push(
+      `Eventos corporativos no ano (desdobramentos, grupamentos, fusões etc.): ${symbolList(filtered.corporateActions)}. ` +
+        "Eles não são considerados no custo médio. Confira a quantidade e o custo desses ativos.",
+    );
+  }
+  const missing = report.capitalGains.filter((s) => s.missingCost);
+  if (missing.length) {
+    notes.push(
+      `Vendas de ações compradas antes do período do extrato (${symbolList(missing)}). O custo dessas compras não ` +
+        "está no extrato, então o custo ficou incompleto e o ganho aparece maior do que é. Use o custo de aquisição " +
+        "da sua declaração anterior para corrigir.",
+    );
+  }
+  return notes;
 }
 
 function validate(statement, report, endPtax) {

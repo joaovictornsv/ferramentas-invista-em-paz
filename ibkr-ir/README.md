@@ -32,6 +32,12 @@ IRPF/
 
 ---
 
+## O que a ferramenta não cobre
+
+Feita para ações e ETFs negociados em dólar. Opções, desdobramentos/grupamentos (eventos corporativos), compras, vendas ou dividendos em outras moedas e vendas de ações compradas antes do período do extrato não são calculados corretamente — quando o extrato tem algum desses casos, o relatório mostra um aviso no início listando os ativos afetados.
+
+---
+
 ## Privacidade
 
 - O extrato é lido **pelo seu navegador** e **não é enviado** para nenhum servidor.

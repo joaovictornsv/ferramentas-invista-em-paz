@@ -13,9 +13,9 @@
   <div class="container">
     <a class="brand" href="./"><span class="brand-mark">IR</span> IBKR para IRPF</a>
     <nav class="nav">
-      <a href="./#como-funciona" class="hide-sm">Como funciona</a>
+      <a href="./#seguro" class="hide-sm">É seguro?</a>
       <a href="./#exportar">Exportar extrato</a>
-      <a href="./#arquivos" class="hide-sm">Arquivos</a>
+      <a href="./#duvidas" class="hide-sm">Dúvidas</a>
     </nav>
   </div>
 </header>
@@ -23,8 +23,13 @@
 <main class="container narrow">
   <div class="page-title">
     <h1>Gerar relatório do IRPF</h1>
-    <p>Tudo acontece no seu navegador: o extrato não é enviado para nenhum servidor.
-    Só as cotações do dólar (PTAX) são buscadas no site do Banco Central.</p>
+    <p>Três perguntas rápidas e o relatório fica pronto.</p>
+  </div>
+
+  <div class="trust-strip">
+    <span>🔒 <strong>Seu arquivo fica no seu computador.</strong> Ele é lido aqui no navegador e não é enviado para
+    nenhum servidor — só a cotação do dólar é buscada no Banco Central.</span>
+    <a href="./#seguro" target="_blank" rel="noopener">Por que é seguro?</a>
   </div>
 
   <form id="generator" novalidate>
@@ -37,8 +42,10 @@
         <div class="dz-title" data-default="Clique para escolher o arquivo ou arraste aqui">Clique para escolher o arquivo ou arraste aqui</div>
         <div class="dz-sub">Arquivo .csv exportado da IBKR</div>
       </label>
-      <p class="status" style="margin-top:0.75rem">Só quer ver como funciona?
-        <a href="#" id="use-example">Usar um extrato de exemplo</a>.</p>
+      <div class="form-actions" style="margin:0.9rem 0 0">
+        <button type="button" class="btn btn-secondary btn-small" id="use-example">Testar com um extrato de exemplo</button>
+        <span class="status">Dados fictícios, só para ver como funciona.</span>
+      </div>
     </section>
 
     <section class="card form-step">
@@ -51,9 +58,9 @@
     </section>
 
     <section class="card form-step">
-      <h2><span class="step-num">3</span> Valores do ano anterior</h2>
+      <h2><span class="step-num">3</span> Você já usou esta ferramenta antes?</h2>
       <p class="hint">O IRPF pede o valor de cada ação no fim do ano declarado <strong>e</strong> no fim do ano anterior.
-      Escolha a opção que vale para você:</p>
+      Sua resposta diz de onde tirar os valores do ano anterior:</p>
       <div class="choice" role="radiogroup">
         <label>
           <input type="radio" name="prior" value="json">
@@ -94,7 +101,11 @@
 
     <div class="form-actions">
       <button type="submit" class="btn btn-primary" id="submit">Gerar relatório</button>
-      <span class="status" id="status" aria-live="polite"></span>
+      <ol class="progress" id="progress" aria-live="polite" hidden>
+        <li data-step="read">Lendo o extrato no seu computador</li>
+        <li data-step="ptax">Buscando a cotação do dólar no Banco Central</li>
+        <li data-step="calc">Calculando</li>
+      </ol>
     </div>
   </form>
 
@@ -112,13 +123,22 @@
       </li>
       <li class="download-item" id="dl-json-item">
         <div class="dl-text"><strong>2. Arquivo <code id="json-name">irpf-ANO.json</code> <span class="tag tag-warn">importante</span></strong>
-          <span>Guarde! No ano que vem você envia este arquivo aqui para preencher os valores do ano anterior.</span></div>
+          <span>Guarde! No ano que vem você envia este arquivo aqui. Sem ele, você terá que digitar os valores do ano anterior à mão.</span></div>
         <span class="done-mark">✓ Baixado</span>
         <button type="button" class="btn btn-primary btn-small" id="dl-json">Baixar .json</button>
       </li>
     </ol>
 
     <div id="result-notes"></div>
+
+    <div class="callout callout-ok next-steps">
+      <p><strong>Próximos passos</strong></p>
+      <ol>
+        <li>Baixe os dois arquivos acima e guarde-os na sua pasta do IRPF.</li>
+        <li>Abra o relatório e o programa do IRPF lado a lado.</li>
+        <li>Use os botões <em>Copiar</em> do relatório para colar cada valor na declaração.</li>
+      </ol>
+    </div>
 
     <div class="form-actions">
       <button type="button" class="btn btn-secondary" id="open-tab">Abrir relatório em nova aba</button>

@@ -108,6 +108,30 @@ test("calculator: matches the Python implementation on the rich fixture", () => 
   assert.match(report.bensDireitos[2].description, / - MSFT - 190 ações /);
 });
 
+test("calculator: no unsupported-content warnings on plain USD stock statements", () => {
+  const report = computeIrpf(parseStatement(RICH), 2025, synthetic);
+  assert.deepEqual(report.unsupportedNotes, []);
+});
+
+test("calculator: warns about other currencies, options, corporate actions and missing cost", () => {
+  const extra = [
+    'Trades,Data,Order,Stocks,EUR,ASML,"2025-06-02, 10:00:00",-,-2,700,700,1400,-1,-1200,200,0,C',
+    'Trades,Data,Order,Equity and Index Options,USD,AAPL 250620C00200000,"2025-04-02, 10:00:00",-,1,2,2,-200,-1,201,0,0,O',
+    'Trades,Data,Order,Stocks,USD,NVDA,"2025-07-01, 10:00:00",-,-3,120,120,360,-1,-300,60,0,C',
+    "Dividends,Data,EUR,2025-05-02,ASML(NL0010273215) Cash Dividend EUR 1.52 per Share (Ordinary Dividend),15.20",
+    "Corporate Actions,Header,Asset Category,Currency,Report Date,Date/Time,Description,Quantity,Proceeds,Value,Realized P/L,Code",
+    'Corporate Actions,Data,Stocks,USD,2025-06-10,"2025-06-07, 20:25:00",NVDA(US67066G1040) Split 10 for 1 (NVDA.OLD),9,0,0,0,',
+  ].join("\n");
+  const report = computeIrpf(parseStatement(`${RICH}\n${extra}\n`), 2025, synthetic);
+  const notes = report.unsupportedNotes.join("\n");
+  assert.match(notes, /outras moedas \(EUR\): ASML/);
+  assert.match(notes, /Opções ou warrants no extrato \(AAPL 250620C00200000\)/);
+  assert.match(notes, /Eventos corporativos no ano .*: NVDA/);
+  assert.match(notes, /compradas antes do período do extrato \(ASML, NVDA\)/);
+  const html = generateReportHtml(report);
+  assert.match(html, /parte deste extrato não é calculada corretamente/);
+});
+
 test("calculator: prior-year values from the prior statement", () => {
   const prior = priorFromStatement(parseStatement(PRIOR_2024), 2025, synthetic);
   assert.equal(prior.get("MSFT").toFixed(2), "43345.05");

@@ -19,7 +19,7 @@ const statementInput = $("statement");
 const priorJsonInput = $("prior-json");
 const priorStatementInput = $("prior-statement");
 const errorBox = $("form-error");
-const statusEl = $("status");
+const progressEl = $("progress");
 const submitBtn = $("submit");
 const resultEl = $("result");
 
@@ -160,8 +160,7 @@ wireDropzone($("statement-zone"), statementInput, async (file) => {
 wireDropzone($("prior-json-zone"), priorJsonInput, () => {});
 wireDropzone($("prior-statement-zone"), priorStatementInput, () => {});
 
-$("use-example").addEventListener("click", async (e) => {
-  e.preventDefault();
+async function useExample() {
   try {
     const response = await fetch("exemplo/extrato-exemplo.csv");
     const text = await response.text();
@@ -171,7 +170,8 @@ $("use-example").addEventListener("click", async (e) => {
   } catch {
     showError("Não foi possível carregar o extrato de exemplo.");
   }
-});
+}
+$("use-example").addEventListener("click", useExample);
 
 // ---------- Prior-year choice ----------
 function priorChoice() {
@@ -196,6 +196,18 @@ function hideError() {
   errorBox.classList.remove("visible");
 }
 
+// ---------- Progress ----------
+function setProgress(step) {
+  progressEl.hidden = !step;
+  let reached = false;
+  for (const li of progressEl.children) {
+    const current = li.dataset.step === step;
+    li.classList.toggle("active", current);
+    li.classList.toggle("done", Boolean(step) && !current && !reached);
+    if (current) reached = true;
+  }
+}
+
 // ---------- Generate ----------
 async function generate() {
   const year = selectedYear();
@@ -203,6 +215,7 @@ async function generate() {
   const choice = priorChoice();
   if (!choice) throw new Error("Escolha uma opção sobre os valores do ano anterior (passo 3).");
 
+  setProgress("read");
   const statement = parseStatement(state.statementText);
 
   let priorJsonPositions = null;
@@ -217,12 +230,12 @@ async function generate() {
     priorStatement = parseStatement(await readText(priorStatementInput.files[0]));
   }
 
-  statusEl.textContent = "Buscando cotações do dólar (PTAX) no Banco Central…";
+  setProgress("ptax");
   const dates = ptaxDatesFor(statement, year);
   if (priorStatement) dates.add(statementEndDate(priorStatement, year - 1));
   const ptax = await fetchPtaxLookup(dates);
 
-  statusEl.textContent = "Calculando…";
+  setProgress("calc");
   let prior = { positions: null, source: "missing" };
   if (priorJsonPositions) prior = { positions: priorJsonPositions, source: "json" };
   else if (priorStatement) prior = { positions: priorFromStatement(priorStatement, year, ptax), source: "prior_statement" };
@@ -262,7 +275,7 @@ function showResult({ report, html, json }) {
   $("html-name").textContent = `irpf-${report.year}.html`;
   $("json-name").textContent = `irpf-${report.year}.json`;
 
-  const notes = [];
+  const notes = [...report.unsupportedNotes];
   if (report.valuationDate !== `${report.year}-12-31`) {
     notes.push(`Período parcial: o extrato vai só até ${brDate(report.valuationDate)}. Os valores são provisórios.`);
   }
@@ -288,9 +301,9 @@ form.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   try {
     showResult(await generate());
-    statusEl.textContent = "";
+    setProgress(null);
   } catch (err) {
-    statusEl.textContent = "";
+    setProgress(null);
     showError(err.message || String(err));
   } finally {
     submitBtn.disabled = false;
@@ -333,3 +346,4 @@ window.addEventListener("beforeunload", (e) => {
 
 fillYears();
 updatePriorBoxes();
+if (new URLSearchParams(location.search).has("exemplo")) useExample();

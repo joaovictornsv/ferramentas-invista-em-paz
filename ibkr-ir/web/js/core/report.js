@@ -23,6 +23,9 @@ th { color: var(--muted); font-weight: 600; }
 td.num { white-space: nowrap; font-variant-numeric: tabular-nums; }
 ol, ul { padding-left: 1.25rem; }
 .disclaimer { border-left: 4px solid var(--warn); color: var(--muted); background: var(--warn-bg); border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; }
+.unsupported { background: var(--warn-bg); border: 1px solid #f59e0b; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; color: #78350f; }
+.unsupported ul { margin: 0.5rem 0 0; }
+.unsupported li { margin-bottom: 0.35rem; }
 .guide-note { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 0.85rem 1rem; margin: 1rem 0; color: #1e3a5f; }
 .guide-note strong { color: #1e40af; }
 .guide-note a { color: var(--accent); font-weight: 600; }
@@ -106,6 +109,11 @@ function priorYearNote(report) {
 
 function situationNotes(report) {
   const notes = [];
+  if (report.unsupportedNotes?.length) {
+    notes.push(`<div class="unsupported"><strong>Atenção — parte deste extrato não é calculada corretamente:</strong>
+      <ul>${report.unsupportedNotes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>
+      Os totais que incluem esses itens (ganho total, vendas do mês, dividendos) também podem estar errados.</div>`);
+  }
   if (report.valuationDate !== `${report.year}-12-31`) {
     notes.push(`<div class="guide-note"><strong>Período parcial:</strong> este extrato vai só até
       ${brDate(report.valuationDate)}, não o ano completo. Os valores são <strong>provisórios</strong> — para o IRPF
