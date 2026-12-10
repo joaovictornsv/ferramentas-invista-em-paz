@@ -9,9 +9,11 @@ on:
 permissions:
   contents: read
 
+# PR runs get their own group: a PR run that starts after its merge reports refs/heads/main
+# and would otherwise cancel the deploy. Runs on main are never cancelled midway.
 concurrency:
-  group: site-${{ github.ref }}
-  cancel-in-progress: true
+  group: site-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
