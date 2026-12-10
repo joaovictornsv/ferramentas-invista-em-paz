@@ -1,5 +1,6 @@
 // btc-view app: files → panel. Everything stays in memory; nothing is stored or sent.
-import { BinanceError, parseBinanceFiles } from "./core/binance.js";
+import { ImportError } from "./core/errors.js";
+import { EXCHANGES, exchangeName, parseFiles } from "./core/import.js";
 import { renderPriceChart, renderValueChart } from "./core/charts.js";
 import { change, fmtBtc, fmtMoney, fmtPct, fmtSats } from "./core/decimal.js";
 import { EXPLAIN, METHOD, explain } from "./core/explain.js";
@@ -13,6 +14,8 @@ const state = {
   bookPromise: null,
   files: [], // [{ name, text }] — only in memory
   utcOffset: undefined, // undefined → from file name / default
+  exchanges: {}, // file name → exchange chosen by the user; missing → detected from the file
+  flash: "", // one-off message shown above the summary
   parsed: null,
   coverage: null,
   currency: "BRL",
@@ -136,19 +139,20 @@ async function loadFiles(files) {
     const texts = await Promise.all(files.map(async (f) => ({ name: f.name, text: await f.text() })));
     state.files = texts;
     state.utcOffset = undefined;
+    state.exchanges = {};
     state.returnedDeposits = new Set();
     await analyze();
   } catch (err) {
     setStatus("");
-    showUploadError(err instanceof BinanceError ? err.message : `Erro inesperado: ${err.message}`);
-    if (!(err instanceof BinanceError)) console.error(err);
+    showUploadError(err instanceof ImportError ? err.message : `Erro inesperado: ${err.message}`);
+    if (!(err instanceof ImportError)) console.error(err);
   }
 }
 
 async function analyze() {
   setStatus("Carregando preços…");
   const book = await loadPrices();
-  state.parsed = parseBinanceFiles(state.files, { utcOffset: state.utcOffset });
+  state.parsed = parseFiles(state.files, { utcOffset: state.utcOffset, exchanges: state.exchanges });
   state.coverage = currencyCoverage(state.parsed.transactions, book);
   if (!state.coverage.brlAvailable) state.currency = "USD";
   if (!state.parsed.transactions.some((t) => t.kind === "sell")) state.view = "all";
@@ -168,7 +172,9 @@ function clearAll() {
   state.currency = "BRL";
   state.view = "all";
   state.utcOffset = undefined;
-  for (const id of ["alerts", "notes", "lede", "cards", "cycle-table", "cycles-table", "chart-price", "chart-value", "price-takeaway", "value-takeaway", "tx-table", "method", "files-summary", "tz-slot", "tz-source"]) {
+  state.exchanges = {};
+  state.flash = "";
+  for (const id of ["exchange-slot", "alerts", "notes", "lede", "cards", "cycle-table", "cycles-table", "chart-price", "chart-value", "price-takeaway", "value-takeaway", "tx-table", "method", "files-summary", "tz-slot", "tz-source"]) {
     $(id).replaceChildren();
   }
   $("settings").open = false;
@@ -225,15 +231,58 @@ function renderToolbar() {
   });
   const sourceText = {
     file: "Lido do nome do arquivo. Só mude se os horários das transações estiverem errados.",
-    default: "O nome do arquivo não informa o fuso; usamos o horário de Brasília (UTC−3).",
+    default:
+      files[0].exchange === "bipa"
+        ? "A Bipa usa o horário de Brasília (UTC−3). Só mude se os horários das transações estiverem errados."
+        : "O nome do arquivo não informa o fuso; usamos o horário de Brasília (UTC−3).",
     override: "Escolhido por você.",
     utc: "O arquivo já vem em UTC, então não há o que ajustar.",
   }[offsetSource];
+  const names = [...new Set(files.map((f) => exchangeName(f.exchange)))].join(" e ");
   $("files-summary").replaceChildren(
-    `${files.length === 1 ? files[0].name : `${files.length} arquivos`} · ${state.parsed.transactions.length} operações${duplicates ? ` (${duplicates} repetidas ignoradas)` : ""}`,
+    `${files.length === 1 ? files[0].name : `${files.length} arquivos`} · ${names} · ${state.parsed.transactions.length} operações${duplicates ? ` (${duplicates} repetidas ignoradas)` : ""}`,
   );
+  renderExchangePicker();
   $("tz-slot").replaceChildren(offsetSource === "utc" ? "UTC" : select);
   $("tz-source").textContent = sourceText;
+}
+
+/** One select per file: the exchange we detected, which the user can change. */
+function renderExchangePicker() {
+  const { files } = state.parsed;
+  const items = files.map((f, i) => {
+    const id = `exchange-${i}`;
+    const select = el("select", { id });
+    for (const x of Object.values(EXCHANGES)) {
+      select.append(el("option", { value: x.id, selected: x.id === f.exchange }, x.name));
+    }
+    select.addEventListener("change", () => switchExchange(f.name, select.value));
+    const chosen = state.exchanges[f.name];
+    const how = chosen && chosen !== f.detected ? "Escolhida por você." : "Detectada pelo formato do arquivo. Troque se estiver errada.";
+    return el(
+      "div",
+      { class: "setting" },
+      el("label", { for: id }, files.length === 1 ? "Corretora" : `Corretora de ${f.name}`),
+      select,
+      el("p", { class: "muted" }, how),
+    );
+  });
+  $("exchange-slot").replaceChildren(...items);
+}
+
+async function switchExchange(fileName, exchange) {
+  const before = state.exchanges[fileName];
+  state.exchanges[fileName] = exchange;
+  state.returnedDeposits = new Set();
+  try {
+    await analyze();
+  } catch (err) {
+    if (!(err instanceof ImportError)) console.error(err);
+    if (before) state.exchanges[fileName] = before;
+    else delete state.exchanges[fileName];
+    state.flash = `Não deu para ler "${fileName}" como ${exchangeName(exchange)}. ${err.message} Mantivemos a corretora anterior.`;
+    await analyze();
+  }
 }
 
 function renderAlerts() {
@@ -241,6 +290,13 @@ function renderAlerts() {
   const p = state.portfolio;
   const box = []; // problems that change the numbers: above the summary
   const notes = []; // neutral facts: below the cards
+  if (state.flash) {
+    const close = el("button", { type: "button", class: "close", "aria-label": "Fechar aviso" }, "×");
+    const alert = el("div", { class: "alert error dismissible", role: "alert" }, close, el("strong", {}, "Corretora não alterada"), state.flash);
+    close.addEventListener("click", () => alert.remove());
+    box.push(alert);
+    state.flash = "";
+  }
   if (!state.coverage.brlAvailable) {
     notes.push(
       el(
@@ -318,7 +374,7 @@ function renderSummary() {
 
   const holdingSubs = [
     [num(fmtSats(p.holding))],
-    ["Na Binance ", num(fmtBtc(p.exchange))],
+    ...state.parsed.sources.map((s) => [`Na ${exchangeName(s)} `, num(fmtBtc(p.exchanges.get(s)))]),
     ["Na sua carteira ", num(fmtBtc(p.wallet)), info("wallet")],
   ];
   const avgVsNow = change(p.now.price, p.avgCost);
@@ -483,6 +539,7 @@ const OP_LABELS = {
   "deposit-return": "Volta da carteira",
   "deposit-partial-return": "Volta da carteira",
   withdraw: "Saque",
+  fee: "Taxa de rede",
 };
 function opLabel(row) {
   if (row.tx.rawOp === "Binance Convert") return row.tx.btc.gt(0) ? "Conversão (entrada)" : "Conversão (saída)";
@@ -541,7 +598,7 @@ function renderTable() {
     {},
     rows.map((r) => {
       const chg = r.price ? change(now, r.price) : null;
-      const neutral = r.tx.kind === "withdraw" || r.effect === "deposit-return";
+      const neutral = r.tx.kind === "withdraw" || r.tx.kind === "fee" || r.effect === "deposit-return";
       const opCell = el("td", {}, el("span", { class: `op ${r.effect === "deposit-partial-return" ? "deposit-return" : r.effect}` }, opLabel(r)));
       if (r.tx.kind === "deposit") {
         const checked = state.returnedDeposits.has(r.tx.id);
@@ -558,6 +615,7 @@ function renderTable() {
       const priceCell = el("td", { class: "n" }, r.price ? money(r.price, { decimals: 0 }) : "sem preço");
       if (r.priceSource === "day") priceCell.prepend(info("dayPrice", null, { tag: "dia" }), " ");
       if (r.priceSource === "last") priceCell.prepend(info("lastPrice", null, { tag: "recente" }), " ");
+      if (r.priceSource === "file") priceCell.prepend(info("filePrice", { exchange: exchangeName(r.tx.source) }, { tag: "extrato" }), " ");
       return el(
         "tr",
         {},
@@ -590,11 +648,12 @@ async function loadExample() {
     const text = await res.text();
     state.files = [{ name: "binance-exemplo (UTC-3).csv", text }];
     state.utcOffset = undefined;
+    state.exchanges = {};
     state.returnedDeposits = new Set();
     await analyze();
   } catch (err) {
     setStatus("");
-    showUploadError(err instanceof BinanceError ? err.message : `Erro inesperado: ${err.message}`);
+    showUploadError(err instanceof ImportError ? err.message : `Erro inesperado: ${err.message}`);
   }
 }
 

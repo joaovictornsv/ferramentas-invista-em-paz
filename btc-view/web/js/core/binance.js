@@ -8,8 +8,7 @@
 
 import { parseCsv } from "./csv.js";
 import { Big } from "./decimal.js";
-
-export class BinanceError extends Error {}
+import { ImportError } from "./errors.js";
 
 export const DEFAULT_UTC_OFFSET = -3;
 const HOUR = 3_600_000;
@@ -56,6 +55,11 @@ function normalizeLocal(text) {
   return `${year}-${p(m[2])}-${p(m[3])} ${p(m[4])}:${p(m[5])}:${p(m[6])}`;
 }
 
+/** True when the header row looks like a Binance Transaction History export. */
+export function isBinanceHeader(header) {
+  return detectColumns(header) != null;
+}
+
 function detectColumns(header) {
   const clean = header.map((h) => h.trim());
   for (const [lang, cols] of Object.entries(COLUMNS)) {
@@ -74,10 +78,10 @@ function detectColumns(header) {
  */
 export function parseBinanceFile(text, { name = "", utcOffset } = {}) {
   const rows = parseCsv(text);
-  if (!rows.length) throw new BinanceError(name ? `O arquivo "${name}" está vazio.` : "O arquivo está vazio.");
+  if (!rows.length) throw new ImportError(name ? `O arquivo "${name}" está vazio.` : "O arquivo está vazio.");
   const cols = detectColumns(rows[0]);
   if (!cols) {
-    throw new BinanceError(
+    throw new ImportError(
       `${name ? `"${name}" n` : "N"}ão parece ser o Histórico de Transações da Binance. ` +
         "Esperávamos as colunas Tempo, Operação, Moeda e Alterar.",
     );
@@ -104,12 +108,12 @@ export function parseBinanceFile(text, { name = "", utcOffset } = {}) {
     if ((r[idx.coin] || "").trim() !== "BTC") continue;
     const rawTime = (r[idx.time] || "").trim();
     const ts = parseLocalTime(rawTime, offset);
-    if (ts == null) throw new BinanceError(`Data inválida na linha ${i + 1}: "${rawTime}".`);
+    if (ts == null) throw new ImportError(`Data inválida na linha ${i + 1}: "${rawTime}".`);
     let btc;
     try {
       btc = new Big((r[idx.amount] || "").trim());
     } catch {
-      throw new BinanceError(`Quantidade inválida na linha ${i + 1}: "${r[idx.amount]}".`);
+      throw new ImportError(`Quantidade inválida na linha ${i + 1}: "${r[idx.amount]}".`);
     }
     if (btc.eq(0)) continue;
     const rawOp = (r[idx.op] || "").trim();
@@ -128,55 +132,3 @@ export function parseBinanceFile(text, { name = "", utcOffset } = {}) {
   }
   return { rows: out, utcOffset: offset, offsetSource };
 }
-
-/**
- * Parse and merge several Binance exports. Overlapping exports repeat rows, so a row that
- * appears in more than one file counts once. Inside a single file every row counts: two
- * identical buys in the same second are possible.
- *
- * @param {{ name: string, text: string }[]} files
- * @param {{ utcOffset?: number }} opts
- */
-export function parseBinanceFiles(files, { utcOffset } = {}) {
-  if (!files.length) throw new BinanceError("Nenhum arquivo selecionado.");
-  const counts = new Map(); // key → { tx, max }
-  const perFile = [];
-  for (const f of files) {
-    const parsed = parseBinanceFile(f.text, { name: f.name, utcOffset });
-    perFile.push({ name: f.name, utcOffset: parsed.utcOffset, offsetSource: parsed.offsetSource, rows: parsed.rows.length });
-    const local = new Map();
-    for (const tx of parsed.rows) {
-      const key = `${tx.ts}|${tx.rawOp}|${tx.btc.toFixed()}|${tx.account}`;
-      const entry = local.get(key) ?? { list: [] };
-      entry.list.push(tx);
-      local.set(key, entry);
-    }
-    for (const [key, { list }] of local) {
-      const prev = counts.get(key);
-      if (!prev) counts.set(key, list);
-      else if (list.length > prev.length) counts.set(key, list);
-    }
-  }
-
-  const all = [...counts.values()].flat();
-  const totalRows = perFile.reduce((a, f) => a + f.rows, 0);
-  if (!all.length) {
-    throw new BinanceError(
-      "Nenhuma operação com BTC encontrada. Confira se o período do export inclui suas compras de bitcoin.",
-    );
-  }
-  all.sort((a, b) => a.ts - b.ts || order(a) - order(b));
-  all.forEach((tx, i) => (tx.id = `t${i}`));
-
-  const transactions = all.filter((t) => t.kind !== "unknown");
-  const unknown = all.filter((t) => t.kind === "unknown");
-  return {
-    transactions,
-    unknown,
-    files: perFile,
-    duplicates: totalRows - all.length,
-  };
-}
-
-// Within the same second, apply BTC coming in before BTC going out.
-const order = (tx) => (tx.btc.gt(0) ? 0 : 1);

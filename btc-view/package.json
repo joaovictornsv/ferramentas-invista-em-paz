@@ -2,7 +2,7 @@
   "name": "btc-view",
   "private": true,
   "type": "module",
-  "description": "Painel do seu BTC a partir do histórico de transações da Binance, calculado no navegador.",
+  "description": "Painel do seu BTC a partir do histórico de transações da Binance ou do extrato da Bipa, calculado no navegador.",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/*.test.mjs",

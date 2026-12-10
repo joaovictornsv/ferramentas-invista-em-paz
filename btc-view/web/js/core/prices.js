@@ -95,10 +95,10 @@ export function createPriceBook(hourlyJson, dailyJson) {
  * price has a BRL price; otherwise everything is shown in USD, never a mix.
  */
 export function currencyCoverage(transactions, book) {
-  const needsPrice = transactions.filter((t) => t.kind !== "withdraw");
+  const needsPrice = transactions.filter((t) => t.kind !== "withdraw" && t.kind !== "fee");
   const firstTs = transactions.length ? transactions[0].ts : null;
-  const brlMissing = needsPrice.filter((t) => !book.priceAt(t.ts, "BRL"));
-  const unpriced = needsPrice.filter((t) => !book.priceAt(t.ts, "USD"));
+  const brlMissing = needsPrice.filter((t) => !t.fiat?.BRL && !book.priceAt(t.ts, "BRL"));
+  const unpriced = needsPrice.filter((t) => !t.fiat?.USD && !book.priceAt(t.ts, "USD"));
   return {
     brlAvailable: brlMissing.length === 0,
     brlStart: book.firstTs("BRL"),

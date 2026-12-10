@@ -1129,6 +1129,12 @@ details.where a,
   color: var(--muted);
 }
 
+details.where h3 {
+  margin: 16px 0 0;
+  font-size: 16px;
+  color: var(--on-cobalt);
+}
+
 details.where ol {
   margin: 8px 0 12px;
   padding-left: 22px;
@@ -1158,6 +1164,29 @@ details.where li {
 .alert.error {
   border-color: var(--neg);
   background: var(--neg-soft);
+}
+
+.alert.dismissible {
+  position: relative;
+  padding-right: 56px;
+}
+
+.alert .close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 400 26px/1 var(--sans);
+  cursor: pointer;
+}
+
+.alert .close:hover {
+  background: var(--neg-soft);
+  outline: 2px solid currentColor;
 }
 
 .alert strong {
@@ -1301,6 +1330,12 @@ details.where li {
 .settings-body p {
   margin: 8px 0 0;
   font-size: 13px;
+}
+
+.settings-body .setting {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
 }
 
 .settings select {

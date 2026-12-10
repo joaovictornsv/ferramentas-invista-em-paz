@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seu painel · btc-view</title>
-  <meta name="description" content="Envie o extrato da Binance e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
+  <meta name="description" content="Envie o extrato da Binance ou da Bipa e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://btc-view.joaovictornsv.dev/ver.html">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -15,7 +15,7 @@
   <meta property="og:locale" content="pt_BR">
   <meta property="og:url" content="https://btc-view.joaovictornsv.dev/ver.html">
   <meta property="og:title" content="Seu painel de bitcoin · btc-view">
-  <meta property="og:description" content="Envie o extrato da Binance e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
+  <meta property="og:description" content="Envie o extrato da Binance ou da Bipa e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
   <meta property="og:image" content="https://btc-view.joaovictornsv.dev/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -42,8 +42,8 @@
     <!-- 1. Upload -->
     <section class="field upload-field" id="upload" aria-labelledby="upload-title">
       <div class="wrap upload">
-      <h1 id="upload-title">Envie seu extrato da Binance</h1>
-      <p>É o arquivo de <strong>Histórico de transações</strong>, em CSV. Se ele veio dividido em vários arquivos, envie todos de uma vez.</p>
+      <h1 id="upload-title">Envie seu extrato da Binance ou da Bipa</h1>
+      <p>É o arquivo de <strong>Histórico de transações</strong> da Binance ou o <strong>extrato</strong> da Bipa, em CSV. Reconhecemos a corretora pelo formato do arquivo. Se ele veio dividido em vários arquivos, envie todos de uma vez.</p>
 
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".csv,text/csv" multiple>
@@ -66,12 +66,19 @@
 
       <details class="more where">
         <summary>Onde encontro esse arquivo?</summary>
+        <h3>Binance</h3>
         <ol>
           <li>No site da Binance, abra <strong>Carteira → Histórico de transações</strong> (em inglês, <em>Wallet → Transaction History</em>).</li>
           <li>Clique em <strong>Exportar</strong>, escolha <strong>CSV</strong> e o período desde a sua primeira compra de BTC.</li>
           <li>Espere a Binance preparar o arquivo, baixe e arraste aqui.</li>
         </ol>
-        <p class="muted">Se a Binance limitar o período, exporte em partes (um arquivo por ano, por exemplo) e envie todos juntos. <a href="./#como-usar">Mais detalhes</a></p>
+        <p class="muted">Se a Binance limitar o período, exporte em partes (um arquivo por ano, por exemplo) e envie todos juntos.</p>
+        <h3>Bipa</h3>
+        <ol>
+          <li>No app da Bipa, abra o <strong>extrato</strong> e peça a exportação em <strong>CSV</strong>.</li>
+          <li>Escolha os meses desde a sua primeira compra de BTC, baixe e arraste aqui.</li>
+        </ol>
+        <p class="muted"><a href="./#como-usar">Mais detalhes</a></p>
       </details>
       </div>
     </section>
@@ -83,6 +90,7 @@
         <details class="settings" id="settings">
           <summary>Ajustes</summary>
           <div class="settings-body">
+            <div id="exchange-slot"></div>
             <label for="tz">Fuso horário do arquivo</label>
             <span id="tz-slot"></span>
             <p class="muted" id="tz-source"></p>

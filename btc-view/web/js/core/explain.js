@@ -16,7 +16,12 @@ export const EXPLAIN = {
   },
   txPrice: {
     title: "Preço em cada transação",
-    text: "A Binance não informa quanto você pagou. Usamos o preço médio negociado na Binance na hora da transação. Spread e taxas não entram, então o custo real tende a ser um pouco maior.",
+    text: "Quando o extrato traz o valor em reais (Bipa), usamos esse valor, com as taxas. Quando não traz (Binance), usamos o preço médio negociado na Binance na hora da transação; aí spread e taxas não entram, e o custo real tende a ser um pouco maior.",
+    more: "precos",
+  },
+  filePrice: {
+    title: "Valor do extrato",
+    text: "Valor em reais informado pela {exchange} no extrato, com as taxas. O preço é esse valor dividido pela quantidade de BTC.",
     more: "precos",
   },
   dayPrice: {
@@ -41,7 +46,7 @@ export const EXPLAIN = {
   },
   wallet: {
     title: "Na sua carteira",
-    text: "Soma dos saques, com a taxa de rede. Considera que você não moveu esse BTC desde então.",
+    text: "Soma dos saques. Considera que você não moveu esse BTC desde então. Quando o extrato informa a taxa de rede (Bipa), ela fica de fora; quando não informa (Binance), ela está incluída.",
     more: "saques",
   },
   cycle: {
@@ -89,9 +94,9 @@ export const METHOD = [
     id: "precos",
     title: "De onde vem o preço de cada transação",
     paragraphs: [
-      "O arquivo da Binance traz só a quantidade de BTC de cada operação, não quanto você pagou. Por isso estimamos o valor pelo preço de mercado no momento da transação.",
-      "Usamos o preço médio ponderado por volume (VWAP) da hora da transação no par BTC/BRL da Binance (ou BTC/USDT, em dólar). É o preço médio que as pessoas realmente pagaram naquela hora. Quando ninguém negociou naquela hora, o que acontecia às vezes em reais em 2020 e 2021, usamos o preço médio do dia.",
-      "Spread e taxas da Binance não entram, então o seu custo real tende a ser um pouco maior que o mostrado.",
+      "O extrato da Bipa traz quanto você pagou em cada compra e quanto recebeu em cada venda, em reais e com as taxas. Nesses casos usamos o valor do extrato, marcado como \"extrato\" na tabela de transações.",
+      "O arquivo da Binance traz só a quantidade de BTC de cada operação, não quanto você pagou. Aí estimamos o valor pelo preço de mercado no momento da transação: o preço médio ponderado por volume (VWAP) da hora no par BTC/BRL da Binance (ou BTC/USDT, em dólar). É o preço médio que as pessoas realmente pagaram naquela hora. Quando ninguém negociou naquela hora, o que acontecia às vezes em reais em 2020 e 2021, usamos o preço médio do dia.",
+      "Nas operações estimadas, spread e taxas não entram, então o seu custo real tende a ser um pouco maior que o mostrado. Depósitos, e qualquer valor em dólar, também usam o preço de mercado.",
       "Os preços vêm de um arquivo que o próprio site serve, atualizado uma vez por dia. Todo mundo baixa o mesmo arquivo inteiro, então ninguém fica sabendo quais datas importam para você. O \"valor hoje\" usa o último preço desse arquivo.",
     ],
   },
@@ -102,23 +107,24 @@ export const METHOD = [
       "Usamos o método do custo médio. Cada compra soma o BTC e o quanto ele custou. O preço médio é o custo total dividido pelo BTC que você tem.",
       "Uma venda tira BTC pelo preço médio daquele momento, então o preço médio não muda. A diferença entre o valor da venda e esse custo é o lucro (ou prejuízo) realizado.",
       "Total investido é o custo do BTC que você tem hoje. \"Total que você já comprou\" soma todas as compras, inclusive o BTC que você já vendeu. \"Se vendesse hoje\" (lucro não realizado) é o valor hoje menos o total investido; \"já embolsado em vendas\" (lucro realizado) soma o resultado de cada venda.",
-      "Contam como compra: \"Buy Crypto With Fiat\" e \"Binance Convert\" que adiciona BTC. Contam como venda: \"Sell Crypto to Fiat\" e \"Binance Convert\" que tira BTC.",
+      "Na Binance, contam como compra \"Buy Crypto With Fiat\" e \"Binance Convert\" que adiciona BTC; contam como venda \"Sell Crypto to Fiat\" e \"Binance Convert\" que tira BTC. Na Bipa, \"COMPRA\" e \"VENDA\".",
     ],
   },
   {
     id: "saques",
     title: "Saques para a sua carteira",
     paragraphs: [
-      "Um saque (\"Withdraw\") só muda o BTC de lugar: sai da Binance e vai para \"Na sua carteira\". O seu saldo total de BTC e o custo não mudam.",
-      "O valor em \"Na sua carteira\" é a soma dos saques, com a taxa de rede incluída, então chegou um pouco menos. Consideramos que você não moveu esse BTC desde então.",
+      "Um saque (\"Withdraw\" na Binance; \"SAQUE\" ou \"ENVIO_ONCHAIN\" na Bipa) só muda o BTC de lugar: sai da corretora e vai para \"Na sua carteira\". O seu saldo total de BTC e o custo não mudam.",
+      "Na Binance, o valor em \"Na sua carteira\" é a soma dos saques com a taxa de rede incluída, então chegou um pouco menos. A Bipa informa a taxa de rede de cada envio: ela aparece como \"Taxa de rede\", sai do seu saldo de BTC e o custo continua o mesmo, então o preço médio sobe um pouquinho.",
+      "Consideramos que você não moveu o BTC da sua carteira desde então.",
     ],
   },
   {
     id: "depositos",
     title: "Depósitos",
     paragraphs: [
-      "Um depósito (\"Deposit\") pode ser BTC novo (comprado em outro lugar, recebido de alguém) ou BTC que voltou da sua própria carteira. O arquivo não diz qual dos dois.",
-      "Por padrão contamos o depósito como uma compra ao preço da hora. Na tabela de transações, você pode marcar \"voltou da minha carteira\": aí o depósito só move BTC de \"Na sua carteira\" para \"Na Binance\", sem mudar o custo. Essa marcação fica só nesta página e some quando você fecha a aba.",
+      "Um depósito de BTC na corretora pode ser BTC novo (comprado em outro lugar, recebido de alguém) ou BTC que voltou da sua própria carteira. O arquivo não diz qual dos dois.",
+      "Por padrão contamos o depósito como uma compra ao preço da hora. Na tabela de transações, você pode marcar \"voltou da minha carteira\": aí o depósito só move BTC de \"Na sua carteira\" de volta para a corretora, sem mudar o custo. Essa marcação fica só nesta página e some quando você fecha a aba.",
     ],
   },
   {
@@ -134,7 +140,8 @@ export const METHOD = [
     id: "moedas",
     title: "Reais e dólares",
     paragraphs: [
-      "A Binance negocia BTC em reais desde 13/10/2020 e em dólar (USDT) desde 17/08/2017. Se o seu histórico tem transações anteriores a 13/10/2020, não existe preço em reais para elas, e todo o painel passa a ser mostrado em dólar. Não misturamos as duas moedas no mesmo custo médio.",
+      "Os preços de mercado vêm da Binance, que negocia BTC em reais desde 13/10/2020 e em dólar (USDT) desde 17/08/2017. Se o seu histórico tem transações anteriores a 13/10/2020 sem valor em reais no extrato, não existe preço em reais para elas, e todo o painel passa a ser mostrado em dólar. Não misturamos as duas moedas no mesmo custo médio.",
+      "Em dólar, até as compras da Bipa usam o preço de mercado da hora, porque o extrato só traz o valor em reais.",
       "Transações anteriores a 17/08/2017 ficam sem preço: entram só na quantidade de BTC e aparecem num aviso.",
     ],
   },

@@ -5,12 +5,10 @@ import { test } from "node:test";
 
 import { parseCsv } from "../web/js/core/csv.js";
 import { Big, fmtBtc, fmtMoney, fmtPct, fmtSats } from "../web/js/core/decimal.js";
-import {
-  BinanceError,
-  offsetFromFileName,
-  parseBinanceFile,
-  parseBinanceFiles,
-} from "../web/js/core/binance.js";
+import { offsetFromFileName, parseBinanceFile } from "../web/js/core/binance.js";
+import { parseBipaTime } from "../web/js/core/bipa.js";
+import { ImportError } from "../web/js/core/errors.js";
+import { detectExchange, parseBinanceFiles, parseFiles } from "../web/js/core/import.js";
 import { createPriceBook, currencyCoverage, decodeSeries } from "../web/js/core/prices.js";
 import { computePortfolio, dailyValueSeries } from "../web/js/core/portfolio.js";
 import { EXPLAIN, explain } from "../web/js/core/explain.js";
@@ -149,15 +147,113 @@ test("binance: overlapping files count a row once; repeats inside one file count
 });
 
 test("binance: friendly errors for other files and exports with no BTC", () => {
-  assert.throws(() => parse("Date,Description,Amount\n2025-01-01,foo,1\n"), BinanceError);
+  assert.throws(() => parse("Date,Description,Amount\n2025-01-01,foo,1\n"), ImportError);
   assert.throws(() => parse(csv(row("2026-03-01 10:00:00", "Deposit", "100", "USDT"))), /Nenhuma operação com BTC/);
-  assert.throws(() => parse(""), BinanceError);
+  assert.throws(() => parse(""), ImportError);
 });
 
 test("binance: English export (UTC times) is accepted", () => {
   const text = "User_ID,UTC_Time,Account,Operation,Coin,Change,Remark\n1,2026-03-01 10:00:00,Spot,Deposit,BTC,0.5,\n";
   const { transactions } = parseBinanceFiles([{ name: "en.csv", text }]);
   assert.equal(transactions[0].ts, Date.UTC(2026, 2, 1, 10));
+});
+
+// ---------------------------------------------------------------- bipa
+
+const BIPA_HEADER =
+  "Ativo,E/S,Tipo_Transacao,Valor da operacao,Valor liquido da operacao,Qtd de ativo,Taxa (%),Taxa (Ativo),Taxa (Qtd de ativo),Cotacao (Reais),Origem,Destino,Data";
+const bipaCsv = (...lines) => [BIPA_HEADER, ...lines].join("\n");
+// Synthetic rows with the shapes of a real statement: a buy without fee, a buy with a BRL fee,
+// two withdrawals with a BTC fee.
+const BIPA_SAMPLE = bipaCsv(
+  "BTC,Entrada,COMPRA,500.00,500.00,0.00200000,0.00,BRL,0.00,250000.00,CONTA_BANCARIA,CONTA_BITCOIN,10/11/2026 09:15:00",
+  "BTC,Saida,ENVIO_ONCHAIN,480.00,468.00,0.00200000,2.50,BTC,0.00005000,240000.00,CONTA_BITCOIN,WALLET_EXTERNA,10/11/2026 18:00:00",
+  "BTC,Entrada,COMPRA,800.00,788.00,0.00350000,1.50,BRL,12.00,225142.86,CONTA_BANCARIA,CONTA_BITCOIN,02/12/2026 14:20:00",
+  "BTC,Saida,SAQUE,770.00,759.00,0.00350000,1.43,BTC,0.00005000,220000.00,CONTA_BITCOIN,WALLET_EXTERNA,02/12/2026 15:00:00",
+);
+
+test("import: detects the exchange from the header", () => {
+  assert.equal(detectExchange(BIPA_SAMPLE), "bipa");
+  assert.equal(detectExchange(csv(row("2026-03-01 10:00:00", "Deposit", "1"))), "binance");
+  assert.equal(detectExchange("\uFEFFAtivo,E/S,Tipo_Transacao,Qtd de ativo,Data\n"), "bipa");
+  assert.equal(detectExchange("Date,Description,Amount\n"), null);
+  assert.throws(() => parseFiles([{ name: "x.csv", text: "Date,Description,Amount\n1,2,3\n" }]), /Binance e da Bipa/);
+});
+
+test("import: a file read as the wrong exchange fails with a clear message", () => {
+  assert.throws(() => parseFiles([{ name: "x.csv", text: BIPA_SAMPLE }], { exchanges: { "x.csv": "binance" } }), /Binance/);
+  assert.throws(
+    () => parseFiles([{ name: "x.csv", text: csv(row("2026-03-01 10:00:00", "Deposit", "1")) }], { exchanges: { "x.csv": "bipa" } }),
+    /extrato da Bipa/,
+  );
+});
+
+test("bipa: Brasília time, buys with the BRL paid, withdrawals split from the network fee", () => {
+  assert.deepEqual(parseBipaTime("02/12/2026 15:00:00", -3), { ts: Date.UTC(2026, 11, 2, 18), localTime: "2026-12-02 15:00:00" });
+  const r = parseFiles([{ name: "extrato.csv", text: BIPA_SAMPLE }]);
+  assert.equal(r.files[0].exchange, "bipa");
+  assert.equal(r.files[0].offsetSource, "default");
+  assert.deepEqual(r.sources, ["bipa"]);
+  assert.deepEqual(
+    r.transactions.map((t) => [t.kind, t.btc.toFixed()]),
+    [
+      ["buy", "0.002"],
+      ["withdraw", "-0.00195"],
+      ["fee", "-0.00005"],
+      ["buy", "0.0035"],
+      ["withdraw", "-0.00345"],
+      ["fee", "-0.00005"],
+    ],
+  );
+  assert.equal(r.transactions[3].fiat.BRL.toFixed(2), "800.00"); // what left the bank, fee included
+  assert.equal(r.unknown.length, 0);
+});
+
+test("bipa: other types by direction and destination; other assets ignored; sales use the net BRL", () => {
+  const r = parseFiles([
+    {
+      name: "extrato.csv",
+      text: bipaCsv(
+        "BTC,Entrada,COMPRA,500.00,500.00,0.002,0.00,BRL,0.00,250000.00,CONTA_BANCARIA,CONTA_BITCOIN,01/12/2026 10:00:00",
+        "BTC,Saida,VENDA,300.00,297.00,0.001,1.00,BRL,3.00,300000.00,CONTA_BITCOIN,CONTA_BANCARIA,02/12/2026 10:00:00",
+        "BTC,Entrada,DEPOSITO_LIGHTNING,100.00,100.00,0.0004,0.00,BTC,0.00,250000.00,WALLET_EXTERNA,CONTA_BITCOIN,03/12/2026 10:00:00",
+        "BTC,Saida,ALGO_NOVO,1.00,1.00,0.00001,0.00,BTC,0.00,250000.00,CONTA_BITCOIN,OUTRA_CONTA,04/12/2026 10:00:00",
+        "USDT,Entrada,COMPRA,500.00,500.00,100,0.00,BRL,0.00,5.00,CONTA_BANCARIA,CONTA_USDT,04/12/2026 11:00:00",
+      ),
+    },
+  ]);
+  assert.deepEqual(r.transactions.map((t) => t.kind), ["buy", "sell", "deposit"]);
+  assert.equal(r.transactions[1].fiat.BRL.toFixed(2), "297.00");
+  assert.deepEqual(r.unknown.map((t) => t.rawOp), ["ALGO_NOVO"]);
+});
+
+test("portfolio: Bipa uses the BRL from the file and network fees raise the average cost", () => {
+  const book = bookByDay({});
+  const { transactions } = parseFiles([{ name: "extrato.csv", text: BIPA_SAMPLE }]);
+  const p = computePortfolio(transactions, book, "BRL");
+  assert.equal(p.rows[0].priceSource, "file");
+  assert.equal(p.rows[0].value.toFixed(2), "500.00");
+  assert.equal(p.contributed.toFixed(2), "1300.00");
+  assert.equal(p.invested.toFixed(2), "1300.00"); // fees stay in the cost
+  assert.equal(p.holding.toFixed(), "0.0054"); // 0.0055 bought − 2 × 0.00005 in fees
+  assert.equal(p.wallet.toFixed(), "0.0054");
+  assert.equal(p.exchanges.get("bipa").toFixed(), "0");
+  assert.equal(p.holding.toFixed(), p.wallet.plus(p.exchange).toFixed());
+  // In USD there is no value in the file, so the market price is used.
+  const usd = computePortfolio(transactions, book, "USD");
+  assert.notEqual(usd.rows[0].priceSource, "file");
+});
+
+test("import: Binance and Bipa files together, each kept on its own exchange", () => {
+  const r = parseFiles([
+    { name: "binance (UTC-3).csv", text: csv(row("2026-03-01 10:00:00", "Buy Crypto With Fiat", "0.01")) },
+    { name: "extrato.csv", text: BIPA_SAMPLE },
+  ]);
+  assert.deepEqual(r.files.map((f) => f.exchange), ["binance", "bipa"]);
+  assert.deepEqual(r.sources.sort(), ["binance", "bipa"]);
+  const p = computePortfolio(r.transactions, bookByDay({}), "BRL");
+  assert.equal(p.exchanges.get("binance").toFixed(), "0.01");
+  assert.equal(p.exchanges.get("bipa").toFixed(), "0");
 });
 
 // ---------------------------------------------------------------- prices

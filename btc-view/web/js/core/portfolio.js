@@ -6,6 +6,11 @@
 // - sell: removes BTC at the average cost; the difference to the sale value is realized P/L.
 //   The average cost per BTC does not change.
 // - withdraw: moves BTC to the user's wallet; no change to holding or cost.
+// - fee: BTC paid as a network fee on a withdrawal. It leaves the holding but the cost stays,
+//   so the average cost of what is left goes up a little.
+//
+// Value of each transaction: the BRL the exchange wrote in the file (`tx.fiat`, Bipa) when it
+// has one for the chosen currency, otherwise BTC × the market price at that hour.
 
 import { Big, ZERO } from "./decimal.js";
 
@@ -23,6 +28,7 @@ export function computePortfolio(transactions, book, currency, { returnedDeposit
   let cost = ZERO; // cost basis of `held`
   let wallet = ZERO;
   let exchange = ZERO;
+  const exchanges = new Map(); // source → BTC still on that exchange
   let contributed = ZERO; // every buy, including BTC sold later
   let realized = ZERO;
   let realizedKnown = true;
@@ -42,12 +48,14 @@ export function computePortfolio(transactions, book, currency, { returnedDeposit
   };
 
   for (const tx of transactions) {
-    const p = book.priceAt(tx.ts, currency);
-    const price = p?.price ?? null;
     const amount = tx.btc.abs();
-    const value = price ? amount.times(price) : null;
+    const fiat = tx.fiat?.[currency];
+    const p = fiat ? { price: fiat.div(amount), source: "file" } : book.priceAt(tx.ts, currency);
+    const price = p?.price ?? null;
+    const value = fiat ?? (price ? amount.times(price) : null);
     const row = { tx, price, priceSource: p?.source ?? null, value, effect: tx.kind };
     exchange = exchange.plus(tx.btc);
+    exchanges.set(tx.source, (exchanges.get(tx.source) ?? ZERO).plus(tx.btc));
 
     if (tx.kind === "buy") {
       addBuy(amount, value);
@@ -63,6 +71,10 @@ export function computePortfolio(transactions, book, currency, { returnedDeposit
       }
     } else if (tx.kind === "withdraw") {
       wallet = wallet.plus(amount);
+    } else if (tx.kind === "fee") {
+      const paid = minBig(amount, held);
+      held = held.minus(paid);
+      if (held.eq(0)) cost = ZERO;
     } else if (tx.kind === "sell") {
       const avgBefore = safeDiv(cost, held);
       const sold = minBig(amount, held);
@@ -124,6 +136,7 @@ export function computePortfolio(transactions, book, currency, { returnedDeposit
     holding: held,
     wallet,
     exchange,
+    exchanges,
     avgCost,
     invested: cost,
     contributed,
