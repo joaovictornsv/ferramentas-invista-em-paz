@@ -22,7 +22,7 @@ docker build -t btc-view . && docker run --rm -p 8080:8080 btc-view
 web/
   index.html, ver.html     landing page and the app
   css/site.css             all styles (light and dark)
-  fonts/                   self-hosted Instrument Sans and JetBrains Mono (OFL)
+  fonts/                   self-hosted Archivo, variable width and weight (OFL)
   data/btc-hourly.json     hourly VWAP, BRL and USD (generated)
   data/btc-daily.json      daily VWAP and close, plus the latest price (generated)
   exemplo/                 synthetic CSV for "Testar com um exemplo"

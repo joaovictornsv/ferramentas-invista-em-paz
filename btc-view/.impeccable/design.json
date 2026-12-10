@@ -1,0 +1,639 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T13:43:23+00:00",
+  "title": "Design System: btc-view",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f3f4f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#414244",
+          "#606163",
+          "#818285",
+          "#a4a5a7",
+          "#c8c9cb",
+          "#eeeeef"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk",
+        "canonical": "#e7e9ee",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606165",
+          "#818286",
+          "#a3a5a8",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0d0f14",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808289",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#4d515b",
+        "tonalRamp": [
+          "#0a0b0e",
+          "#23252a",
+          "#3f4249",
+          "#5d616b",
+          "#7e828c",
+          "#a1a5ad",
+          "#c6c9d0",
+          "#eceef3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#d0d3da",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808288",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#0d0f14",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404246",
+          "#5f6167",
+          "#808289",
+          "#a3a5aa",
+          "#c7c9cd",
+          "#edeef1"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid",
+        "canonical": "#e4e6eb",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#242527",
+          "#414245",
+          "#606165",
+          "#818286",
+          "#a3a5a8",
+          "#c8c9cc",
+          "#eeeef0"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Concrete Cobalt",
+        "canonical": "#1d3fd6",
+        "tonalRamp": [
+          "#010231",
+          "#081964",
+          "#17339b",
+          "#294fd6",
+          "#4675ff",
+          "#729fff",
+          "#a1c7ff",
+          "#d2eeff"
+        ]
+      },
+      "on-cobalt": {
+        "role": "primary",
+        "displayName": "On Cobalt",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-cobalt-muted": {
+        "role": "primary",
+        "displayName": "On Cobalt Muted",
+        "canonical": "#d3dbff",
+        "tonalRamp": [
+          "#090a14",
+          "#212433",
+          "#3c4156",
+          "#5a5f7c",
+          "#7a819e",
+          "#9ea4bd",
+          "#c3c8dc",
+          "#eaeefc"
+        ]
+      },
+      "on-cobalt-line": {
+        "role": "primary",
+        "displayName": "On Cobalt Rule",
+        "canonical": "rgb(255 255 255 / 0.28)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "Footer Text on Ink",
+        "canonical": "#c9ccd4",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242528",
+          "#404247",
+          "#5f6167",
+          "#808289",
+          "#a3a5ab",
+          "#c7c9ce",
+          "#edeef2"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Signal Yellow",
+        "canonical": "#ffd23f",
+        "tonalRamp": [
+          "#150800",
+          "#362100",
+          "#5a3d00",
+          "#815b00",
+          "#a37d00",
+          "#c1a241",
+          "#e0c782",
+          "#ffeebe"
+        ]
+      },
+      "yellow-soft": {
+        "role": "secondary",
+        "displayName": "Pale Signal",
+        "canonical": "#fff3c2",
+        "tonalRamp": [
+          "#0e0b01",
+          "#2a250f",
+          "#4a4223",
+          "#6b6139",
+          "#8d835a",
+          "#aea584",
+          "#d0caaf",
+          "#f3efdc"
+        ]
+      },
+      "vermilion": {
+        "role": "secondary",
+        "displayName": "Vermilion",
+        "canonical": "#e2401c",
+        "tonalRamp": [
+          "#240000",
+          "#4f0000",
+          "#7f0900",
+          "#b31e00",
+          "#db4a2b",
+          "#f57e63",
+          "#ffad97",
+          "#ffdbcb"
+        ]
+      },
+      "pos": {
+        "role": "status",
+        "displayName": "Gain",
+        "canonical": "#0e6e36",
+        "tonalRamp": [
+          "#001002",
+          "#012e12",
+          "#114f28",
+          "#25723f",
+          "#4a9560",
+          "#7ab588",
+          "#a9d7b3",
+          "#d8f8de"
+        ]
+      },
+      "neg": {
+        "role": "status",
+        "displayName": "Loss",
+        "canonical": "#bf2e0e",
+        "tonalRamp": [
+          "#220000",
+          "#4c0300",
+          "#7b1601",
+          "#ad2b10",
+          "#d45238",
+          "#ee826b",
+          "#ffb09c",
+          "#ffddcf"
+        ]
+      },
+      "neg-soft": {
+        "role": "status",
+        "displayName": "Loss Wash",
+        "canonical": "#fde8e1",
+        "tonalRamp": [
+          "#0f0a08",
+          "#2b2320",
+          "#4b3f3b",
+          "#6d5d58",
+          "#8f7e78",
+          "#b0a19d",
+          "#d2c6c2",
+          "#f5ecea"
+        ]
+      },
+      "pos-on-yellow": {
+        "role": "status",
+        "displayName": "Gain on Yellow",
+        "canonical": "#0a5229",
+        "tonalRamp": [
+          "#001004",
+          "#0c2c17",
+          "#204d2f",
+          "#366f48",
+          "#589268",
+          "#84b28f",
+          "#b0d4b8",
+          "#dcf6e2"
+        ]
+      },
+      "neg-on-yellow": {
+        "role": "status",
+        "displayName": "Loss on Yellow",
+        "canonical": "#9a2208",
+        "tonalRamp": [
+          "#1f0000",
+          "#480c03",
+          "#742212",
+          "#a33823",
+          "#ca5c45",
+          "#e58874",
+          "#ffb4a3",
+          "#ffe0d3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Landing hero headline only; clamp(42px, 5.8vw, 78px)."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Landing section heads; the upload title uses clamp(32px, 4.4vw, 52px)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Report block heads on a 2px ink rule; clamp(24px, 2.6vw, 32px)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The report's one-sentence answer; clamp(20px, 2.6vw, 32px)."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Hero lead; clamp(18px, 1.6vw, 20px)."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "How-to step badge numerals; 24px on phones."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Summary card values, tabular; normal width on phones."
+      },
+      "heading-sm": {
+        "displayName": "Heading Small",
+        "purpose": "Trust questions."
+      },
+      "heading-xs": {
+        "displayName": "Heading Extra Small",
+        "purpose": "Step headings; also the trust answer line, drop-zone title and hero key figure at 20px."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Header wordmark; footer wordmark at 18px."
+      },
+      "subhead": {
+        "displayName": "Subhead",
+        "purpose": "FAQ questions, the takeaway; section subheads and upload intro at 400, method headings at 700."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text and buttons."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "FAQ answers, method text, alerts, notes, privacy line, hero checklist, desktop nav."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Card labels, table text, filebar, popover text, footer; phone nav."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Captions, card sub-lines, table head, small notes, chart axis, legend, tooltips, info tags."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline code for literal strings only; the one non-Archivo face (system monospace, 0.88em)."
+      }
+    },
+    "chartAliases": {
+      "--chart-price": "var(--cobalt)",
+      "--chart-buy": "var(--ink)",
+      "--chart-sell": "var(--vermilion)",
+      "--chart-avg": "var(--yellow)",
+      "--chart-cost": "var(--ink)",
+      "--rule": "#0d0f14 (same as --ink)"
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 10px 30px rgb(13 15 20 / 0.16)",
+        "purpose": "Only on floating surfaces: info popovers, chart tooltips, the settings popover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All transitions and the hero entrance."
+      },
+      {
+        "name": "control-transition",
+        "value": "0.18s",
+        "purpose": "Background, border, text and fill color changes on buttons, toggles, nav, drop zone, FAQ."
+      },
+      {
+        "name": "settle",
+        "value": "0.7s, scale 0.2 to 1 with fade, 50ms stagger across 12 squares",
+        "purpose": "Hero buys settle in."
+      },
+      {
+        "name": "draw",
+        "value": "0.9s from 0.75s, clip-path inset(0 100% 0 0) to inset(0)",
+        "purpose": "Hero average bar draws left to right."
+      },
+      {
+        "name": "appear",
+        "value": "0.5s from 1.3s, opacity",
+        "purpose": "Hero average label."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion",
+        "purpose": "Entrance and transitions only run under no-preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-compact",
+        "value": "440px"
+      },
+      {
+        "name": "stack",
+        "value": "760px"
+      },
+      {
+        "name": "gutter-wide",
+        "value": "761px"
+      },
+      {
+        "name": "hero-single",
+        "value": "900px"
+      }
+    ],
+    "constraints": {
+      "theme": "light only (color-scheme: light); no dark mode by user choice",
+      "csp": "default-src 'self'; style-src 'self'; font-src 'self'; no inline style attributes or <style>",
+      "fonts": "Archivo variable, self-hosted, wdth 62-125, wght 100-900, OFL"
+    },
+    "typeScale": {
+      "fixed": [
+        "13px",
+        "14px",
+        "15px",
+        "16px",
+        "18px",
+        "20px",
+        "24px",
+        "32px"
+      ],
+      "fluid": [
+        "clamp(42px, 5.8vw, 78px)",
+        "clamp(32px, 4.2vw, 52px)",
+        "clamp(32px, 4.4vw, 52px)",
+        "clamp(24px, 2.6vw, 32px)",
+        "clamp(20px, 2.6vw, 32px)",
+        "clamp(18px, 1.6vw, 20px)"
+      ],
+      "exceptions": [
+        {
+          "value": "11px",
+          "where": ".info glyph inside the 18px circle"
+        },
+        {
+          "value": "12/14px, 17/20px on phones",
+          "where": "hero construction SVG text, viewBox units"
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Yellow call to action: open the panel. Only primary CTAs are yellow.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Ver meu preço médio</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: #fff; font: 700 16px/1 \"Archivo\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1), color 0.18s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; } .ds-btn:active { transform: translateY(1px); } .ds-btn-primary { background: var(--yellow); border-color: var(--yellow); color: var(--ink); } .ds-btn-primary:hover { background: #fff; border-color: #fff; }"
+    },
+    {
+      "name": "Default Button",
+      "kind": "button",
+      "refersTo": "button-default",
+      "description": "Ink button for secondary actions on light ground; turns cobalt on hover.",
+      "html": "<button class=\"ds-btn-default\">Copiar</button>",
+      "css": ".ds-btn-default { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--ink); border-radius: 0; background: var(--ink); color: #fff; font: 700 16px/1 \"Archivo\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 0.18s, border-color 0.18s; } .ds-btn-default:hover { background: var(--cobalt); border-color: var(--cobalt); } .ds-btn-default:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; } .ds-btn-default:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost Button on Cobalt",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "White-outlined button used beside the primary on cobalt fields.",
+      "html": "<div class=\"ds-field\"><button class=\"ds-btn-ghost\">Testar com um exemplo</button></div>",
+      "css": ".ds-field { background: var(--cobalt); padding: 24px; } .ds-btn-ghost { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border: 2px solid var(--on-cobalt); border-radius: 0; background: transparent; color: var(--on-cobalt); font: 700 16px/1 \"Archivo\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; transition: background-color 0.18s, color 0.18s; } .ds-btn-ghost:hover { background: var(--on-cobalt); color: var(--cobalt); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; } .ds-btn-ghost:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Segmented Toggle",
+      "kind": "chip",
+      "refersTo": "segmented-pressed",
+      "description": "Period and currency switch; pressed is ink, disabled is struck through.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">Tudo</button><button aria-pressed=\"false\">Desde a última venda</button><button aria-disabled=\"true\">USD</button></div>",
+      "css": ".ds-seg { display: inline-flex; border: 2px solid var(--ink); background: var(--surface); } .ds-seg button { min-height: 38px; padding: 0 16px; border: 0; background: transparent; color: var(--ink); font: 500 14px/1 \"Archivo\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-seg button + button { border-left: 2px solid var(--ink); } .ds-seg button:hover { background: var(--sunk); } .ds-seg button[aria-pressed=\"true\"] { background: var(--ink); color: #fff; font-weight: 700; } .ds-seg button[aria-disabled=\"true\"] { color: #8a8d95; cursor: not-allowed; text-decoration: line-through; } .ds-seg button:focus-visible { outline: 3px solid var(--yellow); outline-offset: -5px; } .ds-seg button:active { background: var(--sunk); }"
+    },
+    {
+      "name": "Summary Cards",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One ink-framed grid of figures; the average price card is yellow.",
+      "html": "<div class=\"ds-cards\"><div class=\"ds-card\"><div class=\"ds-label\">Seu bitcoin</div><div class=\"ds-big\">0,03500000 BTC</div><div class=\"ds-sub\">Na sua carteira</div></div><div class=\"ds-card ds-key\"><div class=\"ds-label\">Preço médio</div><div class=\"ds-big\">R$ 401.429</div><div class=\"ds-sub\">Se vendesse hoje <span class=\"ds-pos\">+R$ 2.190,00</span></div></div><div class=\"ds-card\"><div class=\"ds-label\">Total investido</div><div class=\"ds-big\">R$ 14.050,00</div><div class=\"ds-sub\">12 compras</div></div></div>",
+      "css": ".ds-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); border: 2px solid var(--ink); background: var(--surface); overflow: hidden; font-family: \"Archivo\", ui-sans-serif, system-ui, sans-serif; color: var(--ink); } .ds-card { padding: 18px 20px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 -1px -1px 0; } .ds-key { background: var(--yellow); border-color: var(--yellow); } .ds-label { font-size: 14px; font-weight: 600; color: var(--muted); } .ds-key .ds-label, .ds-key .ds-sub { color: var(--ink); } .ds-big { margin: 8px 0 6px; font-size: 24px; font-weight: 800; font-stretch: 92%; font-variant-numeric: tabular-nums; line-height: 1.15; letter-spacing: -0.02em; } .ds-sub { font-size: 13px; color: var(--muted); line-height: 1.5; } .ds-pos { color: var(--pos); font-weight: 600; font-variant-numeric: tabular-nums; } .ds-key .ds-pos { color: #0a5229; }"
+    },
+    {
+      "name": "Info Icon and Popover",
+      "kind": "custom",
+      "refersTo": "popover",
+      "description": "Circled i that opens a plain-language explanation; the only shadowed surface family.",
+      "html": "<span><button class=\"ds-info\" aria-label=\"Sobre: preço médio\">i</button><div class=\"ds-pop\"><strong>Preço médio</strong><p>Quanto você pagou, em média, por cada bitcoin.</p></div></span>",
+      "css": ".ds-info { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 1.5px solid currentColor; border-radius: 50%; background: transparent; color: var(--muted); font: 800 11px/1 \"Archivo\", ui-sans-serif, system-ui, sans-serif; cursor: pointer; } .ds-info:hover, .ds-info:focus-visible { color: var(--cobalt); background: rgb(29 63 214 / 0.1); } .ds-info:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 2px; } .ds-info:active { color: var(--ink); } .ds-pop { margin-top: 8px; max-width: 320px; padding: 14px 16px; border: 2px solid var(--ink); background: var(--surface); color: var(--ink); box-shadow: 0 10px 30px rgb(13 15 20 / 0.16); font: 400 14px/1.5 \"Archivo\", ui-sans-serif, system-ui, sans-serif; } .ds-pop strong { display: block; margin-bottom: 4px; font-weight: 700; } .ds-pop p { margin: 0; }"
+    },
+    {
+      "name": "Alert",
+      "kind": "custom",
+      "refersTo": "alert-warning",
+      "description": "Only for problems that change the numbers; error variant in Loss.",
+      "html": "<div class=\"ds-alert\"><strong>Parte do histórico não tem preço</strong>Algumas compras ficaram fora do cálculo.</div><div class=\"ds-alert ds-error\"><strong>Não foi possível ler o arquivo</strong>Envie o CSV do Histórico de transações.</div>",
+      "css": ".ds-alert { margin: 0 0 16px; padding: 14px 18px; border: 2px solid var(--ink); background: var(--yellow-soft); color: var(--ink); font: 400 15px/1.55 \"Archivo\", ui-sans-serif, system-ui, sans-serif; } .ds-alert strong { display: block; margin-bottom: 2px; } .ds-error { border-color: var(--neg); background: var(--neg-soft); }"
+    },
+    {
+      "name": "Drop Zone",
+      "kind": "input",
+      "refersTo": "drop-zone",
+      "description": "File input on the cobalt upload field; yellow border and Pale Signal on hover and drag-over.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-drop\"><span class=\"ds-drop-icon\"><svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 16V4M7 9l5-5 5 5M4 20h16\"/></svg></span><strong>Arraste o arquivo aqui</strong><span>ou <u>escolha no computador</u></span><input type=\"file\"></label></div>",
+      "css": ".ds-field { background: var(--cobalt); padding: 24px; } .ds-drop { position: relative; display: grid; place-items: center; gap: 10px; padding: 48px 20px; border: 2px solid var(--on-cobalt); background: var(--surface); color: var(--ink); text-align: center; cursor: pointer; font: 400 16px/1.55 \"Archivo\", ui-sans-serif, system-ui, sans-serif; transition: background-color 0.18s, border-color 0.18s; } .ds-drop:hover, .ds-drop:active { border-color: var(--yellow); background: var(--yellow-soft); } .ds-drop:focus-within { outline: 3px solid var(--yellow); outline-offset: 3px; } .ds-drop strong { font-size: 20px; font-weight: 700; } .ds-drop-icon { display: grid; place-items: center; width: 52px; height: 52px; background: var(--cobalt); color: #fff; } .ds-drop u { color: var(--cobalt); text-underline-offset: 3px; } .ds-drop input { position: absolute; opacity: 0; width: 1px; height: 1px; }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "site-header",
+      "description": "Cobalt shell header on both pages, with the square-and-bar brand mark.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 64 64\" width=\"28\" height=\"28\"><rect width=\"64\" height=\"64\" fill=\"#1d3fd6\"/><rect x=\"10\" y=\"34\" width=\"12\" height=\"12\" fill=\"#fff\"/><rect x=\"26\" y=\"16\" width=\"12\" height=\"12\" fill=\"#fff\"/><rect x=\"42\" y=\"26\" width=\"12\" height=\"12\" fill=\"#fff\"/><rect x=\"6\" y=\"29\" width=\"52\" height=\"5\" fill=\"#ffd23f\"/></svg>btc-view</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">É seguro?</a><a href=\"#\">Como usar</a><a class=\"ds-nav-cta\" href=\"#\">Abrir o painel</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 0 24px; background: var(--cobalt); color: var(--on-cobalt); font-family: \"Archivo\", ui-sans-serif, system-ui, sans-serif; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 800; font-stretch: 125%; font-size: 20px; letter-spacing: -0.01em; } .ds-brand svg { outline: 1.5px solid var(--on-cobalt); } .ds-nav { display: flex; align-items: center; gap: 22px; font-size: 15px; font-weight: 500; } .ds-nav a { color: var(--on-cobalt-muted); text-decoration: none; } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { color: var(--on-cobalt); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; } .ds-nav a[aria-current=\"page\"] { text-decoration-color: var(--yellow); } .ds-nav a:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; } .ds-nav .ds-nav-cta { padding: 8px 14px; border: 2px solid var(--on-cobalt); color: var(--on-cobalt); font-weight: 700; } .ds-nav .ds-nav-cta:hover, .ds-nav .ds-nav-cta:active { background: var(--on-cobalt); color: var(--cobalt); text-decoration: none; }"
+    },
+    {
+      "name": "Average Construction",
+      "kind": "custom",
+      "refersTo": "card-key",
+      "description": "Signature: buys as white squares on cobalt, the average as one yellow bar drawn through them.",
+      "html": "<div class=\"ds-field\"><svg class=\"ds-construct\" viewBox=\"0 0 300 180\" role=\"img\" aria-label=\"Exemplo de compras e preço médio\"><line x1=\"0\" x2=\"300\" y1=\"140\" y2=\"140\" class=\"ds-g\"/><line x1=\"0\" x2=\"300\" y1=\"40\" y2=\"40\" class=\"ds-g\"/><rect class=\"ds-avg\" x=\"0\" y=\"88\" width=\"300\" height=\"6\"/><rect x=\"20\" y=\"110\" width=\"20\" height=\"20\"/><rect x=\"60\" y=\"120\" width=\"32\" height=\"32\"/><rect x=\"110\" y=\"80\" width=\"30\" height=\"30\"/><rect x=\"160\" y=\"60\" width=\"22\" height=\"22\"/><rect x=\"200\" y=\"95\" width=\"32\" height=\"32\"/><rect x=\"250\" y=\"35\" width=\"22\" height=\"22\"/><text x=\"8\" y=\"80\">preço médio R$ 401.429</text></svg></div>",
+      "css": ".ds-field { background: var(--cobalt); padding: 24px; } .ds-construct { display: block; width: 100%; height: auto; } .ds-construct .ds-g { stroke: rgb(255 255 255 / 0.28); stroke-width: 1; } .ds-construct rect { fill: var(--on-cobalt); } .ds-construct .ds-avg { fill: var(--yellow); } .ds-construct text { font: 700 14px \"Archivo\", ui-sans-serif, system-ui, sans-serif; fill: var(--on-cobalt); font-variant-numeric: tabular-nums; } @media (prefers-reduced-motion: no-preference) { .ds-construct .ds-avg { animation: ds-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s backwards; } } @keyframes ds-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Constructed Average",
+    "overview": "The average price is a construction you can see. Purchases are set as squares on a strict grid, and the average is one yellow bar drawn through them. The world is 1950s–70s Brazilian concrete design (Bienal de São Paulo posters, ESDI identity programs): flat cobalt fields, ink black, cool white paper, square corners, heavy expanded type. Nothing glows, nothing is rounded, nothing floats except what actually opens over the page.\n\nBoth pages share one shell: a cobalt header, cobalt fields for the moments that ask the visitor to act (landing hero, the how-to band, the upload step), then white-on-paper working surfaces framed by ink rules. The report reuses the landing's one idea: the average price is yellow wherever it appears, in the hero bar, the summary card and the chart.\n\nIt rejects the category's dark trading dashboard, the previous cream ledger, bank blue-grey, and anything playful or AI-glossy. It is a single light theme by explicit user choice; there is no dark mode.",
+    "keyCharacteristics": [
+      "Cobalt fields, ink rules, white surfaces on cool paper.",
+      "One yellow, reserved for the average price and primary actions.",
+      "Archivo variable: expanded and heavy for display, normal width for reading, tabular figures for every number.",
+      "Squares and circles as the only shapes; no rounded corners.",
+      "Flat: depth comes from rules and fields, shadows only on popovers.",
+      "Fully self-hosted: no external requests at runtime."
+    ],
+    "rules": [
+      {
+        "name": "The One Yellow Rule",
+        "body": "Yellow means \"your average price\" or \"do this next\". If a yellow element is neither, it is wrong; Pale Signal is for states (drag-over, warning, linked entry), never for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign-and-Color Rule",
+        "body": "Profit and loss always carry a `+` or `−` sign as well as a color, so meaning never depends on color alone.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Rule",
+        "body": "Cobalt is a field, not a highlight. On cobalt, text is white or #d3dbff, rules are white, and the focus ring turns yellow.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every number is set with `font-variant-numeric: tabular-nums`: cards, tables, the lede, chart labels, tooltips, the hero figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Rule",
+        "body": "Expanded width (115–125) is for headings and the brand; reading text stays at 100%. Never set body copy expanded.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Scale Rule",
+        "body": "Font sizes come from 13 / 14 / 15 / 16 / 18 / 20 / 24 / 32px or the five fluid steps; no in-between sizes such as 13.5px. The hero construction's SVG text (viewBox units) is the only exception.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rule Weights Rule",
+        "body": "4px ink rule opens a landing list or section (trust items, how-to steps, FAQ). 2px ink rule frames and divides on the report (cards, tables, charts, block heads, filebar). 1px hairline separates rows and cells inside a frame. No other border weights.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep yellow (#ffd23f) for the average price and primary CTAs only.",
+      "**Do** pair every profit or loss figure with a `+`/`−` sign; use #0a5229 and #9a2208 on yellow.",
+      "**Do** frame working surfaces with 2px ink (#0d0f14) and open landing sections with a 4px ink rule.",
+      "**Do** set every number in tabular figures.",
+      "**Do** read chart colors from the CSS variables in `:root`, never hard-code them in JS.",
+      "**Do** self-host every asset; the CSP is `'self'` only.",
+      "**Do** check every change at 360px and at desktop width."
+    ],
+    "donts": [
+      "**Don't** add a dark theme or `prefers-color-scheme` overrides; the single light theme is deliberate.",
+      "**Don't** load fonts, scripts, styles or images from another origin.",
+      "**Don't** use inline `style` attributes or `<style>` blocks; the CSP blocks them. Styles live in `web/css/site.css`.",
+      "**Don't** round corners or add shapes beyond squares and the listed circles.",
+      "**Don't** put shadows on cards, sections or buttons; `--shadow` is for popovers, tooltips and the settings popover.",
+      "**Don't** use gradients as fills, glows, neon or moving tickers; this must not read as a trading app. (Gradients only draw small marks, such as the plus/minus and the legend dash.)",
+      "**Don't** add a second entrance animation; the hero construction is the only one."
+    ]
+  }
+}

@@ -117,7 +117,7 @@ function hideTip(host) {
 function saleMarker(f, ts, label) {
   if (ts == null) return;
   const g = svgEl("g");
-  g.append(svgEl("line", { x1: f.x(ts), x2: f.x(ts), y1: f.m.t, y2: f.H - f.m.b, stroke: "var(--line-strong)", "stroke-dasharray": "3 3" }));
+  g.append(svgEl("line", { x1: f.x(ts), x2: f.x(ts), y1: f.m.t, y2: f.H - f.m.b, stroke: "var(--muted)", "stroke-dasharray": "3 3" }));
   const t = svgEl("text", { x: f.x(ts) + 5, y: f.m.t + 10 });
   t.textContent = label;
   g.append(t);
@@ -137,7 +137,9 @@ export function renderPriceChart(host, { closes, points, avg, saleTs, saleLabel,
   const f = frame(host, 300, Math.min(...values) * 0.9, Math.max(...values), t0, t1, label);
   saleMarker(f, saleTs, saleLabel);
   if (avg > 0) {
-    f.svg.append(svgEl("line", { x1: f.m.l, x2: f.W - f.m.r, y1: f.y(avg), y2: f.y(avg), stroke: "var(--chart-avg)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
+    // Average price: a yellow band with an ink dash through it, readable on white.
+    f.svg.append(svgEl("line", { x1: f.m.l, x2: f.W - f.m.r, y1: f.y(avg), y2: f.y(avg), stroke: "var(--chart-avg)", "stroke-width": 6 }));
+    f.svg.append(svgEl("line", { x1: f.m.l, x2: f.W - f.m.r, y1: f.y(avg), y2: f.y(avg), stroke: "var(--ink)", "stroke-width": 1.5, "stroke-dasharray": "6 4" }));
   }
   f.svg.append(svgEl("path", { d: linePath(closes, f.x, f.y), fill: "none", stroke: "var(--chart-price)", "stroke-width": 1.75, "stroke-linejoin": "round" }));
   const maxBtc = Math.max(...points.map((p) => p.btc), 1e-12);
@@ -145,11 +147,11 @@ export function renderPriceChart(host, { closes, points, avg, saleTs, saleLabel,
     const r = 3 + 6 * Math.sqrt(p.btc / maxBtc);
     const color = p.sell ? "var(--chart-sell)" : "var(--chart-buy)";
     const shape = p.sell
-      ? svgEl("rect", { x: f.x(p.ts) - r, y: f.y(p.price) - r, width: 2 * r, height: 2 * r, rx: 1.5 })
+      ? svgEl("rect", { x: f.x(p.ts) - r, y: f.y(p.price) - r, width: 2 * r, height: 2 * r })
       : svgEl("circle", { cx: f.x(p.ts), cy: f.y(p.price), r });
     shape.setAttribute("fill", color);
-    shape.setAttribute("fill-opacity", "0.45");
-    shape.setAttribute("stroke", color);
+    shape.setAttribute("stroke", "var(--surface)");
+    shape.setAttribute("stroke-width", "1");
     shape.addEventListener("pointerenter", (ev) => {
       const b = host.getBoundingClientRect();
       showTip(host, p.lines, ev.clientX - b.left, ev.clientY - b.top);

@@ -326,6 +326,8 @@ function renderSummary() {
     card("Seu bitcoin", null, `${fmtBtc(p.holding)} BTC`, holdingSubs),
     card("Preço médio", "avgCost", money(p.avgCost, { decimals: 0 }), [["BTC hoje ", num(money(p.now.price, { decimals: 0 })), " (", num(fmtPct(avgVsNow), signClass(avgVsNow)), ")"]]),
   ];
+  // The average price is the one figure drawn in yellow everywhere (summary card, chart bar).
+  cards[1].classList.add("key");
 
   if (cycle) {
     cards.push(
@@ -516,7 +518,7 @@ function renderTable() {
             renderTable();
           } },
           c.label,
-          el("span", { class: "arrow", "aria-hidden": "true" }, active ? (dir > 0 ? "▲" : "▼") : ""),
+          el("span", { class: `arrow${active ? (dir > 0 ? " up" : " down") : ""}`, "aria-hidden": "true" }),
         );
         return el("th", { class: c.n ? "n" : "", "aria-sort": active ? (dir > 0 ? "ascending" : "descending") : "none", scope: "col" }, btn, c.info ? info(c.info) : null);
       }),
