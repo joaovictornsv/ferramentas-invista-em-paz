@@ -313,7 +313,7 @@ Square corners everywhere (0 radius, including the native `select`). Circles app
 
 **Buttons.** Solid, square, 48px high, 2px border, 700 16px text. Primary is yellow with ink text and turns white on hover. Default is ink and turns cobalt on hover. Secondary is outlined ink and fills ink on hover. Ghost lives on cobalt: white outline, fills white with cobalt text on hover. Small is 36px. Active nudges down 1px. Focus is a 3px outline (cobalt on light, yellow on cobalt).
 
-**Header.** Cobalt on both pages, 64px. Brand mark is the favicon (three white squares and the yellow bar on cobalt) with a 1.5px white outline. Nav links are #d3dbff, white on hover; the current page gets a 2px yellow underline; the panel link is a 2px white-outlined box.
+**Header.** Cobalt on both pages, 64px. Brand mark is the favicon (one white square above and one below the yellow average bar, on cobalt) with a 1.5px white outline. The same mark ships as `web/img/favicon.svg`, `web/favicon.ico` (32px) and `web/img/apple-touch-icon.png` (180px). The share image `web/img/og.png` (1200×630) repeats the hero: the display headline on cobalt beside the construction and its yellow bar. Nav links are #d3dbff, white on hover; the current page gets a 2px yellow underline; the panel link is a 2px white-outlined box.
 
 **Hero construction (signature).** An SVG on the cobalt field: white gridlines at 28%, twelve white squares placed by price and sized by amount, a 6px yellow average bar labeled with its value. Below it a white `dl` of sample figures with a 2px ink frame; the average row is yellow. The figure is captioned as an example.
 
