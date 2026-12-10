@@ -1,0 +1,49 @@
+name: Prices
+
+# Once a day: download Binance candles, commit the new price files and deploy.
+on:
+  schedule:
+    - cron: "15 3 * * *" # 00:15 in Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prices
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.x"
+      - name: Download prices
+        run: npm run prices
+      - name: Unit tests
+        run: npm test
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/data/
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update BTC prices ($(date -u +%F))"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+      # Pushes made with GITHUB_TOKEN don't trigger other workflows, so deploy here.
+      - name: Deploy to Quave ONE
+        if: steps.commit.outputs.changed == 'true'
+        uses: quaveone/quaveone-deploy-action@main
+        with:
+          env-token: ${{ secrets.QUAVEONE_ENV_TOKEN }}
+          env: ${{ vars.QUAVEONE_ENV }}
+          commit-sha: ${{ steps.commit.outputs.sha }}

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>btc-view · seu BTC da Binance, em números</title>
+  <meta name="description" content="Envie o histórico de transações da Binance e veja seu holding, preço médio, total investido e lucro em BTC. O arquivo é lido no seu navegador e não sai do seu computador.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="26" height="26">btc-view</a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#seguranca">É seguro?</a>
+        <a href="#exportar">Como exportar</a>
+        <a href="ver.html">Painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">Binance · BTC · BRL</p>
+        <h1>Quanto você tem de bitcoin, quanto pagou e quanto vale hoje.</h1>
+        <p class="lead">Envie o histórico de transações da Binance e veja seu holding, preço médio, total investido e lucro, com uma visão separada da rodada atual: da sua última venda até hoje.</p>
+        <div class="actions">
+          <a class="btn" href="ver.html">Abrir o painel</a>
+          <a class="btn secondary" href="#seguranca">O arquivo fica comigo?</a>
+        </div>
+      </div>
+      <div class="ledger-sample" aria-label="Exemplo do que o painel mostra">
+        <div class="row"><span>Holding atual</span><span>0,03500000 BTC</span></div>
+        <div class="row"><span>Preço médio</span><span>R$ 401.429</span></div>
+        <div class="row"><span>Total investido</span><span>R$ 14.050,00</span></div>
+        <div class="row"><span>Valor hoje</span><span>R$ 16.240,00</span></div>
+        <div class="row"><span>Lucro não realizado</span><span class="pos">+R$ 2.190,00</span></div>
+        <div class="caption">Números de exemplo. Os seus aparecem depois que você envia o arquivo.</div>
+      </div>
+    </div>
+
+    <section class="band" id="seguranca" aria-labelledby="seg-title">
+      <div class="wrap">
+        <h2 id="seg-title">O arquivo não sai do seu computador</h2>
+        <p class="sub">O btc-view é uma página estática. O CSV é lido pelo seu navegador e as contas acontecem ali mesmo.</p>
+        <div class="grid-3">
+          <div>
+            <h3>Nada é enviado</h3>
+            <p>Não existe servidor que receba seus dados. A página só baixa o próprio código e um arquivo de preços que é igual para todo mundo, então nem nós sabemos quais datas importam para você.</p>
+          </div>
+          <div>
+            <h3>Nada é salvo</h3>
+            <p>Sem conta, sem cookies, sem armazenamento no navegador. Recarregar ou fechar a aba apaga tudo. O botão "Limpar" zera a página na hora.</p>
+          </div>
+          <div>
+            <h3>Dá para conferir</h3>
+            <p>O código é aberto, sem scripts de terceiros nem analytics. A política de segurança da página (CSP) bloqueia qualquer envio para outros sites.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="exportar" aria-labelledby="exp-title">
+      <div class="wrap">
+        <h2 id="exp-title">Como exportar o histórico da Binance</h2>
+        <p class="sub">É o mesmo arquivo para quem usa o app ou o site. Ele traz todas as movimentações da conta; o btc-view usa só as linhas de BTC.</p>
+        <ol class="steps">
+          <li>No site da Binance, abra <strong>Carteira → Histórico de transações</strong> (em inglês, <em>Wallet → Transaction History</em>).</li>
+          <li>Clique em <strong>Exportar</strong> e escolha <strong>Histórico de transações</strong>, no formato CSV.</li>
+          <li>Escolha o período desde a sua <strong>primeira compra de BTC</strong> até hoje. Se a Binance limitar o tamanho do período, exporte em partes (por exemplo, um arquivo por ano).</li>
+          <li>Espere o arquivo ficar pronto e baixe. O nome vem com o fuso, como <code>(UTC-3)</code>, que usamos para acertar os horários.</li>
+          <li>Abra o <a href="ver.html">painel</a> e envie todos os arquivos de uma vez. Linhas repetidas entre arquivos contam uma vez só.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="como-title">
+      <div class="wrap">
+        <h2 id="como-title">Como os números são calculados</h2>
+        <p class="sub">A Binance informa a quantidade de BTC de cada operação, mas não quanto você pagou. Por isso o custo é uma estimativa.</p>
+        <div class="grid-3">
+          <div>
+            <h3>Preço da hora</h3>
+            <p>Cada transação é precificada pelo preço médio negociado na Binance naquela hora (VWAP). A diferença para o preço do minuto exato fica, em média, abaixo de 0,5%. Spread e taxas não entram.</p>
+          </div>
+          <div>
+            <h3>Custo médio</h3>
+            <p>Compras somam BTC e custo. Vendas tiram BTC pelo preço médio e geram lucro ou prejuízo realizado. Saques para a sua carteira só mudam o BTC de lugar.</p>
+          </div>
+          <div>
+            <h3>Desde a última venda</h3>
+            <p>Mostra a rodada atual: o que sobrou da última venda, pelo custo médio daquele momento, mais o que você comprou depois.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <details>
+          <summary>Funciona com outras corretoras?</summary>
+          <p>Ainda não. Por enquanto só o histórico de transações da Binance. Outras corretoras estão nos planos.</p>
+        </details>
+        <details>
+          <summary>Por que meu painel aparece em dólar?</summary>
+          <p>A Binance negocia BTC em reais desde 13/10/2020. Se o seu histórico tem transações anteriores, não existe preço em reais para elas, e o painel inteiro passa a ser mostrado em dólar para não misturar moedas no mesmo preço médio.</p>
+        </details>
+        <details>
+          <summary>Fiz depósitos de BTC. Como eles entram?</summary>
+          <p>Por padrão, como uma compra ao preço da hora. Se o depósito foi BTC voltando da sua própria carteira, marque "voltou da minha carteira" na tabela de transações: aí ele não muda o seu custo.</p>
+        </details>
+        <details>
+          <summary>O preço de hoje está atualizado?</summary>
+          <p>O arquivo de preços é atualizado uma vez por dia. O painel mostra a data e a hora do preço usado.</p>
+        </details>
+        <details>
+          <summary>Posso usar isso para o imposto de renda?</summary>
+          <p>Não diretamente. O custo é estimado pelo preço de mercado, sem as taxas e o valor exato que você pagou. Use como referência, não como comprovante.</p>
+        </details>
+        <details>
+          <summary>Algumas operações aparecem como "não reconhecidas".</summary>
+          <p>O btc-view entende compras, vendas, conversões, depósitos e saques. Outras operações, como aplicações no Simple Earn ou negociações no mercado spot, ficam de fora e aparecem listadas num aviso no topo do painel.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>btc-view · código aberto, licença MIT. Os valores são estimativas e não são recomendação de investimento.</p>
+      <p>Não é afiliado à Binance.</p>
+    </div>
+  </footer>
+</body>
+</html>
