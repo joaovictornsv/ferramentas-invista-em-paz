@@ -111,7 +111,7 @@ function loadPrices() {
     ).then(([hourly, daily]) => {
       state.book = createPriceBook(hourly, daily);
       const last = state.book.last("BRL");
-      $("price-footer").textContent = `Preços: Binance (BTC/BRL e BTC/USDT), VWAP por hora. Último preço do arquivo: ${fmtDate(last.ts, -3)} às ${fmtTime(last.ts, -3)} (horário de Brasília).`;
+      $("price-footer").textContent = `Preços da Binance (BTC/BRL e BTC/USDT), atualizados uma vez por dia. Último: ${fmtDate(last.ts, -3)} às ${fmtTime(last.ts, -3)} (horário de Brasília).`;
       return state.book;
     });
   }
@@ -168,9 +168,11 @@ function clearAll() {
   state.currency = "BRL";
   state.view = "all";
   state.utcOffset = undefined;
-  for (const id of ["alerts", "lede", "cards", "cycle-table", "cycles-table", "chart-price", "chart-value", "tx-table", "method", "files-summary"]) {
+  for (const id of ["alerts", "notes", "lede", "cards", "cycle-table", "cycles-table", "chart-price", "chart-value", "price-takeaway", "value-takeaway", "tx-table", "method", "files-summary", "tz-slot", "tz-source"]) {
     $(id).replaceChildren();
   }
+  $("settings").open = false;
+  if (location.hash === "#exemplo") history.replaceState(null, "", location.pathname);
   $("file").value = "";
   $("panel").hidden = true;
   $("upload").hidden = false;
@@ -213,7 +215,7 @@ function renderToolbar() {
   const { files, duplicates } = state.parsed;
   const offset = files[0].utcOffset;
   const offsetSource = files[0].offsetSource;
-  const select = el("select", { "aria-label": "Fuso horário dos horários do arquivo" });
+  const select = el("select", { id: "tz" });
   for (let h = -12; h <= 14; h++) {
     select.append(el("option", { value: h, selected: h === offset }, `UTC${h < 0 ? "−" : "+"}${Math.abs(h)}`));
   }
@@ -221,21 +223,26 @@ function renderToolbar() {
     state.utcOffset = Number(select.value);
     await analyze();
   });
-  const sourceText = { file: "lido do nome do arquivo", default: "padrão; o nome do arquivo não informa", override: "escolhido por você", utc: "arquivo em UTC" }[offsetSource];
+  const sourceText = {
+    file: "Lido do nome do arquivo. Só mude se os horários das transações estiverem errados.",
+    default: "O nome do arquivo não informa o fuso; usamos o horário de Brasília (UTC−3).",
+    override: "Escolhido por você.",
+    utc: "O arquivo já vem em UTC, então não há o que ajustar.",
+  }[offsetSource];
   $("files-summary").replaceChildren(
-    `${files.length === 1 ? files[0].name : `${files.length} arquivos`} · ${state.parsed.transactions.length} operações${duplicates ? ` (${duplicates} repetidas ignoradas)` : ""} · Fuso `,
-    offsetSource === "utc" ? "UTC" : select,
-    el("span", { class: "visually-hidden" }, ` (${sourceText})`),
+    `${files.length === 1 ? files[0].name : `${files.length} arquivos`} · ${state.parsed.transactions.length} operações${duplicates ? ` (${duplicates} repetidas ignoradas)` : ""}`,
   );
-  if (offsetSource !== "utc") select.title = sourceText;
+  $("tz-slot").replaceChildren(offsetSource === "utc" ? "UTC" : select);
+  $("tz-source").textContent = sourceText;
 }
 
 function renderAlerts() {
   const { unknown } = state.parsed;
   const p = state.portfolio;
-  const box = [];
+  const box = []; // problems that change the numbers: above the summary
+  const notes = []; // neutral facts: below the cards
   if (!state.coverage.brlAvailable) {
-    box.push(
+    notes.push(
       el(
         "div",
         { class: "note" },
@@ -246,12 +253,12 @@ function renderAlerts() {
   if (unknown.length) {
     const byOp = new Map();
     for (const t of unknown) byOp.set(t.rawOp, (byOp.get(t.rawOp) ?? 0) + 1);
-    box.push(
+    notes.push(
       el(
         "div",
-        { class: "alert" },
+        { class: "note" },
         el("strong", {}, `${unknown.length} ${unknown.length === 1 ? "operação não reconhecida ficou" : "operações não reconhecidas ficaram"} de fora`),
-        "Elas não entram no holding nem no custo. Se alguma delas moveu BTC de verdade (por exemplo, uma negociação no mercado spot), os números abaixo podem estar incompletos.",
+        "Elas não entram no seu saldo nem no custo. Se alguma delas foi uma compra ou venda de BTC de verdade (como uma negociação no mercado spot), os números acima podem estar incompletos.",
         el("details", {}, el("summary", {}, "Ver operações"), el("ul", {}, [...byOp].map(([op, n]) => el("li", {}, `${op}: ${n}`)))),
       ),
     );
@@ -277,6 +284,7 @@ function renderAlerts() {
     );
   }
   $("alerts").replaceChildren(...box);
+  $("notes").replaceChildren(...notes);
 }
 
 function card(label, infoKey, big, subs = [], cls = "", infoVars) {
@@ -315,28 +323,28 @@ function renderSummary() {
   ];
   const avgVsNow = change(p.now.price, p.avgCost);
   const cards = [
-    card("Holding atual", null, `${fmtBtc(p.holding)} BTC`, holdingSubs),
-    card("Preço médio", "avgCost", money(p.avgCost, { decimals: 0 }), [["Hoje ", num(money(p.now.price, { decimals: 0 })), " ", num(fmtPct(avgVsNow), signClass(avgVsNow))]]),
+    card("Seu bitcoin", null, `${fmtBtc(p.holding)} BTC`, holdingSubs),
+    card("Preço médio", "avgCost", money(p.avgCost, { decimals: 0 }), [["BTC hoje ", num(money(p.now.price, { decimals: 0 })), " (", num(fmtPct(avgVsNow), signClass(avgVsNow)), ")"]]),
   ];
 
   if (cycle) {
     cards.push(
       card("Total investido", "invested", money(p.invested), [["Comprado desde a venda ", num(money(cycle.after.cost))]]),
       card("Valor hoje", "valueNow", money(p.valueNow), [["BTC a ", num(money(p.now.price, { decimals: 0 }))]], "", nowVars),
-      card("Lucro/prejuízo do ciclo", "unrealized", money(p.unrealized, { sign: true }), [[num(fmtPct(plVsCost), signClass(plVsCost)), " sobre o investido"], ["Lucro realizado não entra nesta visão."]], signClass(p.unrealized)),
+      card("Lucro/prejuízo do ciclo", "unrealized", money(p.unrealized, { sign: true }), [[num(fmtPct(plVsCost), signClass(plVsCost)), " sobre o investido"], ["Vendas anteriores não entram nesta visão."]], signClass(p.unrealized)),
     );
   } else {
     const total = p.total;
     cards.push(
-      card("Total investido", "invested", money(p.invested), [["Total aportado ", num(money(p.contributed))]]),
+      card("Total investido", "invested", money(p.invested), [["Total que você já comprou ", num(money(p.contributed))]]),
       card("Valor hoje", "valueNow", money(p.valueNow), [["BTC a ", num(money(p.now.price, { decimals: 0 }))]], "", nowVars),
       card(
         "Lucro/prejuízo",
         null,
         money(total, { sign: true }),
         [
-          ["Não realizado ", num(money(p.unrealized, { sign: true }), signClass(p.unrealized)), info("unrealized")],
-          ["Realizado ", num(p.realizedKnown ? money(p.realized, { sign: true }) : "incompleto", signClass(p.realized)), info("realized")],
+          ["Se vendesse hoje ", num(money(p.unrealized, { sign: true }), signClass(p.unrealized)), ...(p.invested.gt(0) ? [" (", num(fmtPct(plVsCost), signClass(plVsCost)), ")"] : []), info("unrealized")],
+          ["Já embolsado em vendas ", num(p.realizedKnown ? money(p.realized, { sign: true }) : "incompleto", signClass(p.realized)), info("realized")],
         ],
         signClass(total),
       ),
@@ -352,7 +360,7 @@ function renderCycle() {
   if (!show) return;
   const { sale, left, after, total } = p.cycle;
   const saleDate = fmtDate(sale.tx.ts);
-  $("cycle-desc").replaceChildren(`Da última venda, em ${saleDate}, até hoje. As linhas somam o seu holding atual.`);
+  $("cycle-desc").replaceChildren(`Da última venda, em ${saleDate}, até hoje. As linhas somam todo o seu bitcoin hoje.`);
 
   const head = el("thead", {}, el("tr", {}, el("th", {}, ""), ...["BTC", "Preço médio", "Investido", "Valor hoje", "Lucro/prejuízo"].map((h) => el("th", { class: "n" }, h))));
   const line = (label, l, cls = "") =>
@@ -369,7 +377,7 @@ function renderCycle() {
   const rows = [];
   if (left.btc.gt(0)) rows.push(line([`Sobrou da venda de ${saleDate}`, info("cycleLeft")], left));
   rows.push(line("Comprado depois da venda", after));
-  rows.push(line(el("strong", {}, "Holding atual"), total, "total"));
+  rows.push(line(el("strong", {}, "Seu bitcoin hoje"), total, "total"));
   $("cycle-table").replaceChildren(head, el("tbody", {}, rows));
 }
 
@@ -423,6 +431,18 @@ function renderCharts() {
         ],
       };
     });
+  const since = cycle ? " desde a última venda" : "";
+  const nowPrice = Number(p.now.price);
+  const buys = points.filter((q) => !q.sell);
+  const cheaper = buys.filter((q) => q.price < nowPrice).length;
+  $("price-takeaway").textContent = !buys.length
+    ? ""
+    : cheaper === buys.length
+      ? `Todas as suas ${buys.length} compras${since} foram mais baratas que o preço de hoje.`
+      : cheaper === 0
+        ? `Todas as suas ${buys.length} compras${since} foram mais caras que o preço de hoje.`
+        : `Em ${cheaper} das suas ${buys.length} compras${since}, você pagou menos do que o BTC vale hoje.`;
+
   const saleTs = cycle?.sale.tx.ts;
   const saleLabel = cycle ? `venda ${fmtDate(saleTs)}` : undefined;
   renderPriceChart($("chart-price"), {
@@ -434,6 +454,11 @@ function renderCharts() {
     label: `Preço diário do BTC em ${cur} com suas compras e vendas marcadas. Seu preço médio é ${money(p.avgCost, { decimals: 0 })}; hoje o BTC está a ${money(p.now.price, { decimals: 0 })}.`,
   });
   const series = dailyValueSeries(p, closes).filter((q) => q.t + 86_400_000 > fromTs);
+  const held = series.filter((q) => q.cost > 0);
+  const ahead = held.filter((q) => q.value >= q.cost).length;
+  $("value-takeaway").textContent = held.length
+    ? `Seu BTC valeu mais do que custou em ${Math.round((ahead / held.length) * 100)}% dos dias${since || " desde a primeira compra"}.`
+    : "";
   renderValueChart($("chart-value"), {
     series,
     saleTs,
@@ -441,7 +466,7 @@ function renderCharts() {
     label: `Investido contra valor de mercado ao longo do tempo. Hoje: investido ${money(p.invested)}, valor ${money(p.valueNow)}.`,
     tipLines: (q) => [
       ["", fmtDate(q.t, 0)],
-      ["Holding", `${q.held.toLocaleString("pt-BR", { minimumFractionDigits: 8 })} BTC`],
+      ["BTC", `${q.held.toLocaleString("pt-BR", { minimumFractionDigits: 8 })} BTC`],
       ["Investido", fmtMoney(q.cost.toFixed(2), cur)],
       ["Valor", fmtMoney(q.value.toFixed(2), cur)],
       ["Resultado", q.cost > 0 ? fmtPct(q.value / q.cost - 1) : "—"],
@@ -470,7 +495,7 @@ function renderTable() {
     { key: "time", label: "Data", get: (r) => r.tx.ts },
     { key: "op", label: "Operação", get: (r) => opLabel(r) },
     { key: "btc", label: "BTC", get: (r) => Number(r.tx.btc), n: true },
-    { key: "price", label: "Preço na hora", get: (r) => (r.price ? Number(r.price) : -1), n: true, info: "txPrice" },
+    { key: "price", label: "Preço na época", get: (r) => (r.price ? Number(r.price) : -1), n: true, info: "txPrice" },
     { key: "value", label: "Valor na época", get: (r) => (r.value ? Number(r.value) : -1), n: true },
     { key: "valueNow", label: "Valor hoje", get: (r) => Number(r.tx.btc.abs()), n: true },
     { key: "chg", label: "Variação", get: (r) => (r.price ? Number(now) / Number(r.price) : -1), n: true },
@@ -554,6 +579,23 @@ function renderMethod() {
   );
 }
 
+async function loadExample() {
+  showUploadError("");
+  setStatus("Carregando o exemplo…");
+  try {
+    const res = await fetch("exemplo/binance-exemplo.csv");
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const text = await res.text();
+    state.files = [{ name: "binance-exemplo (UTC-3).csv", text }];
+    state.utcOffset = undefined;
+    state.returnedDeposits = new Set();
+    await analyze();
+  } catch (err) {
+    setStatus("");
+    showUploadError(err instanceof BinanceError ? err.message : `Erro inesperado: ${err.message}`);
+  }
+}
+
 // ---------------------------------------------------------------- wiring
 
 function setup() {
@@ -577,21 +619,8 @@ function setup() {
     loadFiles([...ev.dataTransfer.files]);
   });
 
-  $("example").addEventListener("click", async () => {
-    showUploadError("");
-    setStatus("Carregando o exemplo…");
-    try {
-      const res = await fetch("exemplo/binance-exemplo.csv");
-      const text = await res.text();
-      state.files = [{ name: "binance-exemplo (UTC-3).csv", text }];
-      state.utcOffset = undefined;
-      state.returnedDeposits = new Set();
-      await analyze();
-    } catch (err) {
-      setStatus("");
-      showUploadError(err instanceof BinanceError ? err.message : `Erro inesperado: ${err.message}`);
-    }
-  });
+  $("example").addEventListener("click", loadExample);
+  if (location.hash === "#exemplo") loadExample();
 
   $("clear").addEventListener("click", clearAll);
 

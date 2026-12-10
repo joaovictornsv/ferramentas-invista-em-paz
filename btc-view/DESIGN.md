@@ -30,7 +30,8 @@ Profit and loss always carry a sign (`+`/`−`) as well as a color, so meaning n
 - **Cards**: one bordered grid, cells divided by hairlines. Label (13px, muted) → big figure (mono, 22px) → sub-lines.
 - **Segmented toggles** for period and currency. A disabled option is struck through and has an info icon explaining why.
 - **Info icon**: an 18px circled serif "i" `<button>` that opens a native `popover`; a text variant ("dia", "recente") marks rows priced differently. Text comes from `js/core/explain.js`.
-- **Alerts**: amber box for problems that change the numbers; red for errors; a grey left-rule note for neutral facts (USD-only history).
+- **Alerts**: amber box above the summary for problems that change the numbers (unpriced or oversold history); red for errors; a grey left-rule note below the cards for neutral facts (USD-only history, unrecognized operations).
+- **Landing**: plain-language copy for non-technical readers. Trust cards ("É seguro?", "Os números são confiáveis?") answer in two lines and keep details in a "Saiba mais" `<details>`; how-to steps are three cards with an icon each. Icons are inline SVG strokes in `currentColor`.
 - **Charts**: hand-made SVG, 1.75px lines, buys as green circles sized by amount, sells as red squares, the average cost as a dashed blue line, the last sale as a dashed vertical rule.
 
 ## Layout

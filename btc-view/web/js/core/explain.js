@@ -11,7 +11,7 @@ export const EXPLAIN = {
   },
   invested: {
     title: "Total investido",
-    text: "Quanto custou o BTC que você tem hoje. O total aportado, logo abaixo, soma todas as compras, inclusive o que já foi vendido.",
+    text: "Quanto custou o BTC que você tem hoje. O \"total que você já comprou\", logo abaixo, soma todas as compras, inclusive o que já foi vendido.",
     more: "custo-medio",
   },
   txPrice: {
@@ -65,13 +65,13 @@ export const EXPLAIN = {
     more: "ciclos",
   },
   realized: {
-    title: "Lucro realizado",
-    text: "Diferença entre o preço de venda e o seu custo médio, somada em todas as vendas.",
+    title: "Já embolsado em vendas",
+    text: "Lucro (ou prejuízo) que você já realizou ao vender: a diferença entre o preço de venda e o seu custo médio, somada em todas as vendas.",
     more: "custo-medio",
   },
   unrealized: {
-    title: "Lucro não realizado",
-    text: "Quanto o BTC que você tem vale hoje, menos quanto ele custou.",
+    title: "Se vendesse hoje",
+    text: "Quanto o BTC que você tem vale hoje, menos quanto ele custou. É o lucro (ou prejuízo) \"não realizado\": só vira dinheiro se você vender.",
     more: "custo-medio",
   },
 };
@@ -101,7 +101,7 @@ export const METHOD = [
     paragraphs: [
       "Usamos o método do custo médio. Cada compra soma o BTC e o quanto ele custou. O preço médio é o custo total dividido pelo BTC que você tem.",
       "Uma venda tira BTC pelo preço médio daquele momento, então o preço médio não muda. A diferença entre o valor da venda e esse custo é o lucro (ou prejuízo) realizado.",
-      "Total investido é o custo do BTC que você tem hoje. Total aportado soma todas as compras, inclusive o BTC que você já vendeu. Lucro não realizado é o valor hoje menos o total investido.",
+      "Total investido é o custo do BTC que você tem hoje. \"Total que você já comprou\" soma todas as compras, inclusive o BTC que você já vendeu. \"Se vendesse hoje\" (lucro não realizado) é o valor hoje menos o total investido; \"já embolsado em vendas\" (lucro realizado) soma o resultado de cada venda.",
       "Contam como compra: \"Buy Crypto With Fiat\" e \"Binance Convert\" que adiciona BTC. Contam como venda: \"Sell Crypto to Fiat\" e \"Binance Convert\" que tira BTC.",
     ],
   },
@@ -109,7 +109,7 @@ export const METHOD = [
     id: "saques",
     title: "Saques para a sua carteira",
     paragraphs: [
-      "Um saque (\"Withdraw\") só muda o BTC de lugar: sai da Binance e vai para \"Na sua carteira\". O holding e o custo não mudam.",
+      "Um saque (\"Withdraw\") só muda o BTC de lugar: sai da Binance e vai para \"Na sua carteira\". O seu saldo total de BTC e o custo não mudam.",
       "O valor em \"Na sua carteira\" é a soma dos saques, com a taxa de rede incluída, então chegou um pouco menos. Consideramos que você não moveu esse BTC desde então.",
     ],
   },
@@ -125,7 +125,7 @@ export const METHOD = [
     id: "ciclos",
     title: "Ciclo atual e ciclos anteriores",
     paragraphs: [
-      "\"Desde a última venda\" mostra a rodada atual: o BTC que sobrou da última venda, pelo custo médio daquele momento, mais o que você comprou depois. As duas partes somam o seu holding, com o mesmo preço médio da visão geral.",
+      "\"Desde a última venda\" mostra a rodada atual: o BTC que sobrou da última venda, pelo custo médio daquele momento, mais o que você comprou depois. As duas partes somam todo o seu BTC, com o mesmo preço médio da visão geral.",
       "O lucro realizado e as compras de antes da venda ficam de fora dessa visão. Saques não contam como venda.",
       "Em \"Ciclos anteriores\", cada venda vira uma linha: o período desde a venda anterior, quanto BTC você comprou e a que preço médio, quanto vendeu, por quanto e o lucro de cada rodada.",
     ],

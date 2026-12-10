@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Seu painel · btc-view</title>
-  <meta name="description" content="Envie o histórico de transações da Binance e veja seu holding, preço médio e lucro em BTC. Tudo acontece no seu navegador.">
+  <meta name="description" content="Envie o extrato da Binance e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,7 +18,7 @@
       <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="26" height="26">btc-view</a>
       <nav class="site-nav" aria-label="Principal">
         <a href="./#seguranca">É seguro?</a>
-        <a href="./#exportar">Como exportar</a>
+        <a href="./#como-usar">Como usar</a>
         <a href="ver.html" aria-current="page">Painel</a>
       </nav>
     </div>
@@ -27,30 +27,58 @@
   <main class="wrap app-main" id="main">
     <!-- 1. Upload -->
     <section class="upload" id="upload" aria-labelledby="upload-title">
-      <h1 id="upload-title">Seu BTC na Binance, em números</h1>
-      <p>Envie o <strong>Histórico de Transações</strong> exportado da Binance (CSV). Pode enviar vários arquivos de uma vez, se o seu histórico estiver dividido em períodos.</p>
+      <h1 id="upload-title">Envie seu extrato da Binance</h1>
+      <p>É o arquivo de <strong>Histórico de transações</strong>, em CSV. Se ele veio dividido em vários arquivos, envie todos de uma vez.</p>
 
       <label class="drop" id="drop">
         <input type="file" id="file" accept=".csv,text/csv" multiple>
-        <strong>Arraste os arquivos CSV aqui</strong>
-        <span class="muted">ou clique para escolher</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>
+        <strong>Arraste o arquivo aqui</strong>
+        <span class="muted">ou <u>clique para escolher</u></span>
       </label>
 
-      <div class="row">
-        <button type="button" class="btn secondary" id="example">Testar com um exemplo</button>
-        <a href="./#exportar">Como exportar da Binance</a>
-      </div>
+      <p class="privacy-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span><strong>Lido só no seu navegador.</strong> Nada é enviado e nada fica salvo: fechou a aba, apagou.</span>
+      </p>
 
       <div class="status" id="status" role="status" aria-live="polite"></div>
       <div id="upload-error"></div>
 
-      <div class="privacy-note">
-        <div><strong>O arquivo não sai do seu computador.</strong> Ele é lido aqui, no navegador. Não há conta, nada é salvo e nenhum dado seu é enviado. Fechar ou recarregar a aba apaga tudo.</div>
+      <div class="row">
+        <button type="button" class="btn secondary" id="example">Testar com um exemplo</button>
       </div>
+
+      <details class="more where">
+        <summary>Onde encontro esse arquivo?</summary>
+        <ol>
+          <li>No site da Binance, abra <strong>Carteira → Histórico de transações</strong> (em inglês, <em>Wallet → Transaction History</em>).</li>
+          <li>Clique em <strong>Exportar</strong>, escolha <strong>CSV</strong> e o período desde a sua primeira compra de BTC.</li>
+          <li>Espere a Binance preparar o arquivo, baixe e arraste aqui.</li>
+        </ol>
+        <p class="muted">Se a Binance limitar o período, exporte em partes (um arquivo por ano, por exemplo) e envie todos juntos. <a href="./#como-usar">Mais detalhes</a></p>
+      </details>
     </section>
 
     <!-- 2. Panel -->
     <div id="panel" hidden>
+      <div class="filebar">
+        <span class="files" id="files-summary"></span>
+        <details class="settings" id="settings">
+          <summary>Ajustes</summary>
+          <div class="settings-body">
+            <label for="tz">Fuso horário do arquivo</label>
+            <span id="tz-slot"></span>
+            <p class="muted" id="tz-source"></p>
+          </div>
+        </details>
+        <button type="button" class="btn secondary small" id="clear">Apagar e enviar outro</button>
+      </div>
+
+      <div id="alerts"></div>
+
+      <p class="lede" id="lede"></p>
+
       <div class="toolbar">
         <div class="group">
           <div class="segmented" role="group" aria-label="Período" id="view-toggle">
@@ -64,17 +92,11 @@
           </div>
           <span id="cur-info"></span>
         </div>
-        <div class="group">
-          <span class="files" id="files-summary"></span>
-          <button type="button" class="btn secondary small" id="clear">Limpar</button>
-        </div>
       </div>
 
-      <div id="alerts"></div>
-
-      <p class="lede" id="lede"></p>
-
       <div class="cards" id="cards"></div>
+
+      <div id="notes"></div>
 
       <section class="block" id="cycle-block" hidden aria-labelledby="cycle-title">
         <h2 id="cycle-title">Ciclo atual</h2>
@@ -89,6 +111,7 @@
 
       <section class="block" aria-labelledby="price-title">
         <h2 id="price-title">Preço do BTC e as suas compras</h2>
+        <p class="takeaway" id="price-takeaway"></p>
         <p class="desc">Fechamento diário. Cada ponto é uma transação que adicionou BTC, com tamanho pela quantidade. Pontos abaixo do fim da linha (o preço de hoje) estão no lucro.</p>
         <div class="legend">
           <span><i class="sw price"></i>Preço do BTC</span>
@@ -101,6 +124,7 @@
 
       <section class="block" aria-labelledby="value-title">
         <h2 id="value-title">Investido × valor de mercado</h2>
+        <p class="takeaway" id="value-takeaway"></p>
         <p class="desc">Custo do BTC que você tinha em cada dia, contra quanto ele valia naquele dia.</p>
         <div class="legend">
           <span><i class="sw cost"></i>Investido</span>
@@ -129,7 +153,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p id="price-footer">Preços: Binance (BTC/BRL e BTC/USDT), arquivo estático atualizado diariamente.</p>
+      <p id="price-footer">Preços da Binance (BTC/BRL e BTC/USDT), atualizados uma vez por dia.</p>
       <p>Código aberto, licença MIT. Os valores são estimativas e não são recomendação de investimento.</p>
     </div>
   </footer>

@@ -14,6 +14,8 @@ O painel mostra:
 
 O arquivo é lido pelo seu navegador e não sai do seu computador. Não há conta, servidor de dados, cookies nem armazenamento: recarregar a página apaga tudo. A página só baixa o próprio código e um arquivo de preços que é igual para todo mundo. A política de segurança (CSP) bloqueia qualquer conexão com outros sites.
 
+Dá para testar: abra o painel, desligue a internet e envie o arquivo. Os preços já foram baixados quando a página abriu, então tudo funciona offline.
+
 ## Como exportar da Binance
 
 1. Na Binance, abra **Carteira → Histórico de transações** (*Wallet → Transaction History*).
