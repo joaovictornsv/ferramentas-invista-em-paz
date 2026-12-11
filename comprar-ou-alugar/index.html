@@ -63,10 +63,10 @@ section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .horizon output{font-family:var(--display);font-weight:700;font-size:1.25rem;min-width:5.5ch}
 .scale{display:flex;flex-direction:column;gap:6px}
 .scale .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
-.scale .bar i{height:10px;border-radius:3px}
+.scale .bar i{height:12px;border-radius:3px}
 .scale .bar i.on{outline:2px solid var(--ink);outline-offset:1px}
-.b0{background:var(--buy-tint)} .b1{background:color-mix(in srgb,var(--buy-tint) 55%,var(--soft))} .b2{background:var(--line)}
-.b3{background:color-mix(in srgb,var(--rent-tint) 55%,var(--soft))} .b4{background:var(--rent-tint)}
+.b0{background:var(--buy)} .b1{background:color-mix(in oklch,var(--buy) 50%,var(--surface))} .b2{background:#a9b1ad}
+.b3{background:color-mix(in oklch,var(--rent) 50%,var(--surface))} .b4{background:var(--rent)}
 .scale .ticks{position:relative;height:1.3em;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 
@@ -166,6 +166,7 @@ details .body{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px}
 <header class="stack">
   <h1>Comprar ou alugar</h1>
   <p class="lede">Quem compra paga entrada, parcela e manutenção, e fica com o imóvel. Quem aluga investe a entrada e, todo mês, a diferença entre o custo do comprador e o aluguel. Informe o seu caso e veja quem termina com mais patrimônio.</p>
+  <p class="small muted">Criado por Ramon Bastos, aluno do curso Invista em Paz.</p>
 </header>
 
 <section aria-labelledby="h-caso">
@@ -303,6 +304,20 @@ function simulate(p){
   }
   return o;
 }
+// Máscara de inteiros: agrupa milhares com ponto e devolve onde o cursor deve ficar.
+function maskInt(value,pos){
+  var before=value.slice(0,pos).replace(/\D/g,'').length,d=value.replace(/\D/g,''),lead=d.length-d.replace(/^0+(?=\d)/,'').length;
+  d=d.slice(lead);before=Math.max(0,before-lead);
+  var out=d.replace(/\B(?=(\d{3})+(?!\d))/g,'.'),p=0,seen=0;
+  while(p<out.length&&seen<before){if(/\d/.test(out.charAt(p)))seen++;p++}
+  return{text:out,pos:p,num:d?parseInt(d,10):NaN};
+}
+// Máscara de decimais: só dígitos e uma vírgula, com até duas casas.
+function maskDec(value){
+  var t=value.replace(/\./g,',').replace(/[^\d,]/g,''),i=t.indexOf(',');
+  if(i>=0)t=t.slice(0,i+1)+t.slice(i+1).replace(/,/g,'').slice(0,2);
+  return{text:t,num:t===''||t===','?NaN:parseFloat(t.replace(',','.'))};
+}
 function crossings(s){
   var c=[],prev=s.rent[1]-s.buy[1];
   for(var m=2;m<=420;m++){var d=s.rent[m]-s.buy[m];if((d>0)!==(prev>0))c.push({m:m,to:d>0?'rent':'buy'});prev=d}
@@ -327,6 +342,7 @@ var BANDS=[
 var TOP=[['price','Preço do imóvel','R$',1,10000],['entry','Entrada','%',100,1],['rentv','Aluguel equivalente','R$/mês',1,50],['custos','Custos de compra','% do preço',100,.5]];
 var PREM=[['taxa','Taxa do financiamento','% a.a.',100,.01],['prazo','Prazo','meses',1,12],['manut','Manutenção anual','% do imóvel',100,.1],
           ['val','Valorização do imóvel','% a.a.',100,.1],['reaj','Reajuste do aluguel','% a.a.',100,.1],['ret','Retorno investindo','% a.a.',100,.1]];
+var INT={price:1,rentv:1,prazo:1},PRE={price:'R$',rentv:'R$'},SUF={price:'',rentv:'por mês'};
 var ALL=TOP.concat(PREM),YEARS=[1,3,5,10,15,20,30,35];
 var state={h:10,preset:1,p:Object.assign({},PRESETS[1].d),base:Object.assign({},PRESETS[1].d)};
 var sim,$=function(id){return document.getElementById(id)};
@@ -405,7 +421,7 @@ function render(){
     custos:(p.custos?brl(p.price*p.custos)+' de ':'')+'ITBI, escritura e registro'+(p.custos?'':'; o estudo usa 0')};
   ALL.forEach(function(f){var el=$('f-'+f[0]),box=el.closest('.field');box.classList.toggle('changed',changed(f[0]));box.classList.remove('bad');
     box.querySelector('.hint').textContent=hints[f[0]]||'';
-    if(document.activeElement!==el)el.value=+(getv(f[0])*f[3]).toFixed(f[0]==='rentv'?0:4)});
+    if(document.activeElement!==el)el.value=INT[f[0]]?nf0.format(Math.round(getv(f[0]))):dec(getv(f[0])*f[3],2)});
   $('reset').disabled=!dirty;
   $('prem-note').textContent='Valores do exemplo '+PRESETS[state.preset].tag.toLowerCase()+(dirty?', com mudanças suas nos campos tracejados.':'.');
   var b=bandOf(p.price);
@@ -455,11 +471,13 @@ function render(){
 }
 
 /* ---------- controles ---------- */
-function fieldHtml(f){return '<div class="field"><label for="f-'+f[0]+'">'+f[1]+'</label><div class="inp"><input id="f-'+f[0]+'" type="number" inputmode="decimal" step="'+f[4]+'" min="0"><span>'+f[2]+'</span></div><span class="hint"></span></div>'}
+function fieldHtml(f){return '<div class="field"><label for="f-'+f[0]+'">'+f[1]+'</label><div class="inp">'+(PRE[f[0]]?'<span>'+PRE[f[0]]+'</span>':'')+'<input id="f-'+f[0]+'" type="text" inputmode="'+(INT[f[0]]?'numeric':'decimal')+'" autocomplete="off">'+((f[0] in SUF?SUF[f[0]]:f[2])?'<span>'+(f[0] in SUF?SUF[f[0]]:f[2])+'</span>':'')+'</div><span class="hint"></span></div>'}
 $('top-fields').innerHTML=TOP.map(fieldHtml).join('');
 $('fields').innerHTML=PREM.map(fieldHtml).join('');
-ALL.forEach(function(f){$('f-'+f[0]).addEventListener('input',function(e){var v=parseFloat(e.target.value),box=e.target.closest('.field'),k=f[0];
-  var bad=!isFinite(v)||v<0?'Digite um número maior ou igual a zero.':k==='price'&&v<1000?'Digite um preço de pelo menos R$ 1.000.':k==='entry'&&v>=100?'A entrada precisa ser menor que 100%.':'';
+ALL.forEach(function(f){$('f-'+f[0]).addEventListener('blur',render);$('f-'+f[0]).addEventListener('input',function(e){var el=e.target,box=el.closest('.field'),k=f[0],mk,v;
+  if(INT[k]){mk=maskInt(el.value,el.selectionStart||0);el.value=mk.text;try{el.setSelectionRange(mk.pos,mk.pos)}catch(x){}}else{mk=maskDec(el.value);if(el.value!==mk.text)el.value=mk.text}
+  v=mk.num;
+  var bad=!isFinite(v)?'Digite um número.':k==='price'&&v<1000?'Digite um preço de pelo menos R$ 1.000.':k==='entry'&&v>=100?'A entrada precisa ser menor que 100%.':'';
   box.classList.toggle('bad',!!bad);if(bad){box.querySelector('.hint').textContent=bad;return}
   v=v/f[3];if(k==='prazo')v=Math.max(12,Math.min(420,Math.round(v)));
   if(k==='rentv')state.p.yld=v*12/state.p.price;else state.p[k]=v;
