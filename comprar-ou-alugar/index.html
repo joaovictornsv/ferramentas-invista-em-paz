@@ -62,12 +62,12 @@ section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .horizon input[type=range]{flex:1 1 220px;min-width:0}
 .horizon output{font-family:var(--display);font-weight:700;font-size:1.25rem;min-width:5.5ch}
 .scale{display:flex;flex-direction:column;gap:6px}
-.scale .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.scale .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:5px}
 .scale .bar i{height:12px;border-radius:3px}
-.scale .bar i.on{outline:2px solid var(--ink);outline-offset:1px}
+.scale .bar i.on{outline:3px solid var(--ink);outline-offset:2px;border-radius:2px;position:relative;z-index:1}
 .b0{background:var(--buy)} .b1{background:color-mix(in oklch,var(--buy) 50%,var(--surface))} .b2{background:#a9b1ad}
 .b3{background:color-mix(in oklch,var(--rent) 50%,var(--surface))} .b4{background:var(--rent)}
-.scale .ticks{position:relative;height:1.3em;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scale .ticks{position:relative;margin:0 5px;height:1.3em;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 
 /* resposta */
