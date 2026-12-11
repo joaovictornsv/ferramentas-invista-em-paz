@@ -11,24 +11,13 @@
 <style>
 /* Layout: coluna única de 1080px; resumo das três faixas no topo, depois o detalhe da faixa escolhida. */
 :root{
+  color-scheme:light;
   --bg:#f4f5f2; --surface:#ffffff; --ink:#16201c; --muted:#5d6964; --line:#dfe3de; --soft:#eceeea;
   --buy:#257de0; --rent:#f47230;
   --buy-tint:#dceafb; --rent-tint:#fde6da;
   --focus:#16201c;
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    color-scheme:dark;
-    --bg:#121614; --surface:#191919; --ink:#ecefed; --muted:#9aa5a0; --line:#2f3633; --soft:#222826;
-    --buy:#338ced; --rent:#e76624; --buy-tint:#16304d; --rent-tint:#4a2413; --focus:#ecefed;
-  }
-}
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#121614; --surface:#191919; --ink:#ecefed; --muted:#9aa5a0; --line:#2f3633; --soft:#222826;
-  --buy:#338ced; --rent:#e76624; --buy-tint:#16304d; --rent-tint:#4a2413; --focus:#ecefed;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
