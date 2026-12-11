@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar ou alugar</title>
-<meta name="claude:search" content="Simulador de comprar ou alugar imóvel no Brasil em três faixas de preço: popular, intermediária e alto padrão. A pessoa escolhe o horizonte em anos, ajusta as premissas de financiamento e vê em gráficos e tabela o patrimônio de quem compra contra o de quem aluga e investe a diferença. Página clara de finanças pessoais com gráficos de linha, também chamada de calculadora rent vs buy.">
+<meta name="claude:search" content="Simulador de comprar ou alugar imóvel no Brasil. A pessoa informa preço, entrada, aluguel e quanto tempo pretende ficar, e vê quem termina com mais patrimônio, o ano da virada, um quadro de sensibilidade e a tabela por horizonte. Página clara de finanças pessoais com gráficos de linha, também chamada de calculadora rent vs buy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout: coluna única de 1080px; resumo das três faixas no topo, depois o detalhe da faixa escolhida. */
+/* Layout: coluna única de 1040px. Seu caso -> resposta -> por que -> premissas -> referência. */
 :root{
   color-scheme:light;
   --bg:#f4f5f2; --surface:#ffffff; --ink:#16201c; --muted:#5d6964; --line:#dfe3de; --soft:#eceeea;
   --buy:#257de0; --rent:#f47230;
   --buy-tint:#dceafb; --rent-tint:#fde6da;
-  --focus:#16201c;
   --ease:cubic-bezier(0.16,1,0.3,1);
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
@@ -25,64 +24,56 @@
 input{caret-color:var(--buy);accent-color:var(--ink)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);text-wrap:pretty}
-.wrap{max-width:1080px;margin:0 auto;padding:48px 20px 80px;display:flex;flex-direction:column;gap:64px}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 20px 80px;display:flex;flex-direction:column;gap:56px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
-h1{font-size:clamp(2rem,5vw,3rem);font-weight:700;letter-spacing:-.02em}
+h1{font-size:clamp(2rem,5vw,2.75rem);font-weight:700;letter-spacing:-.02em}
 h2{font-size:1.5rem;font-weight:700;letter-spacing:-.01em}
 h3{font-size:1.05rem;font-weight:500}
 p{margin:0}
-.muted{color:var(--muted)}
-.small{font-size:.875rem}
-.num{font-variant-numeric:tabular-nums}
-section{display:flex;flex-direction:column;gap:14px}
-section>h2{margin-bottom:2px}
+.muted{color:var(--muted)} .small{font-size:.875rem}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .lede{max-width:65ch;font-size:1.1rem}
-.motto{font-family:var(--display);font-weight:500;font-size:1.25rem}
-:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 .dot.buy{background:var(--buy)} .dot.rent{background:var(--rent)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.pill{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:border-color .15s var(--ease),background-color .15s var(--ease)}
+.pill:hover{border-color:var(--ink)}
+.pill[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.pill:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 
-/* faixas de preço */
-.bands{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:10px;overflow:hidden}
-.band{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
-.band b{font-family:var(--display);font-weight:700}
-.band .range{font-size:.8125rem;color:color-mix(in oklch,var(--ink) 74%,transparent)}
-.band .here{font-size:.8125rem;font-weight:600;min-height:1.3em}
-.b1{background:var(--buy-tint)}
-.b2{background:color-mix(in srgb,var(--buy-tint) 60%,var(--soft))}
-.b3{background:var(--soft)}
-.b4{background:color-mix(in srgb,var(--rent-tint) 60%,var(--soft))}
-.b5{background:var(--rent-tint)}
-
-/* horizonte */
-.horizon{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+/* seu caso */
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+.fields.four{grid-template-columns:repeat(4,1fr)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:.875rem;color:var(--muted)}
+.inp{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;transition:border-color .15s var(--ease)}
+.inp:focus-within{border-color:var(--ink)}
+.inp input{font:inherit;color:var(--ink);background:transparent;border:0;outline:0;padding:9px 0;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.inp span{color:var(--muted);font-size:.875rem;white-space:nowrap}
+.field.changed .inp{border-style:dashed;border-color:var(--ink)}
+.field.bad .inp{border-color:var(--rent);border-style:solid}
+.field .hint{font-size:.8125rem;color:var(--muted);min-height:1.3em;font-variant-numeric:tabular-nums}
+.field.bad .hint{color:var(--ink)}
+.horizon{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding-top:16px;border-top:1px solid var(--line)}
 .horizon label{font-weight:600}
-.horizon input[type=range]{flex:1 1 240px;accent-color:var(--ink);min-width:0}
+.horizon input[type=range]{flex:1 1 220px;min-width:0}
 .horizon output{font-family:var(--display);font-weight:700;font-size:1.25rem;min-width:5.5ch}
-.quick{display:flex;gap:6px;flex-wrap:wrap}
-.quick button{font:inherit;font-size:.875rem;padding:4px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.quick button{transition:border-color .15s var(--ease),background-color .15s var(--ease)}
-.quick button:hover{border-color:var(--ink)}
-.quick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.scale{display:flex;flex-direction:column;gap:6px}
+.scale .bar{display:grid;grid-template-columns:repeat(5,1fr);gap:2px}
+.scale .bar i{height:10px;border-radius:3px}
+.scale .bar i.on{outline:2px solid var(--ink);outline-offset:1px}
+.b0{background:var(--buy-tint)} .b1{background:color-mix(in srgb,var(--buy-tint) 55%,var(--soft))} .b2{background:var(--line)}
+.b3{background:color-mix(in srgb,var(--rent-tint) 55%,var(--soft))} .b4{background:var(--rent-tint)}
+.scale .ticks{position:relative;height:1.3em;font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.scale .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 
-/* cartões das faixas */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{font:inherit;color:inherit;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;cursor:pointer;min-width:0}
-.card{transition:border-color .15s var(--ease),box-shadow .2s var(--ease)}
-.card:hover{border-color:var(--muted)}
-.card[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.card .tag{font-size:.875rem;color:var(--muted);font-weight:500}
-.card .price{font-family:var(--display);font-weight:700;font-size:1.5rem}
-.card svg{display:block;width:100%;height:64px}
-.verdict{display:flex;align-items:baseline;gap:8px;font-weight:600}
-.verdict .dot{transform:translateY(-1px)}
-.card .gap{font-size:.875rem;color:var(--muted)}
-
-/* detalhe */
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.readout{gap:16px}
-.readout .headline{font-family:var(--display);font-weight:700;font-size:1.375rem;line-height:1.25;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
-.readout .headline .dot{width:12px;height:12px;transform:translateY(-1px)}
+/* resposta */
+.answer .headline{font-family:var(--display);font-weight:700;font-size:clamp(1.375rem,3.4vw,1.75rem);line-height:1.2;display:flex;align-items:baseline;gap:10px;text-wrap:balance}
+.answer .headline .dot{width:13px;height:13px}
+.answer .turn{max-width:70ch}
 .stats{margin:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
 .stats>div{padding:14px 20px 0;display:flex;flex-direction:column;gap:2px;min-width:0;border-left:1px solid var(--line)}
 .stats>div:first-child{padding-left:0;border-left:0}
@@ -94,7 +85,7 @@ section>h2{margin-bottom:2px}
 .chart{position:relative;width:100%}
 .chart svg{display:block;width:100%;touch-action:pan-y}
 .chart text{font-family:var(--body);font-size:12px;fill:var(--muted);font-variant-numeric:tabular-nums}
-.chart text.end{fill:var(--ink);font-weight:600}
+.chart text.end,.chart text.mk{fill:var(--ink);font-weight:600}
 .tip{position:absolute;top:8px;pointer-events:none;background:var(--surface);border-radius:8px;padding:8px 10px;font-size:.8125rem;box-shadow:0 1px 2px rgb(22 32 28 / .16),0 6px 18px rgb(22 32 28 / .14);white-space:nowrap;display:none;z-index:2}
 .tip b{display:block;margin-bottom:2px}
 .tip div{display:flex;align-items:center;gap:6px;justify-content:space-between}
@@ -105,57 +96,66 @@ section>h2{margin-bottom:2px}
 .notes li:first-child{padding-top:0;border-top:0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 
-/* premissas */
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 16px}
-.field{display:flex;flex-direction:column;gap:4px;min-width:0}
-.field label{font-size:.8125rem;color:var(--muted)}
-.inp{display:flex;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px}
-.inp{transition:border-color .15s var(--ease)}
-.inp:focus-within{border-color:var(--ink)}
-.field.bad .inp{border-color:var(--rent);border-style:solid}
-.field.bad .was{color:var(--ink)}
-.inp input{font:inherit;color:var(--ink);background:transparent;border:0;outline:0;padding:8px 0;width:100%;min-width:0;font-variant-numeric:tabular-nums}
-.inp span{color:var(--muted);font-size:.875rem;white-space:nowrap}
-.field.changed .inp{border-color:var(--ink);border-style:dashed}
-.field .was{font-size:.8125rem;color:var(--muted);min-height:1.2em}
-.derived{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:.9rem}
-.derived b{font-variant-numeric:tabular-nums}
-.btn{font:inherit;font-size:.875rem;padding:6px 14px;border-radius:999px;transition:border-color .15s var(--ease);border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.btn:hover{border-color:var(--ink)}
-.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
-.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+/* sensibilidade */
+.sens{border-collapse:separate;border-spacing:3px;width:100%;table-layout:fixed;font-size:.875rem}
+.sens th{font-weight:500;color:var(--muted);font-size:.8125rem;padding:2px;text-align:center;font-variant-numeric:tabular-nums}
+.sens th.row{text-align:right;padding-right:8px;width:56px}
+.sens th.base{color:var(--ink);font-weight:600}
+.sens td{padding:0}
+.sens button{font:inherit;color:var(--ink);width:100%;border:0;border-radius:6px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;line-height:1.25;transition:box-shadow .15s var(--ease)}
+.sens button:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.sens button b{font-weight:600}
+.sens button span{font-variant-numeric:tabular-nums}
+.sens .buy{background:var(--buy-tint)} .sens .rent{background:var(--rent-tint)}
+.sens .buy.sm{background:color-mix(in srgb,var(--buy-tint) 45%,var(--surface))}
+.sens .rent.sm{background:color-mix(in srgb,var(--rent-tint) 45%,var(--surface))}
+.sens .cur{box-shadow:inset 0 0 0 2px var(--ink)}
 
-/* tabelas */
+/* tabelas e referência */
+table.data{border-collapse:collapse;width:100%;font-size:.9rem}
+.data th,.data td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.data th{font-weight:600;color:var(--muted);font-size:.8125rem;vertical-align:bottom;white-space:normal}
+.data th:first-child,.data td:first-child{text-align:left}
+.data tr.sel td{background:var(--soft);font-weight:600}
+.who{display:inline-flex;align-items:baseline;gap:8px}
 .scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:.9rem}
-th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
-th{font-weight:600;color:var(--muted);font-size:.8125rem;vertical-align:bottom;white-space:normal}
-th:first-child,td:first-child{text-align:left}
-tr.sel td{background:var(--soft);font-weight:600}
-td .verdict{justify-content:flex-end;font-weight:inherit}
-.rules{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:0}
-.rules dt,.rules dd{margin:0;padding:10px 0;border-bottom:1px solid var(--line)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+summary{cursor:pointer;padding:16px 20px;font-family:var(--display);font-weight:500;font-size:1.05rem;border-radius:12px}
+summary:hover{background:var(--soft)}
+details[open] summary:hover{background:none}
+details .body{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px}
+.rules{display:grid;grid-template-columns:minmax(150px,220px) 1fr;margin:0}
+.rules dt,.rules dd{margin:0;padding:10px 0;border-top:1px solid var(--line)}
 .rules dt{font-weight:600;padding-right:16px}
-.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px}
-.gloss div{font-size:.9rem}
+.gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;font-size:.9rem}
 .gloss b{display:block}
 .callout{padding:14px 18px;background:var(--soft);border-radius:12px;max-width:70ch}
+.stack{display:flex;flex-direction:column;gap:10px}
 
 @media (max-width:820px){
-  .cards,.two{grid-template-columns:1fr}
-  .fields{grid-template-columns:1fr 1fr}
-  .bands{grid-template-columns:1fr}
+  .two{grid-template-columns:1fr}
+  .fields,.fields.four{grid-template-columns:1fr 1fr}
   .gloss{grid-template-columns:1fr}
 }
-@media (max-width:700px){th.opt,td.opt{display:none}}
-@media (max-width:480px){
+@media (max-width:700px){.data .opt{display:none}}
+.who .w{color:var(--muted);font-weight:400}
+.short{display:none}
+@media (max-width:560px){
+  .wrap{padding:28px 16px 56px;gap:44px}
+  .panel{padding:16px}
   .stats{grid-template-columns:1fr}
   .stats>div{padding:12px 0 0;border-left:0}
   .stats>div+div{border-top:1px solid var(--line);margin-top:12px}
-  .wrap{padding:24px 16px 56px}
+  .sens .opt{display:none}
+  .data th,.data td{padding:8px 6px}
+  .who{gap:6px}
+  .who .w,.full{display:none}
+  .short{display:inline}
+  .sens th.row{width:44px}
   .rules{grid-template-columns:1fr}
-  .rules dt{border-bottom:0;padding-bottom:0}
-  .rules dd{padding-top:2px}
+  .rules dd{border-top:0;padding-top:0}
+  .rules dt{padding-bottom:2px}
+  summary{padding:14px 16px} details .body{padding:0 16px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
@@ -163,126 +163,134 @@ td .verdict{justify-content:flex-end;font-weight:inherit}
 <body>
 <div class="wrap">
 
-<header style="display:flex;flex-direction:column;gap:14px">
+<header class="stack">
   <h1>Comprar ou alugar</h1>
-  <p class="lede">Quem compra paga entrada, parcela e manutenção, e fica com o imóvel. Quem aluga investe a entrada e, todo mês, a diferença entre o custo do comprador e o aluguel. A página compara o patrimônio dos dois ao longo do tempo.</p>
-  <p class="motto">Pobre compra, classe média pensa, rico aluga.</p>
-  <p class="small muted">Dados de janeiro de 2026. Três simulações de 35 anos no sistema SAC.</p>
+  <p class="lede">Quem compra paga entrada, parcela e manutenção, e fica com o imóvel. Quem aluga investe a entrada e, todo mês, a diferença entre o custo do comprador e o aluguel. Informe o seu caso e veja quem termina com mais patrimônio.</p>
 </header>
 
-<section aria-labelledby="h-faixas">
-  <h2 id="h-faixas">Onde a lógica muda</h2>
-  <div class="bands" id="bands">
-    <div class="band b1"><b>Compra</b><span class="range">até R$ 350 mil</span><span class="small">MCMV clássico: juro baixo e, em muitos casos, subsídio.</span><span class="here"></span></div>
-    <div class="band b2"><b>Compra ainda forte</b><span class="range">R$ 350 mil a R$ 500 mil</span><span class="small">MCMV Classe Média ajuda bastante.</span><span class="here"></span></div>
-    <div class="band b3"><b>Pensa</b><span class="range">R$ 500 mil a R$ 1,2 milhão</span><span class="small">Compra faz sentido para quem vai ficar muito tempo.</span><span class="here"></span></div>
-    <div class="band b4"><b>Transição</b><span class="range">R$ 1,2 a R$ 1,5 milhão</span><span class="small">Qualquer mudança de premissa vira o resultado.</span><span class="here"></span></div>
-    <div class="band b5"><b>Aluga</b><span class="range">acima de R$ 1,5 milhão</span><span class="small">O aluguel pesa pouco perto do valor do imóvel.</span><span class="here"></span></div>
+<section aria-labelledby="h-caso">
+  <h2 id="h-caso">Seu caso</h2>
+  <div class="panel">
+    <div class="pills"><span class="small muted">Carregar um exemplo do estudo:</span><span class="pills" id="presets"></span></div>
+    <div class="fields four" id="top-fields"></div>
+    <div class="scale">
+      <p class="small" id="band-text"></p>
+      <div class="bar" id="band-bar"><i class="b0"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+      <div class="ticks" aria-hidden="true"><span style="left:20%">350 mil</span><span style="left:40%">500 mil</span><span style="left:60%">1,2 mi</span><span style="left:80%">1,5 mi</span></div>
+    </div>
+    <div class="horizon">
+      <label for="horizon">Quanto tempo no imóvel</label>
+      <input type="range" id="horizon" min="1" max="35" step="1" value="10">
+      <output id="horizon-out" for="horizon">10 anos</output>
+      <div class="pills" id="quick" aria-label="Horizontes do estudo"></div>
+    </div>
   </div>
 </section>
 
-<section aria-labelledby="h-resumo">
-  <h2 id="h-resumo">As três faixas no horizonte escolhido</h2>
-  <div class="horizon">
-    <label for="horizon">Quanto tempo no imóvel</label>
-    <input type="range" id="horizon" min="1" max="35" step="1" value="20">
-    <output id="horizon-out" for="horizon">20 anos</output>
-    <div class="quick" id="quick" aria-label="Horizontes da planilha"></div>
+<section aria-labelledby="h-resp">
+  <h2 id="h-resp">Quem termina na frente</h2>
+  <div class="panel answer">
+    <p class="headline" id="headline"></p>
+    <p class="turn" id="turn"></p>
+    <dl class="stats" id="stats"></dl>
   </div>
-  <div class="legend">
-    <span><i class="dot buy"></i>Patrimônio de quem compra (imóvel menos dívida)</span>
-    <span><i class="dot rent"></i>Patrimônio de quem aluga (investimento acumulado)</span>
-  </div>
-  <div class="cards" id="cards"></div>
-</section>
-
-<section aria-labelledby="h-detalhe">
-  <h2 id="h-detalhe">Faixa popular</h2>
-  <p class="lede" id="resumo-faixa"></p>
-
-  <div class="panel readout" id="tiles"></div>
-
   <div class="panel">
     <div class="head"><h3>Patrimônio ao longo de 35 anos</h3>
-      <div class="legend"><span><i class="dot buy"></i>Comprando</span><span><i class="dot rent"></i>Alugando e investindo</span></div></div>
+      <div class="legend"><span><i class="dot buy"></i>Comprando (imóvel menos dívida)</span><span><i class="dot rent"></i>Alugando (investimento acumulado)</span></div></div>
     <div class="chart" id="chart-wealth"></div>
     <ul class="notes" id="milestones"></ul>
   </div>
+</section>
 
+<section aria-labelledby="h-porque">
+  <h2 id="h-porque">O que pode virar o resultado</h2>
   <div class="two">
+    <div class="panel">
+      <h3 id="sens-title">Quem ganha se as premissas mudarem</h3>
+      <p class="small muted">Linhas: retorno do investimento ao ano. Colunas: rental yield, o aluguel de um ano dividido pelo preço. Cada célula mostra quem está na frente no horizonte escolhido e por quanto. Clique numa célula para simular com esses valores.</p>
+      <table class="sens" id="sens" aria-labelledby="sens-title"></table>
+      <p class="small muted">Tom mais claro: diferença menor que 10% do maior patrimônio.</p>
+    </div>
     <div class="panel">
       <div class="head"><h3>Custo mensal</h3>
         <div class="legend"><span><i class="dot buy"></i>Parcela + manutenção</span><span><i class="dot rent"></i>Aluguel</span></div></div>
       <div class="chart" id="chart-cost"></div>
       <p class="small muted" id="cost-note"></p>
     </div>
-    <div class="panel">
-      <h3>Anotações da planilha</h3>
-      <ul class="notes" id="sheet-notes"></ul>
-    </div>
   </div>
+</section>
 
+<section aria-labelledby="h-prem">
+  <h2 id="h-prem">Premissas</h2>
   <div class="panel">
-    <div class="head"><h3>Premissas desta faixa</h3><button class="btn" id="reset" type="button">Voltar aos valores da planilha</button></div>
+    <div class="head"><p class="small muted" id="prem-note"></p><button class="pill" id="reset" type="button">Desfazer mudanças</button></div>
     <div class="fields" id="fields"></div>
-    <div class="derived" id="derived"></div>
-    <p class="small muted">Os gráficos, os cartões e a tabela recalculam a cada mudança. O texto de resumo da planilha cita retorno de 10% a.a.; as três abas de simulação usam 12% a.a., que é o valor carregado aqui.</p>
+    <p class="small muted">Sistema SAC, com juro mensal igual à taxa anual dividida por 12. Os custos de compra saem do bolso do comprador no dia da compra; na conta, quem aluga investe esse mesmo valor junto com a entrada.</p>
   </div>
-
-  <div class="panel">
-    <h3>Tabela por horizonte</h3>
-    <div class="scroll"><table id="table"></table></div>
-    <p class="small muted">Em telas estreitas a tabela mostra só os patrimônios e a vantagem.</p>
-  </div>
+  <p class="callout">Correção do saldo pela TR e seguros do financiamento ficam fora da conta, e tendem a piorar a compra. A simulação também supõe que quem aluga investe a diferença todo mês, sem falhar, ao retorno informado.</p>
 </section>
 
-<section aria-labelledby="h-fora">
-  <h2 id="h-fora">O que a conta deixa de fora</h2>
-  <p class="callout">ITBI, escritura, registro, correção do saldo pela TR e seguros não entram nas simulações. Incluídos, tendem a piorar a compra no médio e no alto padrão. A conta também supõe que quem aluga investe a diferença todo mês, sem falhar, ao retorno informado.</p>
-  <p class="lede small">Na faixa intermediária a pergunta que decide é “eu tenho condições de ganhar mais?”. Se a resposta for sim, não vale se prender tanto tempo a um imóvel. Se for “não sei”, é melhor garantir o seu canto.</p>
-</section>
-
-<section aria-labelledby="h-regras">
-  <h2 id="h-regras">Regras e mercado em 2026</h2>
-  <dl class="rules">
-    <dt>MCMV Faixas 1–3</dt><dd>Renda até R$ 8,6 mil; imóvel até R$ 350 mil; juros nominais de 4,0% a 8,16% a.a.; prazo de até 35 anos.</dd>
-    <dt>Subsídio MCMV</dt><dd>Para renda até R$ 4,7 mil, descontos podem chegar a R$ 55 mil, aplicados na entrada.</dd>
-    <dt>MCMV Classe Média</dt><dd>Renda até R$ 12 mil; imóvel até R$ 500 mil; juros de 10,0% a.a.; prazo de 420 meses.</dd>
-    <dt>Cota no MCMV Classe Média</dt><dd>Imóvel usado no Sul e Sudeste: até 60%; demais casos: até 80% no Price e 90% no SAC.</dd>
-    <dt>SFH / SBPE</dt><dd>Teto do SFH subiu para R$ 2,25 milhões; Caixa voltou a financiar até 80% no SAC e 70% no Price.</dd>
-    <dt>Taxa de mercado SBPE</dt><dd>Saldo corrigido pela TR e taxas efetivas a partir de 10,99% a.a.</dd>
-    <dt>Acima do SFH</dt><dd>A Caixa voltou a financiar aquisição individual acima de R$ 2,25 milhões no SFI com recursos do SBPE.</dd>
-    <dt>Mercado de aluguel</dt><dd>Rental yield médio residencial em jan/2026: 5,99% a.a. Dois dormitórios 6,23%, três 5,40%, quatro ou mais 4,90%. Aluguéis subiram 9,10% em 12 meses (FipeZAP).</dd>
-    <dt>Mercado de venda</dt><dd>Valorização média de venda em jan/2026: +6,12% em 12 meses (FipeZAP).</dd>
-    <dt>Juro básico</dt><dd>Selic em 15,00% a.a. na decisão de 28/01/2026.</dd>
-  </dl>
-</section>
-
-<section aria-labelledby="h-gloss">
-  <h2 id="h-gloss">Glossário</h2>
-  <div class="gloss">
-    <div><b>SAC</b>A parcela começa maior e cai com o tempo. Paga menos juros no total.</div>
-    <div><b>Price</b>A parcela fica mais estável, mas amortiza menos no começo.</div>
-    <div><b>Rental yield</b>Quanto o aluguel de um ano representa sobre o valor do imóvel. Quando é baixo, alugar tende a ganhar.</div>
-    <div><b>Custo de oportunidade</b>Quanto a entrada e a diferença mensal renderiam se estivessem investidas.</div>
-    <div><b>Entrada</b>Valor pago na compra. Quanto maior, menor a parcela e maior o dinheiro travado.</div>
-    <div><b>Manutenção</b>Na compra, problemas estruturais e boa parte dos custos ficam com o dono. No aluguel, parte relevante fica com o proprietário.</div>
-    <div><b>ITBI</b>Imposto pago na compra do imóvel. Aumenta o custo real da entrada.</div>
-    <div><b>Escritura e registro</b>Custos de cartório para formalizar a compra. Também pesam na entrada.</div>
-    <div><b>TR</b>Índice que corrige o saldo devedor em muitas linhas. Pode deixar o custo real maior do que parece.</div>
-    <div><b>SFH</b>Sistema do financiamento tradicional, até R$ 2,25 milhões.</div>
-    <div><b>SFI</b>Modalidade usada acima do limite do SFH.</div>
-  </div>
+<section aria-labelledby="h-ref">
+  <h2 id="h-ref">Números e referência</h2>
+  <details open>
+    <summary>Tabela por horizonte</summary>
+    <div class="body"><div class="scroll"><table class="data" id="table"></table></div>
+    <p class="small muted">A cor ao lado da vantagem indica quem está na frente. Em telas estreitas a tabela mostra só os patrimônios e a vantagem, em valores arredondados.</p></div>
+  </details>
+  <details>
+    <summary>A leitura do estudo: pobre compra, classe média pensa, rico aluga</summary>
+    <div class="body">
+      <p>Até R$ 350 mil, comprar é a melhor decisão na maior parte dos casos: o crédito é mais barato, muitas vezes há subsídio, e a prestação fica perto do aluguel enquanto forma patrimônio. De R$ 350 mil a R$ 500 mil a compra ainda tem força. De R$ 500 mil a cerca de R$ 1,2 milhão, comprar costuma fazer sentido para quem vai ficar bastante tempo e quer previsibilidade. Entre R$ 1,2 e R$ 1,5 milhão é faixa de transição. Acima disso o aluguel pesa pouco perto do valor do imóvel e fica cada vez mais interessante.</p>
+      <p>Na faixa intermediária a pergunta que decide é “eu tenho condições de ganhar mais?”. Se a resposta for sim, não vale se prender tanto tempo a um imóvel. Se for “não sei”, é melhor garantir o seu canto.</p>
+      <ul class="notes">
+        <li><b>Popular, taxa de 8,16% a.a.</b><br>Grande diferencial. Um rental yield de 6% é oneroso pra quem tem pouca grana, e o patrimônio do aluguel nunca passa o do comprador.</li>
+        <li><b>Intermediário, taxa de 10,6% a.a.</b><br>Para de ser um melzinho. Até os 20 anos o patrimônio é basicamente o mesmo; aos 35 a diferença é pequena, e como a maioria tem dificuldade de investir certo, em geral é melhor comprar.</li>
+        <li><b>Alto padrão, taxa de 12% a.a.</b><br>Por volta do ano 10 quem aluga já paga o apartamento à vista; aos 35 anos compra três.</li>
+      </ul>
+    </div>
+  </details>
+  <details>
+    <summary>Regras e mercado em 2026</summary>
+    <div class="body"><dl class="rules">
+      <dt>MCMV Faixas 1–3</dt><dd>Renda até R$ 8,6 mil; imóvel até R$ 350 mil; juros nominais de 4,0% a 8,16% a.a.; prazo de até 35 anos.</dd>
+      <dt>Subsídio MCMV</dt><dd>Para renda até R$ 4,7 mil, descontos podem chegar a R$ 55 mil, aplicados na entrada.</dd>
+      <dt>MCMV Classe Média</dt><dd>Renda até R$ 12 mil; imóvel até R$ 500 mil; juros de 10,0% a.a.; prazo de 420 meses.</dd>
+      <dt>Cota no MCMV Classe Média</dt><dd>Imóvel usado no Sul e Sudeste: até 60%; demais casos: até 80% no Price e 90% no SAC.</dd>
+      <dt>SFH / SBPE</dt><dd>Teto do SFH subiu para R$ 2,25 milhões; Caixa voltou a financiar até 80% no SAC e 70% no Price.</dd>
+      <dt>Taxa de mercado SBPE</dt><dd>Saldo corrigido pela TR e taxas efetivas a partir de 10,99% a.a.</dd>
+      <dt>Acima do SFH</dt><dd>A Caixa voltou a financiar aquisição individual acima de R$ 2,25 milhões no SFI com recursos do SBPE.</dd>
+      <dt>Mercado de aluguel</dt><dd>Rental yield médio residencial em jan/2026: 5,99% a.a. Dois dormitórios 6,23%, três 5,40%, quatro ou mais 4,90%. Aluguéis subiram 9,10% em 12 meses (FipeZAP).</dd>
+      <dt>Mercado de venda</dt><dd>Valorização média de venda em jan/2026: +6,12% em 12 meses (FipeZAP).</dd>
+      <dt>Juro básico</dt><dd>Selic em 15,00% a.a. na decisão de 28/01/2026.</dd>
+    </dl></div>
+  </details>
+  <details>
+    <summary>Glossário</summary>
+    <div class="body"><div class="gloss">
+      <div><b>SAC</b>A parcela começa maior e cai com o tempo. Paga menos juros no total.</div>
+      <div><b>Price</b>A parcela fica mais estável, mas amortiza menos no começo.</div>
+      <div><b>Rental yield</b>Quanto o aluguel de um ano representa sobre o valor do imóvel. Quando é baixo, alugar tende a ganhar.</div>
+      <div><b>Custo de oportunidade</b>Quanto a entrada e a diferença mensal renderiam se estivessem investidas.</div>
+      <div><b>Entrada</b>Valor pago na compra. Quanto maior, menor a parcela e maior o dinheiro travado.</div>
+      <div><b>Manutenção</b>Na compra, problemas estruturais e boa parte dos custos ficam com o dono. No aluguel, parte relevante fica com o proprietário.</div>
+      <div><b>ITBI</b>Imposto pago na compra do imóvel. Aumenta o custo real da entrada.</div>
+      <div><b>Escritura e registro</b>Custos de cartório para formalizar a compra. Também pesam na entrada.</div>
+      <div><b>TR</b>Índice que corrige o saldo devedor em muitas linhas. Pode deixar o custo real maior do que parece.</div>
+      <div><b>SFH</b>Sistema do financiamento tradicional, até R$ 2,25 milhões.</div>
+      <div><b>SFI</b>Modalidade usada acima do limite do SFH.</div>
+    </div></div>
+  </details>
 </section>
 
 </div>
 
 <script id="model">
-// Mesma conta da planilha: SAC, juro mensal = taxa/12, crescimento mensal composto.
+// Conta do estudo: SAC, juro mensal = taxa/12, crescimento mensal composto.
+// custos (ITBI, escritura, registro) é opcional: quem aluga investe esse valor junto com a entrada.
 function simulate(p){
   var n=420,g=Math.pow(1+p.val,1/12)-1,ga=Math.pow(1+p.reaj,1/12)-1,r=Math.pow(1+p.ret,1/12)-1;
-  var ent=p.price*p.entry,fin=p.price-ent,amort=fin/p.prazo,saldo=fin,imovel=p.price,rent=p.price*p.yld/12,K=ent;
-  var o={imovel:[p.price],saldo:[fin],buy:[ent],rent:[ent],parcela:[null],custo:[null],aluguel:[null],ent:ent,fin:fin};
+  var ent=p.price*p.entry,fin=p.price-ent,amort=fin/p.prazo,saldo=fin,imovel=p.price,rent=p.price*p.yld/12,K=ent+p.price*(p.custos||0);
+  var o={imovel:[p.price],saldo:[fin],buy:[ent],rent:[K],parcela:[null],custo:[null],aluguel:[null],ent:ent,fin:fin};
   for(var m=1;m<=n;m++){
     imovel*=1+g;
     var a=Math.min(amort,saldo),juros=saldo*p.taxa/12,parcela=a+juros;
@@ -295,72 +303,78 @@ function simulate(p){
   }
   return o;
 }
+function crossings(s){
+  var c=[],prev=s.rent[1]-s.buy[1];
+  for(var m=2;m<=420;m++){var d=s.rent[m]-s.buy[m];if((d>0)!==(prev>0))c.push({m:m,to:d>0?'rent':'buy'});prev=d}
+  return c;
+}
 </script>
 <script>
 (function(){
-var SC=[
- {id:'popular',nome:'Faixa popular',tag:'Popular',
-  d:{price:350000,entry:.2,prazo:420,taxa:.0816,val:.055,reaj:.06,ret:.12,yld:.06,manut:.002},
-  resumo:'Topo do MCMV clássico (Faixa 3). Abaixo de R$ 4,7 mil de renda, com subsídio, comprar fica ainda mais forte.',
-  notas:[['Taxa de 8,16% a.a.','Grande diferencial.'],['Rental yield de 6%','Oneroso pra quem tem pouca grana.'],['Patrimônio do aluguel','Nunca será maior do que o do comprador.']]},
- {id:'intermediario',nome:'Faixa intermediária',tag:'Intermediário',
-  d:{price:1370000,entry:.4,prazo:420,taxa:.106,val:.055,reaj:.06,ret:.12,yld:.058,manut:.004},
-  resumo:'Já saiu do MCMV, mas ainda não entrou no ultra alto padrão. É a faixa do “tem que pensar”.',
-  notas:[['Taxa de 10,6% a.a.','Para de ser um melzinho.'],['Rental yield de 5,8%','Normaliza o valor de aluguel x valor de compra: pode variar de 5,5 a 6.'],['Aos 20 anos','Até os 20 anos, o patrimônio é basicamente a mesma coisa.'],['Aos 30 anos','Diferença marginal.'],['Aos 35 anos','Diferença pequena pra 35 anos, considerando que a maioria dos brasileiros tem muita dificuldade de investir e investir certo. Em geral é melhor comprar.']]},
- {id:'alto',nome:'Faixa alto padrão',tag:'Alto padrão',
-  d:{price:4000000,entry:.3,prazo:420,taxa:.12,val:.055,reaj:.06,ret:.12,yld:.05,manut:.008},
-  resumo:'Aluguel proporcionalmente barato e custo alto de carregar o patrimônio.',
-  notas:[['Por volta do ano 10','Já dá pra pagar o apartamento no PIX.'],['Por volta do ano 26','O investimento compra 2 apartamentos.'],['Aos 35 anos','Dá pra comprar 3 apartamentos.']]}
+var PRESETS=[
+ {tag:'Popular',d:{price:350000,entry:.2,prazo:420,taxa:.0816,val:.055,reaj:.06,ret:.12,yld:.06,manut:.002,custos:0}},
+ {tag:'Intermediário',d:{price:1370000,entry:.4,prazo:420,taxa:.106,val:.055,reaj:.06,ret:.12,yld:.058,manut:.004,custos:0}},
+ {tag:'Alto padrão',d:{price:4000000,entry:.3,prazo:420,taxa:.12,val:.055,reaj:.06,ret:.12,yld:.05,manut:.008,custos:0}}
 ];
-var FIELDS=[
- ['price','Preço do imóvel','R$',1,1000],['entry','Entrada','%',100,1],['prazo','Prazo','meses',1,12],
- ['taxa','Taxa do financiamento','% a.a.',100,.01],['yld','Rental yield inicial','% a.a.',100,.1],['manut','Manutenção anual','% do imóvel',100,.1],
- ['val','Valorização do imóvel','% a.a.',100,.1],['reaj','Reajuste do aluguel','% a.a.',100,.1],['ret','Retorno do investimento','% a.a.',100,.1]
+var BANDS=[
+ ['Compra','até R$ 350 mil','MCMV clássico: juro baixo e, em muitos casos, subsídio.'],
+ ['Compra ainda forte','de R$ 350 mil a R$ 500 mil','O MCMV Classe Média ajuda bastante.'],
+ ['Pensa','de R$ 500 mil a R$ 1,2 milhão','Comprar faz sentido para quem vai ficar bastante tempo.'],
+ ['Transição','de R$ 1,2 a R$ 1,5 milhão','Qualquer mudança de premissa vira o resultado.'],
+ ['Aluga','acima de R$ 1,5 milhão','O aluguel pesa pouco perto do valor do imóvel.']
 ];
-var YEARS=[1,3,5,10,15,20,30,35];
-var state={sel:0,h:20,p:SC.map(function(s){return Object.assign({},s.d)})};
-var sims=[];
-var $=function(id){return document.getElementById(id)};
+// [chave, rótulo, unidade, multiplicador, passo, dica fixa]
+var TOP=[['price','Preço do imóvel','R$',1,10000],['entry','Entrada','%',100,1],['rentv','Aluguel equivalente','R$/mês',1,50],['custos','Custos de compra','% do preço',100,.5]];
+var PREM=[['taxa','Taxa do financiamento','% a.a.',100,.01],['prazo','Prazo','meses',1,12],['manut','Manutenção anual','% do imóvel',100,.1],
+          ['val','Valorização do imóvel','% a.a.',100,.1],['reaj','Reajuste do aluguel','% a.a.',100,.1],['ret','Retorno investindo','% a.a.',100,.1]];
+var ALL=TOP.concat(PREM),YEARS=[1,3,5,10,15,20,30,35];
+var state={h:10,preset:1,p:Object.assign({},PRESETS[1].d),base:Object.assign({},PRESETS[1].d)};
+var sim,$=function(id){return document.getElementById(id)};
 var nf0=new Intl.NumberFormat('pt-BR',{maximumFractionDigits:0});
 function brl(v){return (v<0?'−':'')+'R$ '+nf0.format(Math.abs(Math.round(v)))}
 function dec(v,d){return new Intl.NumberFormat('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:d}).format(v)}
-function compact(v){var a=Math.abs(v),s=v<0?'−':'';
-  if(a>=1e6)return s+'R$ '+dec(a/1e6,a>=1e7?1:2)+' mi';
-  if(a>=1e3)return s+'R$ '+dec(a/1e3,a>=1e5?0:1)+' mil';
-  return s+'R$ '+dec(a,0)}
+function compact(v,bare){var a=Math.abs(v),s=(v<0?'−':'')+(bare?'':'R$ ');
+  if(a>=1e6)return s+dec(a/1e6,a>=1e7?1:2)+' mi';
+  if(a>=1e3)return s+dec(a/1e3,a>=1e5?0:1)+' mil';
+  return s+dec(a,0)}
 function anos(n){return n+(n===1?' ano':' anos')}
+function yr(m){return dec(m/12,1)}
+function money(v){return '<span class="full">'+brl(v)+'</span><span class="short">'+compact(v)+'</span>'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function verdict(b,r){var d=r-b,who=d>0?'rent':'buy',big=Math.max(Math.abs(b),Math.abs(r))||1,rel=Math.abs(d)/big;
-  return{who:who,diff:Math.abs(d),rel:rel,small:rel<.1,label:who==='buy'?'Compra na frente':'Aluguel na frente'}}
-function vHtml(v){return '<span class="verdict"><i class="dot '+v.who+'"></i>'+v.label+'</span>'}
+  return{who:who,diff:Math.abs(d),rel:rel,small:rel<.1,label:who==='buy'?'Compra na frente':'Aluguel na frente',word:who==='buy'?'Compra':'Aluguel'}}
+function getv(k){return k==='rentv'?state.p.price*state.p.yld/12:state.p[k]}
+function changed(k){var kk=k==='rentv'?'yld':k;return Math.abs(state.p[kk]-state.base[kk])>1e-9}
+function bandOf(price){return price<=350000?0:price<=500000?1:price<=1200000?2:price<=1500000?3:4}
 
-function recompute(){sims=state.p.map(simulate)}
-
-/* ---------- gráficos ---------- */
+/* ---------- gráfico de linhas ---------- */
 function niceTicks(min,max,n){var span=max-min||1,raw=span/n,pow=Math.pow(10,Math.floor(Math.log10(raw))),f=raw/pow;
   var step=(f<1.5?1:f<3?2:f<7?5:10)*pow,t=[],s=Math.floor(min/step)*step;
   for(var v=s;v<=max+step*.5;v+=step)t.push(Math.round(v/step)*step);return t}
 function lineChart(host,cfg){
-  var W=Math.max(host.clientWidth,280),wide=W>=560,H=wide?320:260;
-  var mL=wide?68:70,mR=wide?130:14,mT=14,mB=28,iw=W-mL-mR,ih=H-mT-mB;
-  var s=cfg.series,x0=cfg.from||0,N=420;
-  var all=[];s.forEach(function(q){for(var i=x0;i<=N;i++)all.push(q.v[i])});
+  var W=Math.max(host.clientWidth,260),wide=W>=560,H=wide?320:250;
+  var mL=wide?68:64,mR=wide?130:12,mT=20,mB=28,iw=W-mL-mR,ih=H-mT-mB;
+  var s=cfg.series,x0=cfg.from||0,N=420,all=[];
+  s.forEach(function(q){for(var i=x0;i<=N;i++)all.push(q.v[i])});
   var lo=Math.min(0,Math.min.apply(null,all)),hi=Math.max.apply(null,all);
-  var ticks=niceTicks(lo,hi,5);lo=Math.min(lo,ticks[0]);hi=Math.max(hi,ticks[ticks.length-1]);
+  var ticks=niceTicks(lo,hi,wide?5:4);lo=Math.min(lo,ticks[0]);hi=Math.max(hi,ticks[ticks.length-1]);
   var X=function(m){return mL+(m/N)*iw},Y=function(v){return mT+(1-(v-lo)/(hi-lo))*ih};
   var h='<svg viewBox="0 0 '+W+' '+H+'" height="'+H+'" role="img" aria-label="'+esc(cfg.aria)+'">';
-  ticks.forEach(function(t){var z=t===0;h+='<line x1="'+mL+'" x2="'+(mL+iw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var('+(z&&lo<0?'--muted':'--line')+')" stroke-width="1"/>'+
+  ticks.forEach(function(t){h+='<line x1="'+mL+'" x2="'+(mL+iw)+'" y1="'+Y(t)+'" y2="'+Y(t)+'" stroke="var('+(t===0&&lo<0?'--muted':'--line')+')" stroke-width="1"/>'+
     '<text x="'+(mL-8)+'" y="'+(Y(t)+4)+'" text-anchor="end">'+compact(t)+'</text>'});
-  for(var y=0;y<=35;y+=5){h+='<text x="'+X(y*12)+'" y="'+(H-8)+'" text-anchor="middle">'+(y===0?'hoje':(wide||y%10===0?y+' anos':y))+'</text>'}
+  for(var y=0;y<=35;y+=5){if(!wide&&y%10)continue;h+='<text x="'+X(y*12)+'" y="'+(H-8)+'" text-anchor="'+(y===0?'start':y===35?'end':'middle')+'">'+(y===0?'hoje':y+' anos')+'</text>'}
   var hx=X(state.h*12);
   h+='<line x1="'+hx+'" x2="'+hx+'" y1="'+mT+'" y2="'+(mT+ih)+'" stroke="var(--ink)" stroke-width="1" stroke-dasharray="3 4"/>';
   s.forEach(function(q){var d='';for(var i=x0;i<=N;i++)d+=(i===x0?'M':'L')+X(i).toFixed(1)+' '+Y(q.v[i]).toFixed(1);
     h+='<path d="'+d+'" fill="none" stroke="var(--'+q.c+')" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>'});
-  (cfg.marks||[]).forEach(function(k){h+='<circle cx="'+X(k.m)+'" cy="'+Y(k.v)+'" r="5" fill="var(--surface)" stroke="var(--'+k.c+')" stroke-width="2"/>'});
+  (cfg.marks||[]).forEach(function(k){h+='<circle cx="'+X(k.m)+'" cy="'+Y(k.v)+'" r="5" fill="var(--surface)" stroke="var(--'+k.c+')" stroke-width="2"/>';
+    if(k.label){var tx=Math.min(Math.max(X(k.m),mL+50),mL+iw-50),ty=Y(k.v)-12;if(ty<mT+10)ty=Y(k.v)+22;
+      h+='<text class="mk" x="'+tx+'" y="'+ty+'" text-anchor="middle" stroke="var(--surface)" stroke-width="4" paint-order="stroke">'+esc(k.label)+'</text>'}});
   s.forEach(function(q){h+='<circle cx="'+hx+'" cy="'+Y(q.v[state.h*12])+'" r="4.5" fill="var(--'+q.c+')" stroke="var(--surface)" stroke-width="2"/>'});
   if(wide){var ends=s.map(function(q){return{q:q,y:Y(q.v[N])}}).sort(function(a,b){return a.y-b.y});
     if(ends.length===2&&ends[1].y-ends[0].y<32){var mid=(ends[0].y+ends[1].y)/2;ends[0].y=mid-16;ends[1].y=mid+16}
-    ends.forEach(function(e){e.y=Math.min(Math.max(e.y,mT+10),mT+ih-12);
+    ends[0].y=Math.max(ends[0].y,mT+10);if(ends[1]){ends[1].y=Math.min(Math.max(ends[1].y,ends[0].y+32),mT+ih-12);ends[0].y=Math.min(ends[0].y,ends[1].y-32)}
+    ends.forEach(function(e){
       h+='<text class="end" x="'+(mL+iw+10)+'" y="'+(e.y+1)+'">'+esc(e.q.short)+'</text><text x="'+(mL+iw+10)+'" y="'+(e.y+15)+'">'+compact(e.q.v[N])+'</text>'})}
   h+='<g class="hover" style="display:none"><line y1="'+mT+'" y2="'+(mT+ih)+'" stroke="var(--muted)" stroke-width="1"/>'+
      s.map(function(q){return '<circle r="4.5" fill="var(--'+q.c+')" stroke="var(--surface)" stroke-width="2"/>'}).join('')+'</g>';
@@ -372,7 +386,7 @@ function lineChart(host,cfg){
     hv.style.display='';hv.querySelector('line').setAttribute('x1',X(m));hv.querySelector('line').setAttribute('x2',X(m));
     var cs=hv.querySelectorAll('circle');s.forEach(function(q,i){cs[i].setAttribute('cx',X(m));cs[i].setAttribute('cy',Y(q.v[m]))});
     var a=Math.floor(m/12),mm=m%12,t='<b>'+(a?anos(a):'')+(a&&mm?' e ':'')+(mm?mm+(mm===1?' mês':' meses'):'')+'</b>';
-    s.forEach(function(q){t+='<div><span><i class="dot '+q.k+'"></i>'+esc(q.short)+'</span><span>'+brl(q.v[m])+'</span></div>'});
+    s.forEach(function(q){t+='<div><span><i class="dot '+q.c+'"></i>'+esc(q.short)+'</span><span>'+brl(q.v[m])+'</span></div>'});
     if(cfg.diff){var v=verdict(s[0].v[m],s[1].v[m]);t+='<div><span>'+v.label+'</span><span>'+brl(v.diff)+'</span></div>'}
     tip.innerHTML=t;tip.style.display='block';
     var left=X(m)/W*r.width+12;if(left+tip.offsetWidth>r.width)left=X(m)/W*r.width-12-tip.offsetWidth;
@@ -380,83 +394,88 @@ function lineChart(host,cfg){
   svg.addEventListener('pointermove',move);svg.addEventListener('pointerdown',move);
   svg.addEventListener('pointerleave',function(){hv.style.display='none';tip.style.display='none'});
 }
-function spark(sim){var W=300,H=64,N=420,all=sim.buy.concat(sim.rent),lo=Math.min(0,Math.min.apply(null,all)),hi=Math.max.apply(null,all);
-  var X=function(m){return 4+m/N*(W-8)},Y=function(v){return 5+(1-(v-lo)/(hi-lo))*(H-10)};
-  function path(v,c){var d='';for(var i=0;i<=N;i+=6)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(v[i]).toFixed(1);return '<path d="'+d+'" fill="none" stroke="var(--'+c+')" stroke-width="2" vector-effect="non-scaling-stroke"/>'}
-  var hx=X(state.h*12);
-  return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true">'+(lo<0?'<line x1="0" x2="'+W+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--line)" vector-effect="non-scaling-stroke"/>':'')+
-    '<line x1="'+hx+'" x2="'+hx+'" y1="0" y2="'+H+'" stroke="var(--ink)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>'+path(sim.buy,'buy')+path(sim.rent,'rent')+'</svg>'}
 
 /* ---------- render ---------- */
-function bandOf(price){return price<=350000?0:price<=500000?1:price<=1200000?2:price<=1500000?3:4}
 function render(){
-  var i=state.sel,sc=SC[i],p=state.p[i],sim=sims[i],m=state.h*12;
+  var p=state.p,m=state.h*12,k;sim=simulate(p);
+  var dirty=Object.keys(state.base).some(function(key){return Math.abs(p[key]-state.base[key])>1e-9});
+  // exemplos e campos
+  document.querySelectorAll('#presets button').forEach(function(b,i){b.setAttribute('aria-pressed',i===state.preset&&!dirty)});
+  var hints={price:compact(p.price),entry:brl(sim.ent)+' de entrada, '+compact(sim.fin)+' financiados',rentv:'rental yield de '+dec(p.yld*100,2)+'% a.a.',
+    custos:(p.custos?brl(p.price*p.custos)+' de ':'')+'ITBI, escritura e registro'+(p.custos?'':'; o estudo usa 0')};
+  ALL.forEach(function(f){var el=$('f-'+f[0]),box=el.closest('.field');box.classList.toggle('changed',changed(f[0]));box.classList.remove('bad');
+    box.querySelector('.hint').textContent=hints[f[0]]||'';
+    if(document.activeElement!==el)el.value=+(getv(f[0])*f[3]).toFixed(f[0]==='rentv'?0:4)});
+  $('reset').disabled=!dirty;
+  $('prem-note').textContent='Valores do exemplo '+PRESETS[state.preset].tag.toLowerCase()+(dirty?', com mudanças suas nos campos tracejados.':'.');
+  var b=bandOf(p.price);
+  $('band-text').innerHTML='<b>'+BANDS[b][0]+'</b> · imóveis '+BANDS[b][1]+'. '+BANDS[b][2];
+  document.querySelectorAll('#band-bar i').forEach(function(e,i){e.classList.toggle('on',i===b)});
   $('horizon-out').textContent=anos(state.h);
-  document.querySelectorAll('#quick button').forEach(function(b){b.setAttribute('aria-pressed',+b.getAttribute('data-y')===state.h)});
-  // faixas
-  var here=document.querySelectorAll('#bands .here');here.forEach(function(e){e.textContent=''});
-  state.p.forEach(function(q,k){var e=here[bandOf(q.price)];e.textContent=(e.textContent?e.textContent+' · ':'')+SC[k].tag+' '+compact(q.price)});
-  // cartões
-  $('cards').innerHTML=SC.map(function(s,k){var sm=sims[k],v=verdict(sm.buy[m],sm.rent[m]);
-    return '<button type="button" class="card" data-k="'+k+'" aria-pressed="'+(k===i)+'"><span class="tag">'+s.tag+'</span>'+
-      '<span class="price num">'+compact(state.p[k].price)+'</span>'+spark(sm)+vHtml(v)+
-      '<span class="gap num">'+compact(v.diff)+' de vantagem em '+anos(state.h)+(v.small?' · diferença pequena ('+dec(v.rel*100,0)+'%)':'')+'</span></button>'}).join('');
-  // detalhe
-  $('h-detalhe').textContent=sc.nome+' · imóvel de '+compact(p.price);
-  $('resumo-faixa').textContent=sc.resumo;
-  var v=verdict(sim.buy[m],sim.rent[m]);
-  $('tiles').innerHTML=
-    '<p class="headline"><i class="dot '+v.who+'"></i><span>'+v.label+' por '+compact(v.diff)+' em '+anos(state.h)+(v.small?'. Diferença pequena: '+dec(v.rel*100,0)+'% do maior patrimônio.':'.')+'</span></p>'+
-    '<dl class="stats">'+
+  document.querySelectorAll('#quick button').forEach(function(q){q.setAttribute('aria-pressed',+q.getAttribute('data-y')===state.h)});
+  // resposta
+  var v=verdict(sim.buy[m],sim.rent[m]),cr=crossings(sim),name={buy:'a compra',rent:'o aluguel'},since=null,next=null;
+  cr.forEach(function(c){if(c.m<=m)since=c;else if(!next)next=c});
+  $('headline').innerHTML='<i class="dot '+v.who+'"></i><span>'+v.label+' por '+compact(v.diff)+' em '+anos(state.h)+'.</span>';
+  var lead=name[v.who].charAt(0).toUpperCase()+name[v.who].slice(1);
+  $('turn').textContent=(v.small?'A diferença é pequena: '+dec(v.rel*100,0)+'% do maior patrimônio. ':'')+
+    lead+' está na frente '+(since?'desde o ano '+yr(since.m):'desde o começo')+
+    (next?'. No ano '+yr(next.m)+' a conta vira e '+name[next.to]+' passa à frente.':' e segue assim até o ano 35.');
+  $('stats').innerHTML=
     '<div><dt><i class="dot buy"></i>Patrimônio comprando</dt><dd>'+brl(sim.buy[m])+'</dd><span class="s">imóvel '+compact(sim.imovel[m])+', dívida '+compact(sim.saldo[m])+'</span></div>'+
     '<div><dt><i class="dot rent"></i>Patrimônio alugando</dt><dd>'+brl(sim.rent[m])+'</dd><span class="s">'+(sim.rent[m]<0?'o investimento acabou e a conta ficou negativa':'entrada e diferenças mensais investidas')+'</span></div>'+
-    '<div><dt>Custo no mês '+m+'</dt><dd>'+brl(sim.parcela[m])+' de parcela</dd><span class="s">contra '+brl(sim.aluguel[m])+' de aluguel</span></div>'+
-    '</dl>';
-  // marcos: investimento compra 1, 2, 3 imóveis à vista
-  var marks=[],ms=[];
-  [1,2,3].forEach(function(n){for(var k=1;k<=420;k++){if(sim.rent[k]>=n*sim.imovel[k]){marks.push({m:k,v:sim.rent[k],c:'rent'});
-    ms.push('<li><b>Ano '+dec(k/12,1)+'</b> · o investimento de quem aluga já compra '+(n===1?'o imóvel à vista':n+' imóveis iguais à vista')+' ('+compact(sim.rent[k])+').</li>');break}}});
-  var neg=-1;for(var k=1;k<=420;k++){if(sim.rent[k]<0){neg=k;break}}
-  if(neg>0)ms.push('<li><b>Ano '+dec(neg/12,1)+'</b> · o investimento de quem aluga zera: o aluguel passou a custar mais que a parcela e consumiu a reserva.</li>');
+    '<div><dt>Custo no mês '+m+'</dt><dd>'+brl(sim.parcela[m])+' de parcela</dd><span class="s">contra '+brl(sim.aluguel[m])+' de aluguel</span></div>';
+  // marcos
+  var marks=cr.slice(0,2).map(function(c){return{m:c.m,v:sim.buy[c.m],c:'ink',label:'virada · ano '+yr(c.m)}}),ms=[];
+  [1,2,3].forEach(function(n){for(k=1;k<=420;k++){if(sim.rent[k]>=n*sim.imovel[k]){marks.push({m:k,v:sim.rent[k],c:'rent'});
+    ms.push('<li><b>Ano '+yr(k)+'</b> · o investimento de quem aluga já compra '+(n===1?'o imóvel à vista':n+' imóveis iguais à vista')+' ('+compact(sim.rent[k])+').</li>');break}}});
+  for(k=1;k<=420;k++){if(sim.rent[k]<0){ms.push('<li><b>Ano '+yr(k)+'</b> · o investimento de quem aluga zera: o aluguel passou a custar mais que a parcela e consumiu a reserva.</li>');break}}
   if(!ms.length)ms.push('<li>Em 35 anos, o investimento de quem aluga não chega ao valor do imóvel.</li>');
   $('milestones').innerHTML=ms.join('');
   lineChart($('chart-wealth'),{aria:'Patrimônio de quem compra e de quem aluga, mês a mês, por 35 anos',diff:true,marks:marks,series:[
-    {k:'buy',c:'buy',short:'Comprando',v:sim.buy},{k:'rent',c:'rent',short:'Alugando',v:sim.rent}]});
+    {c:'buy',short:'Comprando',v:sim.buy},{c:'rent',short:'Alugando',v:sim.rent}]});
   lineChart($('chart-cost'),{aria:'Custo mensal do comprador e aluguel, por 35 anos',from:1,series:[
-    {k:'buy',c:'buy',short:'Parcela + manut.',v:sim.custo},{k:'rent',c:'rent',short:'Aluguel',v:sim.aluguel}]});
+    {c:'buy',short:'Parcela + manut.',v:sim.custo},{c:'rent',short:'Aluguel',v:sim.aluguel}]});
   var cross=-1;for(k=1;k<=420;k++){if(sim.aluguel[k]>sim.custo[k]){cross=k;break}}
   $('cost-note').textContent=cross===1?'O aluguel já começa acima do custo do comprador.':cross>0?
-    'O aluguel passa a custar mais que parcela e manutenção no ano '+dec(cross/12,1)+'. Dali em diante quem aluga saca do investimento para pagar a diferença.':
+    'O aluguel passa a custar mais que parcela e manutenção no ano '+yr(cross)+'. Dali em diante quem aluga saca do investimento para pagar a diferença.':
     'Em 35 anos o aluguel fica sempre abaixo do custo do comprador.';
-  $('sheet-notes').innerHTML=sc.notas.map(function(n){return '<li><b>'+esc(n[0])+'</b><br>'+esc(n[1])+'</li>'}).join('');
-  // derivados
-  $('derived').innerHTML='<span>Entrada <b>'+brl(sim.ent)+'</b></span><span>Financiado <b>'+brl(sim.fin)+'</b></span><span>1ª parcela <b>'+brl(sim.parcela[1])+'</b></span><span>Aluguel inicial <b>'+brl(sim.aluguel[1])+'</b></span>';
-  var changed=false;
-  FIELDS.forEach(function(f){var el=$('f-'+f[0]),box=el.closest('.field'),ch=Math.abs(p[f[0]]-sc.d[f[0]])>1e-9;changed=changed||ch;
-    box.classList.toggle('changed',ch);box.classList.remove('bad');box.querySelector('.was').textContent=ch?'planilha: '+dec(sc.d[f[0]]*f[3],2):'';
-    if(document.activeElement!==el)el.value=+(p[f[0]]*f[3]).toFixed(4)});
-  $('reset').disabled=!changed;
+  // sensibilidade
+  var ys=[-.01,-.005,0,.005,.01].map(function(d){return Math.max(.005,p.yld+d)}),rs=[.04,.02,0,-.02,-.04].map(function(d){return Math.max(0,p.ret+d)});
+  var t='<thead><tr><th class="row"></th>'+ys.map(function(y,i){return '<th scope="col" class="'+(i===2?'base':'')+(i===0||i===4?' opt':'')+'">'+dec(y*100,2)+'%</th>'}).join('')+'</tr></thead><tbody>';
+  rs.forEach(function(r,ri){t+='<tr><th scope="row" class="row'+(ri===2?' base':'')+'">'+dec(r*100,1)+'%</th>'+ys.map(function(y,i){
+    var q=simulate(Object.assign({},p,{ret:r,yld:y})),w=verdict(q.buy[m],q.rent[m]);
+    return '<td'+(i===0||i===4?' class="opt"':'')+'><button type="button" data-r="'+r+'" data-y="'+y+'" class="'+w.who+(w.small?' sm':'')+(ri===2&&i===2?' cur':'')+'" aria-label="Retorno '+dec(r*100,1)+'%, yield '+dec(y*100,2)+'%: '+w.label+' por '+compact(w.diff)+'"><b>'+w.word+'</b><span>'+compact(w.diff,true)+'</span></button></td>'}).join('')+'</tr>'});
+  $('sens').innerHTML=t+'</tbody>';
   // tabela
-  var ys=YEARS.indexOf(state.h)<0?YEARS.concat([state.h]).sort(function(a,b){return a-b}):YEARS;
-  $('table').innerHTML='<thead><tr><th>Ano</th><th class="opt">Valor do imóvel</th><th class="opt">Saldo devedor</th><th>Patrimônio comprando</th><th class="opt">Parcela no mês</th><th class="opt">Aluguel no mês</th><th>Patrimônio alugando</th><th>Quem está na frente</th><th>Vantagem</th></tr></thead><tbody>'+
-    ys.map(function(y){var q=y*12,w=verdict(sim.buy[q],sim.rent[q]);
-      return '<tr'+(y===state.h?' class="sel"':'')+'><td>'+y+'</td><td class="opt">'+brl(sim.imovel[q])+'</td><td class="opt">'+brl(sim.saldo[q])+'</td><td>'+brl(sim.buy[q])+'</td><td class="opt">'+brl(sim.parcela[q])+'</td><td class="opt">'+brl(sim.aluguel[q])+'</td><td>'+brl(sim.rent[q])+'</td><td>'+vHtml(w)+'</td><td>'+brl(w.diff)+'</td></tr>'}).join('')+'</tbody>';
+  var yy=YEARS.indexOf(state.h)<0?YEARS.concat([state.h]).sort(function(a,c){return a-c}):YEARS;
+  $('table').innerHTML='<thead><tr><th>Ano</th><th class="opt">Valor do imóvel</th><th class="opt">Saldo devedor</th><th>Patrimônio comprando</th><th class="opt">Parcela no mês</th><th class="opt">Aluguel no mês</th><th>Patrimônio alugando</th><th>Vantagem</th></tr></thead><tbody>'+
+    yy.map(function(y){var q=y*12,w=verdict(sim.buy[q],sim.rent[q]);
+      return '<tr'+(y===state.h?' class="sel"':'')+'><td>'+y+'</td><td class="opt">'+brl(sim.imovel[q])+'</td><td class="opt">'+brl(sim.saldo[q])+'</td><td>'+money(sim.buy[q])+'</td><td class="opt">'+brl(sim.parcela[q])+'</td><td class="opt">'+brl(sim.aluguel[q])+'</td><td>'+money(sim.rent[q])+'</td><td><span class="who"><i class="dot '+w.who+'"></i><span class="w">'+w.word+'</span>'+money(w.diff)+'</span></td></tr>'}).join('')+'</tbody>';
 }
 
 /* ---------- controles ---------- */
-$('fields').innerHTML=FIELDS.map(function(f){return '<div class="field"><label for="f-'+f[0]+'">'+f[1]+'</label><div class="inp"><input id="f-'+f[0]+'" type="number" inputmode="decimal" step="'+f[4]+'" min="0"><span>'+f[2]+'</span></div><span class="was"></span></div>'}).join('');
-FIELDS.forEach(function(f){$('f-'+f[0]).addEventListener('input',function(e){var v=parseFloat(e.target.value),box=e.target.closest('.field');
-  var bad=!isFinite(v)||v<0?'Digite um número maior ou igual a zero.':f[0]==='price'&&v<1000?'Digite um preço de pelo menos R$ 1.000.':'';
-  box.classList.toggle('bad',!!bad);if(bad){box.querySelector('.was').textContent=bad;return}
-  v=v/f[3];if(f[0]==='entry')v=Math.min(v,.99);if(f[0]==='prazo')v=Math.max(12,Math.min(420,Math.round(v)));
-  state.p[state.sel][f[0]]=v;recompute();render()})});
-$('reset').addEventListener('click',function(){state.p[state.sel]=Object.assign({},SC[state.sel].d);recompute();render()});
+function fieldHtml(f){return '<div class="field"><label for="f-'+f[0]+'">'+f[1]+'</label><div class="inp"><input id="f-'+f[0]+'" type="number" inputmode="decimal" step="'+f[4]+'" min="0"><span>'+f[2]+'</span></div><span class="hint"></span></div>'}
+$('top-fields').innerHTML=TOP.map(fieldHtml).join('');
+$('fields').innerHTML=PREM.map(fieldHtml).join('');
+ALL.forEach(function(f){$('f-'+f[0]).addEventListener('input',function(e){var v=parseFloat(e.target.value),box=e.target.closest('.field'),k=f[0];
+  var bad=!isFinite(v)||v<0?'Digite um número maior ou igual a zero.':k==='price'&&v<1000?'Digite um preço de pelo menos R$ 1.000.':k==='entry'&&v>=100?'A entrada precisa ser menor que 100%.':'';
+  box.classList.toggle('bad',!!bad);if(bad){box.querySelector('.hint').textContent=bad;return}
+  v=v/f[3];if(k==='prazo')v=Math.max(12,Math.min(420,Math.round(v)));
+  if(k==='rentv')state.p.yld=v*12/state.p.price;else state.p[k]=v;
+  render()})});
+$('presets').innerHTML=PRESETS.map(function(s,i){return '<button type="button" class="pill" data-i="'+i+'">'+s.tag+' · '+compact(s.d.price)+'</button>'}).join('');
+$('presets').addEventListener('click',function(e){var i=e.target.getAttribute('data-i');if(i===null)return;
+  state.preset=+i;state.p=Object.assign({},PRESETS[i].d);state.base=Object.assign({},PRESETS[i].d);render()});
+$('reset').addEventListener('click',function(){state.p=Object.assign({},state.base);render()});
 $('horizon').addEventListener('input',function(e){state.h=+e.target.value;render()});
-$('quick').innerHTML=YEARS.map(function(y){return '<button type="button" data-y="'+y+'">'+y+'</button>'}).join('');
+$('quick').innerHTML=YEARS.map(function(y){return '<button type="button" class="pill" data-y="'+y+'">'+y+'</button>'}).join('');
 $('quick').addEventListener('click',function(e){var y=e.target.getAttribute('data-y');if(y){state.h=+y;$('horizon').value=y;render()}});
-$('cards').addEventListener('click',function(e){var c=e.target.closest('.card');if(c){state.sel=+c.getAttribute('data-k');render()}});
-var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,120)});
-recompute();render();
+$('sens').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.p.ret=+b.getAttribute('data-r');state.p.yld=+b.getAttribute('data-y');render()});
+render();
+var rt,lastW=$('chart-wealth').clientWidth;
+function onSize(){var w=$('chart-wealth').clientWidth;if(w===lastW)return;lastW=w;clearTimeout(rt);rt=setTimeout(render,80)}
+if(window.ResizeObserver)new ResizeObserver(onSize).observe($('chart-wealth'));else window.addEventListener('resize',onSize);
 })();
 </script>
 </body>
