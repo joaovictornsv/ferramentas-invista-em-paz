@@ -1,4 +1,4 @@
-/* Invista em Paz: landing page. Light by default, dark when the system asks. */
+/* Invista em Paz: landing page. Light only, like the tools. */
 
 @font-face {
   font-family: "Archivo";
@@ -23,22 +23,6 @@
   --btc: #1d3fd6;
   --imovel: #257de0;
   --shadow: 0 1px 0 rgb(21 32 28 / 0.04), 0 8px 24px -12px rgb(21 32 28 / 0.18);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --paper: #111714;
-    --surface: #18201c;
-    --ink: #ecefe9;
-    --muted: #a5aea9;
-    --line: #2c3631;
-    --accent: #8fd0b5;
-    --ibkr: #b99be8;
-    --btc: #8ea3ff;
-    --imovel: #7db7f2;
-    --shadow: 0 1px 0 rgb(0 0 0 / 0.3);
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
