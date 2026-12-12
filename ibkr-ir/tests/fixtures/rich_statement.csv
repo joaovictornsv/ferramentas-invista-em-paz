@@ -1,0 +1,55 @@
+Statement,Header,Field Name,Field Value
+Statement,Data,Title,Activity Statement
+Statement,Data,Period,"January 1, 2025 - December 31, 2025"
+Statement,Data,Base Currency,USD
+Net Asset Value,Header,Asset Class,Prior Total,Current Long,Current Short,Current Total,Change
+Net Asset Value,Data,Cash,1000,2500.55,0,2500.55,1500.55
+Net Asset Value,Data,Stock,9000,108000,0,108000,99000
+Net Asset Value,Data,Dividend Accruals,0,12.34,0,12.34,12.34
+Net Asset Value,Data,Total,10000,110512.89,0,110512.89,100512.89
+Change in NAV,Header,Field Name,Field Value
+Change in NAV,Data,Starting Value,10000
+Change in NAV,Data,Ending Value,110600
+Change in NAV,Data,Change,100600
+Open Positions,Header,DataDiscriminator,Asset Category,Currency,Symbol,Quantity,Mult,Cost Price,Cost Basis,Close Price,Value,Unrealized P/L,Code
+Open Positions,Data,Summary,Stocks,EUR,ASML,10,1,600,6000,700,7000,1000,
+Open Positions,Total,,Stocks,EUR,,,,,6000,,7000,1000,
+Open Positions,Total,,Stocks,USD,,,,,6500,,7700,1200,
+Open Positions,Data,Summary,Stocks,USD,AAPL,120.5,1,150,18075,200.123,"24,114.82",6039.82,
+Open Positions,Data,Summary,Stocks,USD,MSFT,190,1,300,57000,400.333,"76,063.27",19063.27,
+Open Positions,Data,Summary,Stocks,USD,ZERO,0,1,10,0,10,0,0,
+Open Positions,Data,Lot,Stocks,USD,MSFT,190,1,300,57000,400.333,"76,063.27",19063.27,
+Open Positions,Total,,Stocks,USD,,,,,75075,,"100,178.09",25103.09,
+Forex Balances,Header,Asset Category,Currency,Description,Quantity,Cost Price,Cost Basis in USD,Close Price,Value in USD,Unrealized P/L in USD,Code
+Forex Balances,Data,Forex,USD,USD,2400.55,1,2400.55,1,2400.55,0,
+Forex Balances,Data,Forex,USD,EUR,90,1.05,94.5,1.1111,100,5.5,
+Forex Balances,Data,Total,,,,,,,2500.55,,
+Trades,Header,DataDiscriminator,Asset Category,Currency,Symbol,Date/Time,Exchange,Quantity,T. Price,C. Price,Proceeds,Comm/Fee,Basis,Realized P/L,MTM P/L,Code
+Trades,Data,Order,Stocks,USD,MSFT,"2025-01-15, 10:00:00",-,100,300,300,-30000,-1.25,30001.25,0,0,O
+Trades,Data,Order,Stocks,USD,MSFT,"2025-02-03, 10:00:00",-,100,310.333,310,-31033.3,-1.333,31034.633,0,0,O
+Trades,Data,Order,Stocks,USD,MSFT,"2025-05-20, 15:30:00",-,-10,350.555,350,3505.55,-1.111,-3017.5,487,0,C
+Trades,Data,Order,Stocks,USD,AAPL,"2025-03-03, 09:31:00",-,130.5,150,150,-19575,-1,19576,0,0,O
+Trades,Data,Order,Stocks,USD,AAPL,"2025-09-02, 11:00:00",-,-10,230.12,230,2301.2,-1,-1500,800,0,C
+Trades,Data,Order,Stocks,USD,TSLA,"2025-09-10, 11:00:00",-,20,250,250,-5000,-1,5001,0,0,O
+Trades,Data,Order,Stocks,USD,TSLA,"2025-09-25, 11:00:00",-,-20,215.4321,215,4308.64,-1,-5001,-693,0,C
+Trades,Data,Order,Stocks,USD,OLD,"2024-12-10, 11:00:00",-,5,10,10,-50,-1,51,0,0,O
+Trades,Data,Order,Forex,USD,EUR.USD,"2025-04-01, 11:00:00",-,90,1.05,1.05,-94.5,0,0,0,0,
+Trades,Data,SubTotal,Stocks,USD,MSFT,,,,,,,,,,,
+Dividends,Header,Currency,Date,Description,Amount
+Dividends,Data,USD,2025-03-13,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),83.00
+Dividends,Data,USD,2025-05-15,AAPL(US0378331005) Cash Dividend USD 0.26 per Share (Ordinary Dividend),33.93
+Dividends,Data,USD,2025-06-12,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),157.70
+Dividends,Data,USD,2024-12-12,MSFT(US5949181045) Cash Dividend USD 0.83 per Share (Ordinary Dividend),1.11
+Dividends,Data,Total,,,275.74
+Withholding Tax,Header,Currency,Date,Description,Amount
+Withholding Tax,Data,USD,2025-03-13,MSFT(US5949181045) Cash Dividend USD 0.83 per Share - US Tax,-24.90
+Withholding Tax,Data,Total,,,-24.90
+Deposits & Withdrawals,Header,Currency,Settle Date,Description,Amount
+Deposits & Withdrawals,Data,USD,2025-01-10,Electronic Fund Transfer,60000
+Deposits & Withdrawals,Data,USD,2025-01-30,Electronic Fund Transfer,45000
+Deposits & Withdrawals,Data,USD,2025-08-01,Disbursement,-500
+Deposits & Withdrawals,Data,Total,,,104500
+Financial Instrument Information,Header,Asset Category,Symbol,Description,Conid,Security ID,Listing Exchange,Multiplier,Type,Code
+Financial Instrument Information,Data,Stocks,AAPL,APPLE INC,265598,US0378331005,NASDAQ,1,COMMON,
+Financial Instrument Information,Data,Stocks,ASML,ASML HOLDING NV,117902840,NL0010273215,AEB,1,COMMON,
+Financial Instrument Information,Data,Stocks,MSFT,MICROSOFT CORP,272093,US5949181045,NASDAQ,1,COMMON,

@@ -1,0 +1,81 @@
+<!doctype html>
+<!-- Source for web/img/og-image.png (1200x630). Re-render:
+     google-chrome --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 \
+       --virtual-time-budget=4000 --screenshot=web/img/og-image.png "file://$PWD/.impeccable/og/og-image.html" -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>OG image</title>
+<style>
+@font-face { font-family: "Archivo"; src: url("../../web/fonts/archivo-var-latin.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Courier Prime"; src: url("../../web/fonts/courier-prime-400-latin.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Courier Prime"; src: url("../../web/fonts/courier-prime-700-latin.woff2") format("woff2"); font-weight: 700; }
+:root {
+  --desk: #e3e7ec; --paper: #fbfcfd; --ink: #1b2130; --ink-2: #485062; --pencil: #6b7383;
+  --hair: #cfd5de; --violet: #5a2ca0; --green: #0f6b4f;
+  --sans: "Archivo", "Arial Narrow", sans-serif; --typed: "Courier Prime", "Courier New", monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--desk); }
+body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.sheet {
+  position: absolute; inset: 34px 40px 0 40px;
+  background: var(--paper); border: 1px solid #c4cbd5; border-bottom: 0;
+  box-shadow: 0 18px 40px -24px rgba(27, 33, 48, 0.35);
+  display: grid; grid-template-columns: 70px 1fr;
+}
+.folio {
+  border-right: 1px solid var(--hair); font-family: var(--typed); color: var(--pencil);
+  font-size: 17px; text-align: center; padding-top: 34px; line-height: 1.6;
+}
+.folio b { display: block; color: var(--ink); font-weight: 700; }
+
+.body { position: relative; padding: 34px 48px 0 52px; }
+.brand {
+  font-weight: 850; font-stretch: 75%; text-transform: uppercase; letter-spacing: 0.02em; font-size: 26px;
+}
+.brand span { color: var(--violet); }
+h1 {
+  margin: 30px 0 0; white-space: nowrap;
+  font-weight: 900; font-stretch: 66%; text-transform: uppercase; letter-spacing: -0.01em;
+  font-size: 94px; line-height: 0.9;
+}
+h1 em { font-style: normal; color: var(--violet); }
+.url {
+  position: absolute; left: 52px; bottom: 34px;
+  font-family: var(--typed); font-weight: 700; font-size: 22px; color: var(--ink-2);
+  border-top: 1px solid var(--ink); padding-top: 12px; width: 470px;
+}
+
+.stamp {
+  position: absolute; display: block;
+  font-family: var(--sans); font-weight: 900; font-stretch: 64%; text-transform: uppercase;
+  letter-spacing: 0.05em; line-height: 1.02; text-align: center;
+  color: var(--violet); border: 4px solid currentColor; border-radius: 8px;
+  padding: 10px 18px; mix-blend-mode: multiply; background: transparent;
+}
+.s1 { right: 64px; top: 120px; font-size: 30px; transform: rotate(-5deg); }
+.s2 { right: 84px; top: 236px; font-size: 30px; transform: rotate(3deg); }
+.selo {
+  right: 150px; top: 338px; width: 200px; height: 200px; border-radius: 50%;
+  border-style: double; border-width: 10px; display: grid; place-items: center;
+  color: var(--green); font-size: 25px; padding: 26px; transform: rotate(-8deg);
+}
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="folio">fls.<b>01</b></div>
+    <div class="body">
+      <div class="brand">IBKR <span>para</span> IRPF</div>
+      <h1>Declare suas<br>ações da IBKR<br>em <em>minutos</em>,<br>não em horas</h1>
+      <div class="url">ibkr-ir.joaovictornsv.dev</div>
+
+      <span class="stamp s1">Seu extrato não sai<br>do seu computador</span>
+      <span class="stamp s2">Grátis, sem cadastro<br>e sem senha</span>
+      <span class="stamp selo">Dólar oficial (PTAX) do Banco Central</span>
+    </div>
+  </div>
+</body>
+</html>
