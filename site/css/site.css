@@ -22,6 +22,8 @@
   --ibkr: #5a2ca0;
   --btc: #1d3fd6;
   --imovel: #257de0;
+  --etica: #7a3b5e;
+  --brasil: #0f6b74;
   --shadow: 0 1px 0 rgb(21 32 28 / 0.04), 0 8px 24px -12px rgb(21 32 28 / 0.18);
 }
 
@@ -136,6 +138,8 @@ a { color: inherit; }
 .card--ibkr { --tone: var(--ibkr); }
 .card--btc { --tone: var(--btc); }
 .card--imovel { --tone: var(--imovel); }
+.card--etica { --tone: var(--etica); }
+.card--brasil { --tone: var(--brasil); }
 
 .card:hover { transform: translateY(-2px); border-color: var(--tone); }
 
@@ -188,6 +192,16 @@ a { color: inherit; }
   color: var(--tone);
   font-weight: 700;
 }
+
+/* ---------------------------------------------------------------- studies */
+
+.studies { padding-top: 0; scroll-margin-top: 16px; }
+
+@media (min-width: 900px) {
+  .grid--two { grid-template-columns: repeat(2, 1fr); }
+}
+
+.card-by { color: var(--muted); font-size: 15px; }
 
 /* ---------------------------------------------------------------- promise */
 
