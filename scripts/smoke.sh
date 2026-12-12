@@ -42,10 +42,22 @@ expect /btc-view/exemplo/binance-exemplo.csv 200 "connect-src 'self'"
 expect /comprar-ou-alugar                  301 -
 expect /comprar-ou-alugar/                 200 "https://fonts.googleapis.com"
 expect /comprar-ou-alugar/favicon.svg      200 -
+expect /estudos                            301 -
+expect /estudos/                           301 -
+expect /estudos/etica                      301 -
+expect /estudos/etica/                     200 "default-src 'none'; style-src 'self'"
+expect /estudos/brasil-exterior            301 -
+expect /estudos/brasil-exterior/           200 "default-src 'none'; style-src 'self'"
+expect /estudos/css/estudos.css            200 -
+expect /estudos/img/indices-tir.svg        200 "default-src 'none'"
+expect /estudos/_dados/indices.json        404 -
 expect /nao-existe                         404 -
 
 # The redirect must be relative, so it works behind the proxy.
 loc=$(curl -s -o /dev/null -D - "http://localhost:$PORT/btc-view" | grep -i '^location:' | tr -d '\r' | awk '{print $2}')
 [ "$loc" = "/btc-view/" ] && echo "ok   /btc-view redirects to $loc" || { echo "FAIL /btc-view redirects to '$loc'"; fail=1; }
+
+loc=$(curl -s -o /dev/null -D - "http://localhost:$PORT/estudos" | grep -i '^location:' | tr -d '\r' | awk '{print $2}')
+[ "$loc" = "/#estudos" ] && echo "ok   /estudos redirects to $loc" || { echo "FAIL /estudos redirects to '$loc'"; fail=1; }
 
 exit $fail
