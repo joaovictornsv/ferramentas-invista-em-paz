@@ -2,7 +2,7 @@
 import { fmtBrl, fmtUsd, plain } from "./decimal.js";
 import { REPORT_FONT_CSS } from "./report-fonts.js";
 
-export const SITE_URL = "https://ibkr-ir.joaovictornsv.dev";
+export const SITE_URL = "https://invistaempaz.joaovictornsv.dev/ibkr-ir";
 
 const REPORT_CSS = `
 :root {

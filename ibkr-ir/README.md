@@ -2,7 +2,7 @@
 
 Ferramenta gratuita que lê o **Activity Statement** (extrato de atividades) da **Interactive Brokers** e gera um relatório com os valores para a declaração do **IRPF**: Bens e Direitos, dividendos, ganho de capital e avisos sobre DARF, GCAP e CBE.
 
-**Use em: https://ibkr-ir.joaovictornsv.dev**
+**Use em: https://invistaempaz.joaovictornsv.dev/ibkr-ir**
 
 > Ferramenta não oficial, sem ligação com a Interactive Brokers. **Não é assessoria fiscal** — confira tudo com um contador antes de enviar a declaração.
 

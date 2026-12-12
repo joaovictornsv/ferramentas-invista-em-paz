@@ -15,7 +15,7 @@ A static website that parses an Interactive Brokers **Activity Statement** (CSV)
 - **No server-side code and no browser storage.** Nothing is persisted (no `localStorage`); users keep the files themselves so they can generate the report from any device.
 - **Only outside call:** the BCB PTAX API (`olinda.bcb.gov.br`, which sends CORS headers), one request per run for the whole date range.
 
-Live: https://ibkr-ir.joaovictornsv.dev
+Live: https://invistaempaz.joaovictornsv.dev/ibkr-ir
 
 ---
 
@@ -41,8 +41,6 @@ web/                         # everything that is served
 tests/
   core.test.mjs              # node:test unit tests
   fixtures/                  # synthetic statements
-Dockerfile, nginx.conf       # nginx static image for Quave ONE
-.github/workflows/deploy-site.yml
 ```
 
 There is no bundler and no npm dependency: the browser loads the ES modules directly, and the tests import the same files in Node.
@@ -56,12 +54,7 @@ npm start          # python3 -m http.server 8080 --directory web → http://loca
 npm test           # node --test (Node 20+)
 ```
 
-To test the production image (nginx config and CSP included):
-
-```bash
-docker build -t ibkr-ir-local .
-docker run --rm -p 18080:8080 ibkr-ir-local   # http://localhost:18080
-```
+To test the production image (nginx config and CSP included), see the root README. The site is served at `/ibkr-ir/`.
 
 ---
 
@@ -81,10 +74,8 @@ The JS port was checked against the previous Python implementation on the test f
 
 ## Deployment (Quave ONE)
 
-- App `ibkr-ir`, environment `production` (region br-1), CLI env name `joaovictornsv-ibkr-ir-production`.
-- The image is `nginx:1.27-alpine` serving `web/` on port 8080 with a CSP that only allows `connect-src` to the BCB API. Health check: `/healthz`.
-- `.github/workflows/deploy-site.yml` runs the tests on every push/PR and deploys on pushes to `main` using `quaveone/quaveone-deploy-action`.
-- Required GitHub secret: **`QUAVEONE_ENV_TOKEN`** — the environment token from the Quave ONE web app (environment → **Authentication**).
+- The site is one image for all the tools: Dockerfile, nginx config (CSP per tool) and workflows are at the repo root. See the root README.
+- The CSP for this tool (in `nginx/snippets/ibkr-ir-headers.conf`) only allows `connect-src` to the BCB API.
 - If the public URL changes (e.g. a custom domain), update `SITE_URL` in `web/js/core/report.js` (it is printed in the downloaded report) and the links in `README.md`.
 
 ---

@@ -10,11 +10,7 @@ npm test       # node --test tests/*.test.mjs
 npm run prices # downloads Binance candles and rewrites web/data/*.json
 ```
 
-Docker (same nginx config and CSP as production):
-
-```bash
-docker build -t btc-view . && docker run --rm -p 8080:8080 btc-view
-```
+Docker (same nginx config and CSP as production): see the root README. The site is served at `/btc-view/`.
 
 ## Layout
 
@@ -76,4 +72,4 @@ When a transaction has `fiat[currency]`, the portfolio uses it as the value (pri
 
 ## Deploy
 
-`.github/workflows/site.yml` runs the tests on every push and deploys `main` to Quave ONE (repository variable `QUAVEONE_ENV` with the environment name, secret `QUAVEONE_ENV_TOKEN`). `.github/workflows/prices.yml` runs daily: regenerates the price files, runs the tests, commits and deploys.
+Deploy lives at the repo root, together with the other tools: `.github/workflows/site.yml` runs the tests and deploys `main`; `.github/workflows/prices.yml` runs daily, regenerates `btc-view/web/data/`, runs the tests, commits and deploys. See the root README.

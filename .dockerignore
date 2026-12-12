@@ -1,0 +1,11 @@
+# Only what the image serves.
+*
+!Dockerfile
+!nginx/**
+!site/**
+!ibkr-ir/web/**
+!btc-view/web/**
+!comprar-ou-alugar/index.html
+!comprar-ou-alugar/favicon.svg
+!comprar-ou-alugar/apple-touch-icon.png
+!comprar-ou-alugar/og.png

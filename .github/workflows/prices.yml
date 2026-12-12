@@ -1,6 +1,6 @@
 name: Prices
 
-# Once a day: download Binance candles, commit the new price files and deploy.
+# Once a day: download Binance candles for btc-view, commit the new price files and deploy.
 on:
   schedule:
     - cron: "15 3 * * *" # 00:15 in Brasília
@@ -16,6 +16,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: btc-view
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
