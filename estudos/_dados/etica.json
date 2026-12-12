@@ -1,0 +1,1575 @@
+{
+ "data": "2026-07-28/29",
+ "grupos": [
+  {
+   "id": "b3",
+   "nome": "B3",
+   "titulo": "Brasil (B3)",
+   "empresas": [
+    {
+     "pos": 1,
+     "ticker": "FRAS3",
+     "nome": "Fras-le",
+     "faixa": "baixo",
+     "pesa": "Nenhum crime ou polêmica grave encontrado; fabricante de autopeças com certificação ambiental, ligado indiretamente à frota a combustão.",
+     "fontes": []
+    },
+    {
+     "pos": 2,
+     "ticker": "FLRY3",
+     "nome": "Fleury",
+     "faixa": "baixo",
+     "pesa": "Medicina diagnóstica sem crimes encontrados; condenação trabalhista de 2012 (comprovada) por coagir empregados a não processar a empresa, sem recorrência.",
+     "fontes": [
+      {
+       "label": "Espaço Vital",
+       "url": "https://www.espacovital.com.br/noticias/condenacao-do-grupo-fleury-a-pagar-r-100-mil-por-danos-morais-coletivos-14-12-2012"
+      }
+     ]
+    },
+    {
+     "pos": 3,
+     "ticker": "TOTS3",
+     "nome": "TOTVS",
+     "faixa": "baixo",
+     "pesa": "Software empresarial sem crimes encontrados; pesa uma disputa comercial antiga (RM Campinas) ainda em curso, sem dano social.",
+     "fontes": [
+      {
+       "label": "Valor",
+       "url": "https://valor.globo.com/empresas/noticia/2026/03/20/processo-contra-totvs-avanca-e-pode-custar-r-500-milhoes.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 4,
+     "ticker": "PNVL3",
+     "nome": "Panvel",
+     "faixa": "atencao",
+     "pesa": "Multas da CMED por preços acima do teto e condenação trabalhista no TST (comprovadas); a rede regional de farmácias em si é neutra.",
+     "fontes": [
+      {
+       "label": "Anvisa/CMED",
+       "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/consulta-processos/processos-sancionadores-1/"
+      },
+      {
+       "label": "CartaCapital",
+       "url": "https://www.cartacapital.com.br/justica/tst-condena-rede-de-farmacias-por-nao-fornecer-assentos-para-o-descanso-dos-funcionarios/"
+      }
+     ]
+    },
+    {
+     "pos": 5,
+     "ticker": "EQTL3",
+     "nome": "Equatorial",
+     "faixa": "atencao",
+     "pesa": "Distribuidora de energia essencial; terceirizados presos por cobrar propina de usuários (casos pontuais, comprovados), não a direção da empresa.",
+     "fontes": [
+      {
+       "label": "Portal Saiba Mais",
+       "url": "https://www.portalsaibamais.com.br/funcionarios-da-equatorial-sao-presos-por-cobrarem-propina-dos-usuarios/"
+      }
+     ]
+    },
+    {
+     "pos": 6,
+     "ticker": "PSSA3",
+     "nome": "Porto Seguro",
+     "faixa": "atencao",
+     "pesa": "Diretores condenados em 2012 por fraude contra segurados entre 1999 e 2004 (comprovado, histórico); seguro em si não é predatório.",
+     "fontes": [
+      {
+       "label": "Conjur",
+       "url": "https://www.conjur.com.br/2012-out-17/funcionarios-portor-seguro-sao-condenados-golpe-seguros-carros/"
+      }
+     ]
+    },
+    {
+     "pos": 7,
+     "ticker": "BBSE3",
+     "nome": "BB Seguridade",
+     "faixa": "atencao",
+     "pesa": "Denúncias de assédio e de desmonte da área anticorrupção em 2024–25, em investigação pelo MPT; seguros e previdência são neutros.",
+     "fontes": [
+      {
+       "label": "G1",
+       "url": "https://g1.globo.com/politica/noticia/2025/03/24/empresa-de-seguros-do-banco-do-brasil-tem-denuncias-de-assedio-e-desmonte-de-setor-anticorrupcao.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 8,
+     "ticker": "SAPR3",
+     "nome": "Sanepar",
+     "faixa": "atencao",
+     "pesa": "Suspeita de rachadinha e caixa dois para campanha eleitoral, em investigação pelo MPF; saneamento é serviço essencial.",
+     "fontes": [
+      {
+       "label": "Hora do Povo",
+       "url": "https://horadopovo.com.br/mpf-investiga-sanepar-por-suspeita-de-rachadinha-para-cobrir-campanha-de-ratinho-jr/"
+      }
+     ]
+    },
+    {
+     "pos": 9,
+     "ticker": "WEGE3",
+     "nome": "WEG",
+     "faixa": "atencao",
+     "pesa": "Nenhum crime encontrado; fornece equipamentos para petróleo e gás e para a defesa, atividades fora do negócio principal.",
+     "fontes": [
+      {
+       "label": "Tecnodefesa",
+       "url": "https://tecnodefesa.com.br/o-grupo-weg-e-seus-motores-eletricos-no-prosub/"
+      }
+     ]
+    },
+    {
+     "pos": 10,
+     "ticker": "EGIE3",
+     "nome": "Engie Brasil",
+     "faixa": "atencao",
+     "pesa": "Legado da usina de Jirau, com impactos a indígenas e trabalho forçado alegados por ONGs; hoje o portfólio é renovável.",
+     "fontes": [
+      {
+       "label": "Multinationales",
+       "url": "https://multinationales.org/IMG/pdf/encofactsheet11_engie_def.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 11,
+     "ticker": "RENT3",
+     "nome": "Localiza",
+     "faixa": "atencao",
+     "pesa": "Acordo de leniência por propina paga em 2010 por controlada, antes da aquisição; frota a combustão é impacto do setor.",
+     "fontes": [
+      {
+       "label": "Valor Investe",
+       "url": "https://valorinveste.globo.com/mercados/renda-variavel/empresas/noticia/2021/06/29/localiza-assina-acordo-de-lenincia-com-o-mpf-relativo-car-rental.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 12,
+     "ticker": "VIVA3",
+     "nome": "Vivara",
+     "faixa": "atencao",
+     "pesa": "Condenação trabalhista isolada por discriminação na contratação (comprovada); ouro é cadeia sensível, mas a empresa declara origem certificada e rastreada.",
+     "fontes": [
+      {
+       "label": "Folha",
+       "url": "https://www1.folha.uol.com.br/colunas/painelsa/2023/01/joalheria-estuda-ajuda-aos-yanomamis-e-critica-extracao-ilegal.shtml"
+      }
+     ]
+    },
+    {
+     "pos": 13,
+     "ticker": "ITSA3",
+     "nome": "Itaúsa",
+     "faixa": "atencao",
+     "pesa": "Holding sem condenação direta; herda os riscos do Itaú e das cadeias de produção das empresas em que investe.",
+     "fontes": []
+    },
+    {
+     "pos": 14,
+     "ticker": "RADL3",
+     "nome": "RD Saúde",
+     "faixa": "atencao",
+     "pesa": "Uso de dados de saúde de clientes para publicidade, em investigação pela ANPD; condenação (comprovada) por exigir CPF para dar descontos.",
+     "fontes": [
+      {
+       "label": "G1",
+       "url": "https://g1.globo.com/economia/noticia/2025/02/08/anpd-investiga-raiadrogasil-por-criar-publicidade-a-partir-de-dados-sensiveis-de-consumidores.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 15,
+     "ticker": "ITUB3",
+     "nome": "Itaú",
+     "faixa": "alto",
+     "pesa": "Multas comprovadas (Procon-SP, MPCE) por consignado fraudulento em aposentados, padrão recente ligado ao próprio produto; banco não é atividade destrutiva em si.",
+     "fontes": [
+      {
+       "label": "Valor (Procon-SP)",
+       "url": "https://valor.globo.com/financas/noticia/2025/07/14/procon-sp-multa-banco-ita-consignado-em-r-58-milhes-por-descontos-indevidos-em-benefcios-do-inss.ghtml"
+      },
+      {
+       "label": "Focus Poder (MPCE)",
+       "url": "https://focuspoder.com.br/mpce-multa-banco-itau-por-falha-em-emprestimo-consignado/"
+      },
+      {
+       "label": "Pipeline Valor",
+       "url": "https://pipelinevalor.globo.com/negocios/noticia/exclusivo-itau-diz-que-ex-cfo-violou-normas-aciona-bc-e-fala-em-medidas-legais.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 16,
+     "ticker": "BBAS3",
+     "nome": "Banco do Brasil",
+     "faixa": "alto",
+     "pesa": "Ex-presidente condenado na Lava Jato e multa do Ibama por financiar desmatadores (ambos comprovados); crédito rural mal controlado.",
+     "fontes": [
+      {
+       "label": "Jornal de Brasília (Ibama)",
+       "url": "https://jornaldebrasilia.com.br/noticias/brasil/ibama-multa-banco-do-brasil-bnb-e-basa-em-r-36-mi-por-financiar-desmatadores-do-cerrado/"
+      },
+      {
+       "label": "G1",
+       "url": "https://g1.globo.com/pr/parana/noticia/aldemir-bendine-e-condenado-na-lava-jato.ghtml"
+      }
+     ]
+    },
+    {
+     "pos": 17,
+     "ticker": "LREN3",
+     "nome": "Renner",
+     "faixa": "alto",
+     "pesa": "Moda rápida pressiona a cadeia de fornecedores; 37 trabalhadores resgatados de trabalho análogo à escravidão em fornecedores em 2014 (comprovado).",
+     "fontes": [
+      {
+       "label": "Repórter Brasil",
+       "url": "https://reporterbrasil.org.br/2014/11/fiscalizacao-flagra-exploracao-de-trabalho-escravo-na-confeccao-de-roupas-da-renner/"
+      }
+     ]
+    },
+    {
+     "pos": 18,
+     "ticker": "GMAT3",
+     "nome": "Grupo Mateus",
+     "faixa": "incompativel",
+     "pesa": "Relatório da Mighty Earth liga a carne vendida a desmatamento e trabalho escravo, sem rastreio; processos alegam tortura e mortes em lojas, sem condenação.",
+     "fontes": [
+      {
+       "label": "Brasil de Fato",
+       "url": "https://www.brasildefato.com.br/2026/07/15/grupo-mateus-vende-carne-ligada-a-desmatamento-ilegal-e-trabalho-analogo-a-escravidao-aponta-relatorio/"
+      }
+     ]
+    },
+    {
+     "pos": 19,
+     "ticker": "VALE3",
+     "nome": "Vale",
+     "faixa": "incompativel",
+     "pesa": "Mineração em escala continental; Mariana e Brumadinho somam ao menos 291 mortes (comprovadas); absolvição penal em Mariana, ação de Brumadinho em curso.",
+     "fontes": [
+      {
+       "label": "G1 (Brumadinho)",
+       "url": "https://g1.globo.com/mg/minas-gerais/noticia/2026/02/23/justica-federal-inicia-audiencias-sobre-rompimento-da-barragem-em-brumadinho.ghtml"
+      },
+      {
+       "label": "G1 (Mariana)",
+       "url": "https://g1.globo.com/jornal-nacional/noticia/2024/11/14/justica-federal-absolve-7-pessoas-e-4-empresas-do-rompimento-da-barragem-de-fundao-em-mariana.ghtml"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "eua",
+   "nome": "EUA",
+   "titulo": "EUA",
+   "empresas": [
+    {
+     "pos": 1,
+     "ticker": "AJG",
+     "nome": "Arthur J. Gallagher",
+     "faixa": "baixo",
+     "pesa": "Investigação do DOJ sobre suborno no Equador foi encerrada sem acusação; a corretagem de seguros não traz dano inerente ao modelo.",
+     "fontes": [
+      {
+       "label": "GIR",
+       "url": "https://globalinvestigationsreview.com/just-anti-corruption/article/doj-closes-fcpa-probe-arthur-gallagher"
+      }
+     ]
+    },
+    {
+     "pos": 2,
+     "ticker": "TSCO",
+     "nome": "Tractor Supply",
+     "faixa": "atencao",
+     "pesa": "Acordo com a EEOC após gerentes revelarem o HIV de uma funcionária e a demitirem depois da queixa; o varejo rural é neutro.",
+     "fontes": [
+      {
+       "label": "EEOC",
+       "url": "https://www.eeoc.gov/newsroom/tractor-supply-company-pay-75000-settle-eeoc-disability-discrimination-and-retaliation"
+      }
+     ]
+    },
+    {
+     "pos": 3,
+     "ticker": "FAST",
+     "nome": "Fastenal",
+     "faixa": "atencao",
+     "pesa": "Acordos repetidos por discriminar mulheres e negros na contratação e por preços inadequados em contratos federais; a distribuição industrial é neutra.",
+     "fontes": [
+      {
+       "label": "Violation Tracker",
+       "url": "https://violationtracker.goodjobsfirst.org/parent/fastenal"
+      }
+     ]
+    },
+    {
+     "pos": 4,
+     "ticker": "ORLY",
+     "nome": "O'Reilly Automotive",
+     "faixa": "atencao",
+     "pesa": "Acordo de US$ 5,6 mi no estado de Washington por negar adaptações a gestantes e lactantes; falha de gestão, não do produto.",
+     "fontes": [
+      {
+       "label": "Procuradoria de Washington",
+       "url": "https://www.atg.wa.gov/news/news-releases/o-reilly-will-pay-56m-widespread-denial-pregnancy-and-nursing-accommodations"
+      }
+     ]
+    },
+    {
+     "pos": 5,
+     "ticker": "CTAS",
+     "nome": "Cintas",
+     "faixa": "atencao",
+     "pesa": "Cerca de US$ 49 mi em penalidades e acordos trabalhistas recorrentes, incluindo discriminação de mulheres na contratação; uniformes e serviços não são nocivos.",
+     "fontes": []
+    },
+    {
+     "pos": 6,
+     "ticker": "CPRT",
+     "nome": "Copart",
+     "faixa": "atencao",
+     "pesa": "Ex-vice-presidente de RH acusa a empresa de discriminação de gênero e assédio (2025); alegações ainda não julgadas e negadas pela empresa.",
+     "fontes": [
+      {
+       "label": "Business Wire",
+       "url": "https://www.businesswire.com/news/home/20250411129813/en/Former-Copart-Inc.-Global-Vice-President-of-HR-Brings-Suit-for-Gender-Discrimination"
+      }
+     ]
+    },
+    {
+     "pos": 7,
+     "ticker": "TSM",
+     "nome": "TSMC",
+     "faixa": "atencao",
+     "pesa": "Ação coletiva no Arizona alega discriminação e condições inseguras, ainda pendente e negada pela empresa; a fábrica não escolhe o uso dos chips.",
+     "fontes": [
+      {
+       "label": "AZ Family",
+       "url": "https://www.azfamily.com/2025/07/05/discrimination-lawsuit-refiled-against-semiconductor-giant-tsmc-arizona/"
+      }
+     ]
+    },
+    {
+     "pos": 8,
+     "ticker": "BLK",
+     "nome": "BlackRock",
+     "faixa": "atencao",
+     "pesa": "Fundos de índice incluem petroleiras por construção; processo de estados americanos sobre conluio climático é politizado e ainda está pendente.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/blackrock-other-fund-managers-lose-bid-dismiss-texas-climate-collusion-lawsuit-2025-08-01/"
+      }
+     ]
+    },
+    {
+     "pos": 9,
+     "ticker": "ASML",
+     "nome": "ASML",
+     "faixa": "atencao",
+     "pesa": "Vendas legais de componentes a entidades chinesas ligadas a defesa e computação quântica; tecnologia de uso civil e militar.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/world/china/asml-customers-include-least-one-with-chinese-military-links-nieuwsuur-reports-2025-12-09/"
+      }
+     ]
+    },
+    {
+     "pos": 10,
+     "ticker": "COST",
+     "nome": "Costco",
+     "faixa": "atencao",
+     "pesa": "Escala de proteína animal industrial e riscos na cadeia de fornecedores; sanções civis e administrativas, sem criminalidade sistêmica.",
+     "fontes": []
+    },
+    {
+     "pos": 11,
+     "ticker": "BCPC",
+     "nome": "Balchem",
+     "faixa": "atencao",
+     "pesa": "Infrações repetidas de segurança do trabalho com substâncias cancerígenas em fábrica no Missouri, área contaminada em limpeza federal e nutrição animal.",
+     "fontes": [
+      {
+       "label": "Departamento do Trabalho dos EUA (2021)",
+       "url": "https://www.dol.gov/newsroom/releases/osha/osha20211006"
+      },
+      {
+       "label": "Departamento do Trabalho dos EUA (2023)",
+       "url": "https://www.dol.gov/newsroom/releases/osha/osha20230711-0"
+      }
+     ]
+    },
+    {
+     "pos": 12,
+     "ticker": "JPM",
+     "nome": "JPMorgan Chase",
+     "faixa": "alto",
+     "pesa": "Confissão de culpa por manipulação cambial e acordos penais por fraude; no caso Epstein, acordos civis sem condenação criminal do banco; financia fósseis.",
+     "fontes": [
+      {
+       "label": "DOJ",
+       "url": "https://www.justice.gov/archives/opa/pr/five-major-banks-agree-parent-level-guilty-pleas"
+      },
+      {
+       "label": "DOJ",
+       "url": "https://www.justice.gov/archives/opa/pr/jpmorgan-chase-co-agrees-pay-920-million-connection-schemes-defraud-precious-metals-and-us"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/world/us/jpmorgan-settles-epstein-lawsuit-with-us-virgin-islands-75-mln-2023-09-26/"
+      }
+     ]
+    },
+    {
+     "pos": 13,
+     "ticker": "JNJ",
+     "nome": "Johnson & Johnson",
+     "faixa": "incompativel",
+     "pesa": "Mais de 67 mil ações por câncer alegadamente ligado ao talco, três recuperações judiciais rejeitadas e acordo por seu papel nos opioides.",
+     "fontes": [
+      {
+       "label": "Procuradoria de Washington",
+       "url": "https://www.atg.wa.gov/news/news-releases/ag-ferguson-johnson-johnson-pay-nearly-150m-over-its-role-fueling-opioid"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/us-judge-rejects-jjs-10-billion-baby-powder-settlement-2025-04-01/"
+      }
+     ]
+    },
+    {
+     "pos": 14,
+     "ticker": "NVDA",
+     "nome": "NVIDIA",
+     "faixa": "alto",
+     "pesa": "Chips de IA têm uso civil e militar por natureza; o contrabando para a China foi de terceiros, sem acusação contra a empresa.",
+     "fontes": [
+      {
+       "label": "DOJ",
+       "url": "https://www.justice.gov/opa/pr/us-authorities-shut-down-major-china-linked-ai-tech-smuggling-network"
+      }
+     ]
+    },
+    {
+     "pos": 15,
+     "ticker": "MNST",
+     "nome": "Monster Beverage",
+     "faixa": "alto",
+     "pesa": "Energéticos com cafeína elevada são o produto; mortes alegadas em processos encerrados por acordo sem admissão de culpa e marketing a menores.",
+     "fontes": [
+      {
+       "label": "Los Angeles Times",
+       "url": "https://www.latimes.com/business/la-xpm-2013-may-07-la-fi-monster-lawsuits-20130507-story.html"
+      }
+     ]
+    },
+    {
+     "pos": 16,
+     "ticker": "MA",
+     "nome": "Mastercard",
+     "faixa": "alto",
+     "pesa": "Taxas de intercâmbio cobradas dos lojistas são o negócio; tribunal britânico concluiu em 2025 que violam a lei de concorrência.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/mastercard-visas-merchant-fees-breach-competition-law-uk-tribunal-rules-2025-06-27/"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/visa-mastercard-reach-revised-swipe-fee-settlement-with-merchants-2025-11-10/"
+      }
+     ]
+    },
+    {
+     "pos": 17,
+     "ticker": "V",
+     "nome": "Visa",
+     "faixa": "alto",
+     "pesa": "Mesma estrutura de taxas da Mastercard; processo do DOJ por monopólio no débito segue em andamento, ainda sem julgamento.",
+     "fontes": [
+      {
+       "label": "DOJ",
+       "url": "https://www.justice.gov/atr/case/us-v-visa-inc-2024"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/mastercard-visas-merchant-fees-breach-competition-law-uk-tribunal-rules-2025-06-27/"
+      }
+     ]
+    },
+    {
+     "pos": 18,
+     "ticker": "AAPL",
+     "nome": "Apple",
+     "faixa": "alto",
+     "pesa": "Multas da UE pelas regras da App Store, auxílio fiscal ilegal na Irlanda confirmado na Justiça e alegações de abusos trabalhistas na Foxconn.",
+     "fontes": [
+      {
+       "label": "Comissão Europeia",
+       "url": "https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_25_1085/IP_25_1085_EN.pdf"
+      },
+      {
+       "label": "Tribunal de Justiça da UE",
+       "url": "https://curia.europa.eu/site/upload/docs/application/pdf/2024-09/cp240133en.pdf"
+      },
+      {
+       "label": "China Labor Watch",
+       "url": "https://chinalaborwatch.org/china-labor-watch-raises-serious-concerns-over-alleged-labor-violations-at-foxconn-iphone-17-factory/"
+      }
+     ]
+    },
+    {
+     "pos": 19,
+     "ticker": "GOOGL",
+     "nome": "Alphabet (Google)",
+     "faixa": "incompativel",
+     "pesa": "Rastrear usuários para vender publicidade é o próprio negócio; a Justiça dos EUA concluiu que há monopólio ilegal em busca e publicidade.",
+     "fontes": [
+      {
+       "label": "DOJ",
+       "url": "https://www.justice.gov/opa/pr/department-justice-wins-significant-remedies-against-google"
+      },
+      {
+       "label": "PPC Land (decisão da Comissão Europeia)",
+       "url": "https://ppc.land/content/files/2025/09/1757088298608.pdf"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/technology/texas-says-it-secures-138-billion-settlement-with-google-over-data-privacy-2025-05-09/"
+      }
+     ],
+     "nota": "O relatório colocou a empresa entre alto risco e incompatível porque a publicidade baseada em vigilância é o próprio modelo de negócio; esta página a coloca na faixa mais rigorosa."
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "nome": "Ásia",
+   "titulo": "Ásia",
+   "empresas": [
+    {
+     "pos": 1,
+     "ticker": "4684",
+     "nome": "Obic",
+     "faixa": "baixo",
+     "pesa": "Software de gestão empresarial sem sanções, multas ou polêmicas relevantes encontradas no período pesquisado.",
+     "fontes": []
+    },
+    {
+     "pos": 2,
+     "ticker": "9843",
+     "nome": "Nitori",
+     "faixa": "baixo",
+     "pesa": "Varejo de móveis com risco genérico de cadeia na Ásia; sem evidência sólida de trabalho forçado ou sanções.",
+     "fontes": []
+    },
+    {
+     "pos": 3,
+     "ticker": "3391",
+     "nome": "Tsuruha",
+     "faixa": "atencao",
+     "pesa": "Falhas comprovadas em registros de medicação (2015) e venda de remédios sem receita válida (2019); sem recorrência grave desde então.",
+     "fontes": [
+      {
+       "label": "Nikkei",
+       "url": "https://www.nikkei.com/article/DGXLASDZ25HW3_V20C15A5TJC000/"
+      },
+      {
+       "label": "Tsuruha",
+       "url": "https://www.tsuruha-hd.com/content/files/topic/news/2019/190926-1.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 4,
+     "ticker": "3064",
+     "nome": "MonotaRO",
+     "faixa": "atencao",
+     "pesa": "Explosão em depósito de resíduos ligada a aerossóis da empresa matou 3 pessoas em 2019; a promotoria não acusou a empresa.",
+     "fontes": [
+      {
+       "label": "Wikipédia",
+       "url": "https://ja.wikipedia.org/wiki/MonotaRO"
+      }
+     ]
+    },
+    {
+     "pos": 5,
+     "ticker": "6869",
+     "nome": "Sysmex",
+     "faixa": "atencao",
+     "pesa": "Acordo de compromisso com a autoridade antitruste japonesa (2025) por suspeita de venda casada de reagentes, sem reconhecimento de violação.",
+     "fontes": [
+      {
+       "label": "JFTC",
+       "url": "https://www.jftc.go.jp/en/pressreleases/yearly-2025/February/250213.html"
+      }
+     ]
+    },
+    {
+     "pos": 6,
+     "ticker": "7741",
+     "nome": "Hoya",
+     "faixa": "atencao",
+     "pesa": "Autoridade antitruste japonesa constatou em 2026 que obrigou 32 fornecedores a guardar moldes de endoscópios sem pagamento.",
+     "fontes": [
+      {
+       "label": "Nikkei",
+       "url": "https://www.nikkei.com/article/DGXZQOUD176RB0X10C26A7000000/"
+      },
+      {
+       "label": "MLex",
+       "url": "https://www.mlex.com/mlex/articles/2504153/hoya-receives-corrective-recommendation-for-violating-japan-s-subcontract-act"
+      }
+     ]
+    },
+    {
+     "pos": 7,
+     "ticker": "TSM",
+     "nome": "TSMC",
+     "faixa": "atencao",
+     "pesa": "Ação coletiva no Arizona alega discriminação e falhas de segurança, ainda sem julgamento; a empresa nega. Fabrica chips sob encomenda de clientes.",
+     "fontes": [
+      {
+       "label": "AZFamily",
+       "url": "https://www.azfamily.com/2025/07/05/discrimination-lawsuit-refiled-against-semiconductor-giant-tsmc-arizona/"
+      }
+     ]
+    },
+    {
+     "pos": 8,
+     "ticker": "6861",
+     "nome": "Keyence",
+     "faixa": "atencao",
+     "pesa": "Seis ex-funcionários indiciados por estupro em 2024–25, como indivíduos, sem acusação contra a empresa; relatos alegados de cultura de trabalho punitiva.",
+     "fontes": [
+      {
+       "label": "Gendai",
+       "url": "https://gendai.media/articles/-/159431"
+      }
+     ]
+    },
+    {
+     "pos": 9,
+     "ticker": "600436",
+     "nome": "Pien Tze Huang",
+     "faixa": "atencao",
+     "pesa": "A fórmula principal usa almíscar de cervo, espécie protegida, sob cota legal; não usa bile de urso. Sem sanções encontradas.",
+     "fontes": [
+      {
+       "label": "PMC",
+       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6767116/"
+      }
+     ]
+    },
+    {
+     "pos": 10,
+     "ticker": "9697",
+     "nome": "Capcom",
+     "faixa": "atencao",
+     "pesa": "Ataque de ransomware em 2020 expôs dados de cerca de 15 mil pessoas; sorteios pagos (gacha) residuais, embora a empresa evite essa prática.",
+     "fontes": [
+      {
+       "label": "Capcom",
+       "url": "https://www.capcom.co.jp/ir/english/news/html/e210413.html"
+      }
+     ]
+    },
+    {
+     "pos": 11,
+     "ticker": "7974",
+     "nome": "Nintendo",
+     "faixa": "atencao",
+     "pesa": "Receita relevante com sorteios pagos (gacha) em Fire Emblem Heroes; acordo trabalhista nos EUA em 2022 e novas queixas ainda em aberto.",
+     "fontes": [
+      {
+       "label": "Kotaku",
+       "url": "https://kotaku.com/nintendo-union-complaint-switch-2-2000658263"
+      },
+      {
+       "label": "GamesIndustry.biz",
+       "url": "https://www.gamesindustry.biz/two-labor-complaints-have-been-filed-against-nintendo-of-america-and-contractor-teksystems"
+      }
+     ]
+    },
+    {
+     "pos": 12,
+     "ticker": "600900",
+     "nome": "China Yangtze Power",
+     "faixa": "atencao",
+     "pesa": "Opera a usina de Três Gargantas, que deslocou cerca de 1,2 milhão de pessoas e alterou ecossistemas; gera energia sem queima de combustível.",
+     "fontes": [
+      {
+       "label": "Britannica",
+       "url": "https://www.britannica.com/topic/Three-Gorges-Dam"
+      }
+     ]
+    },
+    {
+     "pos": 13,
+     "ticker": "000333",
+     "nome": "Midea",
+     "faixa": "atencao",
+     "pesa": "Reportagem investigativa alega trabalhadores de Xinjiang em regime de trabalho forçado em fábricas da empresa (alegado, sem condenação); manufatura em massa na China.",
+     "fontes": [
+      {
+       "label": "TBIJ",
+       "url": "https://www.thebureauinvestigates.com/stories/2025-06-20/how-big-brands-and-foreign-money-prop-up-chinese-forced-labour"
+      }
+     ]
+    },
+    {
+     "pos": 14,
+     "ticker": "005930",
+     "nome": "Samsung",
+     "faixa": "atencao",
+     "pesa": "Líder condenado por suborno e depois indultado (2022); lista negra antissindical sob investigação policial em 2026; chips de uso civil e militar.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/world/asia-pacific/skoreas-yoon-pardons-samsung-leader-jay-y-lee-2022-08-12/"
+      },
+      {
+       "label": "Seoul Economic Daily",
+       "url": "https://en.sedaily.com/society/2026/05/11/police-raid-samsungs-giheung-campus-over-alleged-union"
+      }
+     ]
+    },
+    {
+     "pos": 15,
+     "ticker": "HDFCBANK",
+     "nome": "HDFC Bank",
+     "faixa": "atencao",
+     "pesa": "Multas do banco central indiano por falhas de cadastro de clientes; o presidente do conselho renunciou em 2026 citando divergências éticas.",
+     "fontes": [
+      {
+       "label": "RBI",
+       "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=61696"
+      },
+      {
+       "label": "Indian Express",
+       "url": "https://indianexpress.com/article/business/banking-and-finance/hdfc-bank-chairman-atanu-chakraborty-quits-cites-ethical-concerns-certain-practices-10589501/"
+      }
+     ]
+    },
+    {
+     "pos": 16,
+     "ticker": "000858",
+     "nome": "Wuliangye",
+     "faixa": "alto",
+     "pesa": "Dois presidentes seguidos alvo de investigação anticorrupção (um detido em 2026), com suspeitas ligadas a cotas de distribuição; bebida destilada de alto teor.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/world/asia-pacific/china-wuliangyes-shares-fall-after-firm-says-its-chairman-has-been-detained-2026-03-02/"
+      },
+      {
+       "label": "Guancha",
+       "url": "https://www.guancha.cn/politics/2025_10_27_794725.shtml"
+      }
+     ]
+    },
+    {
+     "pos": 17,
+     "ticker": "600519",
+     "nome": "Kweichow Moutai",
+     "faixa": "alto",
+     "pesa": "Ex-presidente condenado à prisão perpétua por suborno (2021) e outro indiciado em 2026; corrupção recorrente na venda de cotas da bebida escassa.",
+     "fontes": [
+      {
+       "label": "Caixin",
+       "url": "https://www.caixinglobal.com/2021-09-24/former-moutai-chief-gets-life-in-prison-for-taking-bribes-101776841.html"
+      },
+      {
+       "label": "China Daily",
+       "url": "https://www.chinadaily.com.cn/a/202605/08/WS69fdd205a310d6866eb4794b.html"
+      }
+     ]
+    },
+    {
+     "pos": 18,
+     "ticker": "9983",
+     "nome": "Fast Retailing",
+     "faixa": "alto",
+     "pesa": "Moda em massa com cadeia global pressionada por custos; carga da Uniqlo retida nos EUA (2021) por suspeita de algodão de Xinjiang.",
+     "fontes": [
+      {
+       "label": "WWD",
+       "url": "https://wwd.com/sourcing-journal/industry-news/uniqlo-cotton-shirts-detained-customs-cbp-forced-labor-xinjiang-china-1238774980/"
+      },
+      {
+       "label": "Fast Retailing",
+       "url": "https://www.fastretailing.com/eng/sustainability/labor/partner.html"
+      }
+     ]
+    },
+    {
+     "pos": 19,
+     "ticker": "0700",
+     "nome": "Tencent",
+     "faixa": "alto",
+     "pesa": "O WeChat aplica censura e vigilância documentadas a serviço do Estado chinês; lucro baseado em atenção, dados e jogos.",
+     "fontes": [
+      {
+       "label": "Citizen Lab",
+       "url": "https://citizenlab.ca/research/we-chat-they-watch/"
+      },
+      {
+       "label": "HKFP",
+       "url": "https://hongkongfp.com/2025/07/17/chinese-tech-firm-tencent-seeks-removal-of-anti-censorship-archive-freewechat-watchdog-says/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "europa",
+   "nome": "Europa",
+   "titulo": "Europa",
+   "empresas": [
+    {
+     "pos": 1,
+     "ticker": "NEM",
+     "nome": "Nemetschek",
+     "faixa": "baixo",
+     "pesa": "Software de projeto para construção; sem sanções nem polêmicas relevantes encontradas.",
+     "fontes": []
+    },
+    {
+     "pos": 2,
+     "ticker": "INDT",
+     "nome": "Indutrade",
+     "faixa": "baixo",
+     "pesa": "Distribuição industrial sem casos de corrupção reportados; risco residual numa cadeia de fornecedores espalhada por muitos países.",
+     "fontes": []
+    },
+    {
+     "pos": 3,
+     "ticker": "HLMA",
+     "nome": "Halma",
+     "faixa": "baixo",
+     "pesa": "Tecnologia de segurança e saúde sem sanções; um caso suspeito de trabalho forçado num fornecedor está em investigação, sem confirmação.",
+     "fontes": [
+      {
+       "label": "Halma (declaração de escravidão moderna)",
+       "url": "https://fortress-safety.com/app/uploads/2026/06/Modern-Slavery-Act-Statement_FY26.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 4,
+     "ticker": "REY",
+     "nome": "Reply",
+     "faixa": "baixo",
+     "pesa": "Consultoria de TI sem sanção da CONSOB nem escândalo relevante encontrado.",
+     "fontes": []
+    },
+    {
+     "pos": 5,
+     "ticker": "RAA",
+     "nome": "Rational",
+     "faixa": "baixo",
+     "pesa": "Fornos profissionais sem multas; saída temporária de índice em 2024 por regra de governança, já corrigida.",
+     "fontes": [
+      {
+       "label": "Corporate Law Germany",
+       "url": "https://www.corporatelawgermany.de/rational-ag-muss-mdax-wegen-nichteinhaltung-von-dcgk-empfehlung-verlassen/"
+      }
+     ]
+    },
+    {
+     "pos": 6,
+     "ticker": "ALLE",
+     "nome": "Allegion",
+     "faixa": "baixo",
+     "pesa": "Fechaduras e controle de acesso físico, não vigilância para publicidade; só multas trabalhistas e ambientais pequenas e antigas nos EUA.",
+     "fontes": [
+      {
+       "label": "Violation Tracker",
+       "url": "https://violationtracker.goodjobsfirst.org/parent/allegion"
+      }
+     ]
+    },
+    {
+     "pos": 7,
+     "ticker": "ADDT",
+     "nome": "Addtech",
+     "faixa": "baixo",
+     "pesa": "Distribuição técnica industrial sem sanções nem cartéis documentados.",
+     "fontes": []
+    },
+    {
+     "pos": 8,
+     "ticker": "BEIJ",
+     "nome": "Beijer Ref",
+     "faixa": "baixo",
+     "pesa": "Atacado de refrigeração; ainda vende gases fluorados que a regulação europeia está reduzindo, mas não é petróleo e gás.",
+     "fontes": []
+    },
+    {
+     "pos": 9,
+     "ticker": "IP",
+     "nome": "Interpump",
+     "faixa": "baixo",
+     "pesa": "Bombas e componentes hidráulicos de uso industrial genérico; sem sanções encontradas.",
+     "fontes": []
+    },
+    {
+     "pos": 10,
+     "ticker": "LOTB",
+     "nome": "Lotus Bakeries",
+     "faixa": "baixo",
+     "pesa": "Biscoitos com muito açúcar; perdeu na justiça holandesa ação contra campanha que dava nota alta de açúcar a suas barras.",
+     "fontes": [
+      {
+       "label": "Rechtbank Amsterdam",
+       "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/ontbijtgranenproducent-mag-eigen-suikerscore-gebruiken-in-reclames"
+      },
+      {
+       "label": "Just Food",
+       "url": "https://www.just-food.com/news/holies-wins-lawsuit-against-lotus-bakeries-over-sugar-score-campaign/"
+      }
+     ]
+    },
+    {
+     "pos": 11,
+     "ticker": "AXFO",
+     "nome": "Axfood",
+     "faixa": "baixo",
+     "pesa": "Varejo alimentar essencial; queixas pontuais de ambiente de trabalho em lojas (alegadas), sem sanção.",
+     "fontes": [
+      {
+       "label": "Expressen",
+       "url": "https://www.expressen.se/ekonomi/privatekonomi/chefer-pa-willys-anklagas-for-att-kranka-personalen/"
+      }
+     ]
+    },
+    {
+     "pos": 12,
+     "ticker": "LR",
+     "nome": "Legrand",
+     "faixa": "atencao",
+     "pesa": "Multa de €43 mi da autoridade francesa por fixar preços de revenda com distribuidor (2012–15); a empresa recorre.",
+     "fontes": [
+      {
+       "label": "Autorité de la concurrence",
+       "url": "https://www.autoritedelaconcurrence.fr/en/press-release/electrical-equipment-autorite-imposes-fines-eu470-million-manufacturers-schneider"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/markets/europe/schneider-legrand-rexel-sonepar-fined-french-price-fixing-probe-2024-10-30/"
+      }
+     ]
+    },
+    {
+     "pos": 13,
+     "ticker": "SECT",
+     "nome": "Sectra",
+     "faixa": "atencao",
+     "pesa": "Falha em software de rastreamento de câncer de mama levou a diagnósticos perdidos, com uma morte reportada pelo próprio fabricante.",
+     "fontes": [
+      {
+       "label": "Läkartidningen",
+       "url": "https://lakartidningen.se/nyheter/tillverkare-varnar-fel-i-programvara-kan-leda-till-missad-brostcancer/"
+      },
+      {
+       "label": "Region Dalarna",
+       "url": "https://www.regiondalarna.se/press/nyheter-och-pressmeddelanden/programvarufel-har-lett-till-missad-brostcancer-/"
+      },
+      {
+       "label": "SVT",
+       "url": "https://www.svt.se/nyheter/lokalt/stockholm/foretaget-bakom-bristen-i-mammografin-vi-insag-inte-vidden-av-det"
+      }
+     ]
+    },
+    {
+     "pos": 14,
+     "ticker": "SY1",
+     "nome": "Symrise",
+     "faixa": "atencao",
+     "pesa": "Investigação da Comissão Europeia sobre combinação de preços em fragrâncias segue aberta (em investigação); nos EUA, foi encerrada sem achar ilegalidade.",
+     "fontes": [
+      {
+       "label": "DLA Piper",
+       "url": "https://www.dlapiper.com/en/insights/publications/2025/05/suspicious-odour-general-court-confirms-european-commission-was-okay-to-search-premises"
+      },
+      {
+       "label": "Symrise",
+       "url": "https://www.symrise.com/newsroom/article/american-authorities-closing-ongoing-antitrust-investigation-against-symrise/"
+      }
+     ]
+    },
+    {
+     "pos": 15,
+     "ticker": "TEP",
+     "nome": "Teleperformance",
+     "faixa": "atencao",
+     "pesa": "Histórico trabalhista: condições na pandemia, vigilância por webcam em casa e moderadores do TikTok na Colômbia; ponto de contato da OCDE fez recomendações.",
+     "fontes": [
+      {
+       "label": "OCDE",
+       "url": "https://mneguidelines.oecd.org/database/instances/fr0030.htm"
+      },
+      {
+       "label": "The Guardian",
+       "url": "https://www.theguardian.com/business/2021/mar/26/teleperformance-call-centre-staff-monitored-via-webcam-home-working-infractions"
+      },
+      {
+       "label": "The Bureau of Investigative Journalism",
+       "url": "https://www.thebureauinvestigates.com/stories/2023-04-19/teleperformance-signs-historic-agreement-allowing-colombian-workers-to-unionise"
+      }
+     ]
+    },
+    {
+     "pos": 16,
+     "ticker": "TRN",
+     "nome": "Terna",
+     "faixa": "atencao",
+     "pesa": "Investigação de corrupção em contratos de TI aberta em março de 2026 (em investigação), sem condenação da empresa.",
+     "fontes": [
+      {
+       "label": "ANSA",
+       "url": "https://www.ansa.it/english/news/general_news/2026/03/26/defence-ministry-terna-rfi-offices-searched-in-corruption-probe_efd02ac7-c7ea-4037-9a2e-59319db2f224.html"
+      },
+      {
+       "label": "Il Sole 24 Ore",
+       "url": "https://en.ilsole24ore.com/art/bribery-course-searches-defence-terna-and-rf-AIQHJCBC"
+      }
+     ]
+    },
+    {
+     "pos": 17,
+     "ticker": "RILBA",
+     "nome": "Ringkjøbing Landbobank",
+     "faixa": "atencao",
+     "pesa": "Banco regional sem sanções relevantes; a faixa vem do próprio modelo bancário, exposto a lavagem de dinheiro e risco de crédito.",
+     "fontes": []
+    },
+    {
+     "pos": 18,
+     "ticker": "FBK",
+     "nome": "FinecoBank",
+     "faixa": "atencao",
+     "pesa": "Banco digital e corretora; falhas em controles contra lavagem de dinheiro corrigidas sem sanção grave.",
+     "fontes": [
+      {
+       "label": "FinecoBank",
+       "url": "https://images.fineco.it/cert/DocumentoRegistrazione2026.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 19,
+     "ticker": "BGN",
+     "nome": "Banca Generali",
+     "faixa": "atencao",
+     "pesa": "Banco de gestão de patrimônio sem sanções relevantes; o risco vem do modelo bancário e da rede de consultores.",
+     "fontes": []
+    },
+    {
+     "pos": 20,
+     "ticker": "BPE",
+     "nome": "BPER Banca",
+     "faixa": "atencao",
+     "pesa": "Banco comercial em consolidação; apenas sanções de baixo valor, como multas de privacidade e de transparência herdadas da Carige.",
+     "fontes": [
+      {
+       "label": "Garante Privacy",
+       "url": "https://garanteprivacy.it/web/guest/home/docweb/-/docweb-display/docweb/9888457"
+      },
+      {
+       "label": "Banca d'Italia",
+       "url": "https://www.bancaditalia.it/compiti/vigilanza/provvedimenti-sanzionatori/documenti/2022/Banca_Carige_Spa_provv_113_del_22_03_2022.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 21,
+     "ticker": "RMS",
+     "nome": "Hermès",
+     "faixa": "atencao",
+     "pesa": "Couros exóticos de fazendas próprias de crocodilo, criticadas por ONGs (alegado); sem sanções trabalhistas como as da LVMH.",
+     "fontes": [
+      {
+       "label": "ABC News",
+       "url": "https://www.abc.net.au/news/2025-09-25/lambells-lagoon-crocodile-farm-nt-high-e-coli-levels-in-water/105806340"
+      },
+      {
+       "label": "World Animal Protection",
+       "url": "https://www.worldanimalprotection.org/latest/news/australian-crocodiles-cruelly-slaughtered-on-hermes-farm/"
+      }
+     ]
+    },
+    {
+     "pos": 22,
+     "ticker": "MONC",
+     "nome": "Moncler",
+     "faixa": "atencao",
+     "pesa": "Penas de ganso no centro do produto e exposição à subcontratação italiana sob investigação policial do setor, sem ser alvo formal.",
+     "fontes": [
+      {
+       "label": "Business of Fashion",
+       "url": "https://www.businessoffashion.com/news/luxury/italian-police-visit-fashion-firms-including-cucinelli-and-moncler-in-labour-probe/"
+      }
+     ]
+    },
+    {
+     "pos": 23,
+     "ticker": "OR",
+     "nome": "L'Oréal",
+     "faixa": "atencao",
+     "pesa": "Multa de ~€189 mi por cartel de preços na França, confirmada pela Corte de Cassação, e condenação por propaganda ambiental enganosa da Garnier (2026).",
+     "fontes": [
+      {
+       "label": "Cleary Gottlieb",
+       "url": "https://www.clearyantitrustwatch.com/2023/10/the-french-cour-de-cassation-dismisses-loreals-action-against-the-189-million-euro-fine-imposed-by-the-french-competition-authority-in-2014-for-alleged-price-fixing/"
+      },
+      {
+       "label": "Deutsche Umwelthilfe",
+       "url": "https://www.duh.de/presse/pressemitteilungen/pressemitteilung/greenwashing-urteil-gegen-kosmetik-konzern-loreal-deutsche-umwelthilfe-stoppt-verbrauchertaeuschung/"
+      }
+     ]
+    },
+    {
+     "pos": 24,
+     "ticker": "RBREW",
+     "nome": "Royal Unibrew",
+     "faixa": "atencao",
+     "pesa": "Álcool é o núcleo do negócio; multa por propaganda ambiental enganosa da água Egekilde e crítica oficial a marketing voltado a menores.",
+     "fontes": [
+      {
+       "label": "Just Drinks",
+       "url": "https://www.just-drinks.com/news/royal-unibrew-fined-over-greenwashing-claims/"
+      },
+      {
+       "label": "Alkoholreklamenævnet",
+       "url": "https://alkoholreklamenaevnet.dk/wp-content/uploads/sites/2/2023/12/2023-28-Afgoerelse-Royal-Unibrew.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 25,
+     "ticker": "ALK-B",
+     "nome": "ALK-Abelló",
+     "faixa": "atencao",
+     "pesa": "Retirada de lotes de extratos para diagnóstico de alergia com risco de falsos negativos; pequena multa por marketing na Dinamarca.",
+     "fontes": [
+      {
+       "label": "FDA",
+       "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/voluntary-lot-withdrawal-allergenic-extract-pecan-nut-carya-illinoinensis-diagnostic-use-only"
+      },
+      {
+       "label": "ENLI",
+       "url": "https://www.enli.dk/media/uvolrfnt/aa-2025-0114.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 26,
+     "ticker": "REC",
+     "nome": "Recordati",
+     "faixa": "atencao",
+     "pesa": "Preços altos de remédios para doenças raras e sanções regulatórias menores na Itália e no Reino Unido.",
+     "fontes": [
+      {
+       "label": "PMCPA",
+       "url": "https://www.pmcpa.org.uk/cases/completed-cases/case02550824-complainant-v-recordati-rare-diseases-uk-ltd/"
+      },
+      {
+       "label": "CDA-AMC",
+       "url": "https://www.cda-amc.ca/sites/default/files/DRR/2026/SR0804-Isturisa_Recommendation.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 27,
+     "ticker": "LISN",
+     "nome": "Lindt & Sprüngli",
+     "faixa": "atencao",
+     "pesa": "Trabalho infantil é comprovado no setor do cacau da África Ocidental; contra a Lindt, só um processo nos EUA (alegado), sem condenação.",
+     "fontes": [
+      {
+       "label": "International Rights Advocates",
+       "url": "https://www.internationalrightsadvocates.org/cases/international-rights-advocates-v-lindt-sprungli-inc-usa-and-north-america"
+      },
+      {
+       "label": "Confectionery News",
+       "url": "https://www.confectionerynews.com/Article/2026/07/24/lindt-sued-over-alleged-child-labour-in-cocoa-supply-chain/"
+      }
+     ]
+    },
+    {
+     "pos": 28,
+     "ticker": "RACE",
+     "nome": "Ferrari",
+     "faixa": "atencao",
+     "pesa": "Carros de luxo a combustão: as emissões no uso dos carros são altas por design; sem crime corporativo encontrado.",
+     "fontes": []
+    },
+    {
+     "pos": 29,
+     "ticker": "IG",
+     "nome": "Italgas",
+     "faixa": "atencao",
+     "pesa": "Distribuição de gás natural prolonga o uso de combustível fóssil nas casas e comércios; conduta sem sanções.",
+     "fontes": []
+    },
+    {
+     "pos": 30,
+     "ticker": "ACN",
+     "nome": "Accenture",
+     "faixa": "atencao",
+     "pesa": "Luanda Leaks: prestou serviços a empresas de Isabel dos Santos após bancos recusarem; os documentos não indicam violação de lei.",
+     "fontes": [
+      {
+       "label": "ICIJ",
+       "url": "https://www.icij.org/investigations/luanda-leaks/western-advisers-helped-an-autocrats-daughter-amass-and-shield-a-fortune/"
+      },
+      {
+       "label": "Quartz",
+       "url": "https://qz.com/africa/1787289/accenture-took-millions-from-isabel-dos-santos-despite-corruption-claims"
+      }
+     ]
+    },
+    {
+     "pos": 31,
+     "ticker": "AI",
+     "nome": "Air Liquide",
+     "faixa": "atencao",
+     "pesa": "Cartéis comprovados no Japão, Itália e França (2003–11) e gases fornecidos também à indústria de combustíveis fósseis.",
+     "fontes": [
+      {
+       "label": "JFTC (Japão)",
+       "url": "https://www.jftc.go.jp/en/pressreleases/yearly-2011/may/individual-000426.html"
+      },
+      {
+       "label": "AGCM",
+       "url": "https://en.agcm.it/en/media/press-releases/2006/5/alias-1645"
+      },
+      {
+       "label": "Autorité de la concurrence",
+       "url": "https://www.autoritedelaconcurrence.fr/en/communiques-de-presse/20th-january-2003-medical-gases-use-hospitals-conseil-de-la-concurrence"
+      }
+     ]
+    },
+    {
+     "pos": 32,
+     "ticker": "PGHN",
+     "nome": "Partners Group",
+     "faixa": "atencao",
+     "pesa": "Gestora de fundos de empresas fechadas (taxas, alavancagem, avaliações opacas); em 2026 um vendedor a descoberto alegou ativos superavaliados, contestado pela empresa.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.lse.co.uk/news/wrapup-3-partners-group-cap-fuels-fresh-concern-over-private-markets-wkma7vkor84vzd4.html"
+      },
+      {
+       "label": "finews",
+       "url": "https://www.finews.com/news/english-news/72429-partners-group-aktien-einschraenkungen-bei-den-ruecknahmen-evergreen-private-equity-fonds-finanzplatz-schweiz-2"
+      }
+     ]
+    },
+    {
+     "pos": 33,
+     "ticker": "REL",
+     "nome": "RELX",
+     "faixa": "atencao",
+     "pesa": "Preços altos de revistas científicas da Elsevier e venda de dados pessoais pela LexisNexis, inclusive à imigração dos EUA.",
+     "fontes": [
+      {
+       "label": "The Guardian",
+       "url": "https://www.theguardian.com/us-news/2022/apr/19/us-immigration-agency-data-loophole-information-deportation-targets"
+      },
+      {
+       "label": "MIT News",
+       "url": "https://news.mit.edu/2020/guided-by-open-access-principles-mit-ends-elsevier-negotiations-0611"
+      },
+      {
+       "label": "TechCrunch",
+       "url": "https://techcrunch.com/2025/05/28/data-broker-giant-lexisnexis-says-breach-exposed-personal-information-of-over-364000-people/"
+      }
+     ]
+    },
+    {
+     "pos": 34,
+     "ticker": "BMED",
+     "nome": "Banca Mediolanum",
+     "faixa": "atencao",
+     "pesa": "Venda inadequada de produtos e consultores da rede que desviaram dinheiro de clientes; multas comerciais na Itália e na Espanha.",
+     "fontes": [
+      {
+       "label": "Intermedia Channel",
+       "url": "https://www.intermediachannel.it/2015/08/24/banca-mediolanum-450-000-euro-di-sanzione-dallantitrust-per-pratica-commerciale-scorretta/"
+      },
+      {
+       "label": "BOE (Espanha)",
+       "url": "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2022-3405"
+      },
+      {
+       "label": "Codacons",
+       "url": "https://codacons.emiliaromagna.it/?p=1942"
+      }
+     ]
+    },
+    {
+     "pos": 35,
+     "ticker": "ENEL",
+     "nome": "Enel",
+     "faixa": "atencao",
+     "pesa": "Multa de €79 mi por telemarketing ilegal (proteção de dados), multa por apagões no Chile e geração térmica ainda relevante.",
+     "fontes": [
+      {
+       "label": "Garante Privacy",
+       "url": "https://www.garanteprivacy.it/home/docweb/-/docweb-display/docweb/9988921"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/business/energy/chile-fines-italys-enel-19-million-over-2024-power-outages-2025-01-22/"
+      }
+     ]
+    },
+    {
+     "pos": 36,
+     "ticker": "A2A",
+     "nome": "A2A",
+     "faixa": "atencao",
+     "pesa": "Processo do regulador de energia por suposta manipulação de preços, ainda sem decisão, e controvérsia sobre o incinerador de Brescia.",
+     "fontes": [
+      {
+       "label": "Rivista Energia",
+       "url": "https://www.rivistaenergia.it/2025/07/prezzi-arera-a2a/"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/climate-energy/italian-utility-a2a-starts-scheme-cut-emissions-northern-city-brescia-2024-02-26/"
+      }
+     ]
+    },
+    {
+     "pos": 37,
+     "ticker": "NVO",
+     "nome": "Novo Nordisk",
+     "faixa": "atencao",
+     "pesa": "Preços altos do Ozempic e Wegovy nos EUA e milhares de ações por danos gastrointestinais (alegado, sem acordo global).",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/boards-policy-regulation/how-novo-nordisk-misread-us-market-its-weight-loss-sensation-2025-07-01/"
+      },
+      {
+       "label": "Justiça federal dos EUA (GovInfo)",
+       "url": "https://www.govinfo.gov/content/pkg/USCOURTS-paed-2_24-md-03094/pdf/USCOURTS-paed-2_24-md-03094-2.pdf"
+      }
+     ]
+    },
+    {
+     "pos": 38,
+     "ticker": "RICHT",
+     "nome": "Richter Gedeon",
+     "faixa": "atencao",
+     "pesa": "O remédio Esmya teve a autorização revogada na UE por lesões graves no fígado; casos raros, em escala limitada.",
+     "fontes": [
+      {
+       "label": "EMA",
+       "url": "https://www.ema.europa.eu/en/news/prac-recommends-revoking-marketing-authorisation-ulipristal-acetate-uterine-fibroids"
+      },
+      {
+       "label": "EMA (Esmya)",
+       "url": "https://www.ema.europa.eu/en/medicines/human/EPAR/esmya"
+      }
+     ]
+    },
+    {
+     "pos": 39,
+     "ticker": "ASML",
+     "nome": "ASML",
+     "faixa": "atencao",
+     "pesa": "Monopólio em litografia para chips; vendas legais de componentes a entidades chinesas ligadas à defesa, sem uso militar confirmado.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/world/china/asml-customers-include-least-one-with-chinese-military-links-nieuwsuur-reports-2025-12-09/"
+      }
+     ]
+    },
+    {
+     "pos": 40,
+     "ticker": "MC",
+     "nome": "LVMH",
+     "faixa": "atencao",
+     "pesa": "Dior (2024) e Loro Piana (2025) postas sob administração judicial na Itália por exploração de trabalhadores em subcontratadas.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/business/retail-consumer/dior-unit-put-under-court-administration-italy-over-labour-exploitation-2024-06-10/"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/business/retail-consumer/lvmhs-loro-piana-put-under-court-administration-italy-over-labour-exploitation-2025-07-14/"
+      }
+     ]
+    },
+    {
+     "pos": 41,
+     "ticker": "CDI",
+     "nome": "Christian Dior SE",
+     "faixa": "atencao",
+     "pesa": "Holding que controla a LVMH e herda seus casos, como a administração judicial da Dior na Itália por exploração de trabalhadores.",
+     "fontes": [
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/business/retail-consumer/dior-unit-put-under-court-administration-italy-over-labour-exploitation-2024-06-10/"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/sustainability/italy-antitrust-closes-dior-probe-with-pledges-fund-fight-against-labour-2025-05-21/"
+      }
+     ]
+    },
+    {
+     "pos": 42,
+     "ticker": "UCG",
+     "nome": "UniCredit",
+     "faixa": "alto",
+     "pesa": "Confissão de culpa nos EUA em 2019 por violar sanções (acordo de ~US$1,3 bi) e financiamento relevante a combustíveis fósseis.",
+     "fontes": [
+      {
+       "label": "Federal Reserve",
+       "url": "https://www.federalreserve.gov/newsevents/pressreleases/enforcement20190415a.htm"
+      },
+      {
+       "label": "UniCredit",
+       "url": "https://www.unicreditgroup.eu/en/press-media/press-releases-price-sensitive/2019/unicredit-conferma-di-aver-raggiunto-un-accordo-con-le-le-autori.html"
+      },
+      {
+       "label": "Valori",
+       "url": "https://valori.it/banche-italiane-fossili-intesa-unicredit/"
+      }
+     ]
+    },
+    {
+     "pos": 43,
+     "ticker": "ISP",
+     "nome": "Intesa Sanpaolo",
+     "faixa": "alto",
+     "pesa": "Maior financiador italiano de combustíveis fósseis e multa comprovada de US$235 mi em Nova York por falhas contra lavagem de dinheiro.",
+     "fontes": [
+      {
+       "label": "NYDFS",
+       "url": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr1612151"
+      },
+      {
+       "label": "AGCM",
+       "url": "https://www.agcm.it/media/comunicati-stampa/2024/5/PS12580"
+      },
+      {
+       "label": "ReCommon",
+       "url": "https://www.recommon.org/banking-on-climate-chaos-il-rapporto-conferma-intesa-sanpaolo-e-la-prima-banca-fossile-italiana-sempre-piu-legata-al-gnl-usa/"
+      }
+     ]
+    },
+    {
+     "pos": 44,
+     "ticker": "TLV",
+     "nome": "Banca Transilvania",
+     "faixa": "alto",
+     "pesa": "Cartel na taxa de juros de referência ROBOR comprovado pela autoridade romena, com a maior multa individual; o banco contesta na justiça.",
+     "fontes": [
+      {
+       "label": "Consiliul Concurenței",
+       "url": "https://www.consiliulconcurentei.ro/wp-content/uploads/2026/06/Eng-Banks-June-2026.pdf"
+      },
+      {
+       "label": "SpotMedia",
+       "url": "https://spotmedia.ro/en/news/business/the-robor-scandal-10-banks-fined-nearly-e710-million-as-banks-challenge-competition-council-decision"
+      },
+      {
+       "label": "NewsCenter",
+       "url": "https://newscenter.ro/2026/06/10/inside-the-competition-councils-investigation-into-the-banks-the-30-key-reasons-that-led-to-e700-million-in-fines/"
+      }
+     ]
+    },
+    {
+     "pos": 45,
+     "ticker": "ITX",
+     "nome": "Inditex",
+     "faixa": "alto",
+     "pesa": "Moda rápida: pressão estrutural de prazo e custo na cadeia, frete aéreo crescente e autuações comprovadas por trabalho análogo à escravidão no Brasil (2011).",
+     "fontes": [
+      {
+       "label": "Repórter Brasil",
+       "url": "https://reporterbrasil.org.br/2015/05/zara-corta-oficinas-de-imigrantes-e-sera-multada-por-discriminacao/"
+      },
+      {
+       "label": "The Guardian",
+       "url": "https://www.theguardian.com/fashion/2015/may/12/zara-owner-inditex-fines-brazil-working-conditions-claim"
+      },
+      {
+       "label": "Reuters",
+       "url": "https://www.reuters.com/business/retail-consumer/zara-owner-inditexs-transport-emissions-jump-2024-2025-03-14/"
+      }
+     ]
+    },
+    {
+     "pos": 46,
+     "ticker": "SRG",
+     "nome": "Snam",
+     "faixa": "alto",
+     "pesa": "O negócio principal é transportar e armazenar gás natural, combustível fóssil; vazamentos de metano documentados em Melendugno.",
+     "fontes": [
+      {
+       "label": "DeSmog",
+       "url": "https://www.desmog.com/2025/10/20/the-methane-hunters-of-melendugno/"
+      },
+      {
+       "label": "IrpiMedia",
+       "url": "https://irpimedia.irpi.eu/specialecop29-metano-melendugno-tap/"
+      }
+     ]
+    },
+    {
+     "pos": 47,
+     "ticker": "RUI",
+     "nome": "Rubis",
+     "faixa": "alto",
+     "pesa": "Distribuição de combustíveis fósseis e multa de €64,7 mi por cartel de combustíveis na Córsega (comprovado, em recurso).",
+     "fontes": [
+      {
+       "label": "Autorité de la concurrence",
+       "url": "https://www.autoritedelaconcurrence.fr/fr/communiques-de-presse/carburants-en-corse-lautorite-de-la-concurrence-inflige-une-sanction-de-1875"
+      },
+      {
+       "label": "Cayman News Service",
+       "url": "https://caymannewsservice.com/2022/06/rubis-fined-225k-for-2019-terminal-oil-spill/"
+      }
+     ]
+    },
+    {
+     "pos": 48,
+     "ticker": "ENI",
+     "nome": "Eni",
+     "faixa": "incompativel",
+     "pesa": "O lucro depende de extrair e vender petróleo e gás; projeto de gás em Moçambique criticado por ONGs e peritos da ONU (alegado).",
+     "fontes": [
+      {
+       "label": "Natural Justice",
+       "url": "https://naturaljustice.org/comments-on-coral-north-floating-gas-project-show-eia-shortcomings-and-expose-its-harmful-impacts/"
+      },
+      {
+       "label": "FoE Japan",
+       "url": "https://foejapan.org/en/issue/20260709/30757/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
