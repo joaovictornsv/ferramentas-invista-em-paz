@@ -41,7 +41,7 @@ Everything runs in the visitor's browser: the statement is never uploaded, there
 
 - Example statement: `web/exemplo/extrato-exemplo.csv` (synthetic data, real PTAX), used by "Testar com um exemplo".
 - Real report output can be generated from it; sample figures on the landing page come from it.
-- Public repository: github.com/joaovictornsv/ibkr-ir. Contact: hi@joaovictornsv.dev.
+- Public repository: github.com/joaovictornsv/ferramentas-invista-em-paz (folder ibkr-ir). Contact: hi@joaovictornsv.dev.
 - No testimonials, user counts, press or endorsements exist; none may be invented.
 
 ## Product Principles

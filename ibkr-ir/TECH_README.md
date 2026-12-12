@@ -102,5 +102,5 @@ This software is provided for informational purposes only. Tax rules change, ind
 
 ## Report issues
 
-- [GitHub Issues](https://github.com/joaovictornsv/ibkr-ir/issues)
+- [GitHub Issues](https://github.com/joaovictornsv/ferramentas-invista-em-paz/issues)
 - [hi@joaovictornsv.dev](mailto:hi@joaovictornsv.dev)

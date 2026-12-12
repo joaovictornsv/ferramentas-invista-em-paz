@@ -56,7 +56,7 @@ Feita para ações e ETFs negociados em dólar. Opções, desdobramentos/grupame
 | Valores do ano anterior zerados | Gere de novo enviando o `irpf-ANO.json` do ano passado ou o extrato do ano anterior. |
 | Erro ao buscar a PTAX | A página precisa de internet para consultar o Banco Central. Tente de novo em alguns minutos. |
 
-Algo não funcionou? Abra uma [issue no GitHub](https://github.com/joaovictornsv/ibkr-ir/issues) ou escreva para [hi@joaovictornsv.dev](mailto:hi@joaovictornsv.dev).
+Algo não funcionou? Abra uma [issue no GitHub](https://github.com/joaovictornsv/ferramentas-invista-em-paz/issues) ou escreva para [hi@joaovictornsv.dev](mailto:hi@joaovictornsv.dev).
 
 ---
 

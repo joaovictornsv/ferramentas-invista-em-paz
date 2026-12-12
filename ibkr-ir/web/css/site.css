@@ -588,3 +588,11 @@ select:hover { border-color: var(--violet); }
 .folio-current { color: var(--violet); }
 @media (min-width: 900px) { .folio-current { display: none; } }
 @media (max-width: 759px) { .sample-stamp { left: auto; right: 0.5rem; top: 0.85rem; translate: none; } }
+
+/* Link back to the Invista em Paz landing page (same strip in every tool). */
+.iep-bar { background: #15201c; color: #ecefe9; font-size: 13px; line-height: 1; }
+.iep-bar a { display: inline-flex; gap: 6px; align-items: center; padding: 9px 0; color: inherit; text-decoration: none; font-weight: 600; }
+.iep-bar a:hover { text-decoration: underline; }
+.iep-bar a:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
+.iep-sub { color: #a5aea9; font-weight: 400; }
+.iep-bar { padding: 0 var(--gutter); }

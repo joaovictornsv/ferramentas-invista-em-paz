@@ -2,6 +2,8 @@
 
 Free tools for your money, all on one site: https://invistaempaz.joaovictornsv.dev
 
+Repository: https://github.com/joaovictornsv/ferramentas-invista-em-paz
+
 | Path | Tool | Folder |
 | --- | --- | --- |
 | `/` | Landing page: pick a tool | `site/` |
@@ -14,7 +16,7 @@ Every tool runs in the browser. There is no build step: each folder is served as
 ## Layout
 
 ```
-site/                  landing page (no JS)
+site/                  landing page (no JS), its icons and og.png (1200x630)
 ibkr-ir/, btc-view/    each with web/ (what is served), tests/ and their own README/TECH_README
 comprar-ou-alugar/     one HTML file plus icons
 nginx/default.conf     one server; each tool's path keeps its own headers

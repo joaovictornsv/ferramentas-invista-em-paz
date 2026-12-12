@@ -176,15 +176,24 @@ details .body{padding:0 20px 20px;display:flex;flex-direction:column;gap:12px}
   summary{padding:14px 16px} details .body{padding:0 16px 16px}
 }
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
+
+/* Link back to the Invista em Paz landing page (same strip in every tool). */
+.iep-bar { background: #15201c; color: #ecefe9; font-size: 13px; line-height: 1; }
+.iep-bar a { display: inline-flex; gap: 6px; align-items: center; padding: 9px 0; color: inherit; text-decoration: none; font-weight: 600; }
+.iep-bar a:hover { text-decoration: underline; }
+.iep-bar a:focus-visible { outline: 2px solid #f2c14e; outline-offset: 2px; }
+.iep-sub { color: #a5aea9; font-weight: 400; }
+.iep-bar{padding:0 20px}.iep-bar a{max-width:1000px;margin:0 auto;display:flex}
 </style>
 </head>
 <body>
+<div class="iep-bar"><a href="../"><span aria-hidden="true">←</span> Invista em Paz <span class="iep-sub">· outras ferramentas</span></a></div>
 <div class="wrap">
 
 <header class="stack">
   <h1>Comprar ou alugar</h1>
   <p class="lede">Quem compra paga entrada, parcela e manutenção, e fica com o imóvel. Quem aluga investe a entrada e, todo mês, a diferença entre o custo do comprador e o aluguel. Informe o seu caso e veja quem termina com mais patrimônio.</p>
-  <p class="small muted">Criado com base no estudo feito por Ramon Bastos, aluno do curso Invista em Paz. O código é aberto: <a href="https://github.com/joaovictornsv/comprar-ou-alugar" target="_blank" rel="noopener">veja no GitHub</a>.</p>
+  <p class="small muted">Criado com base no estudo feito por Ramon Bastos, aluno do curso Invista em Paz. O código é aberto: <a href="https://github.com/joaovictornsv/ferramentas-invista-em-paz/tree/main/comprar-ou-alugar" target="_blank" rel="noopener">veja no GitHub</a>.</p>
 </header>
 
 <section aria-labelledby="h-caso">

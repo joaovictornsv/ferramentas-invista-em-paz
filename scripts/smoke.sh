@@ -26,6 +26,9 @@ expect() {
 
 expect /                                   200 "default-src 'none'; style-src 'self'"
 expect /favicon.svg                        200 "default-src 'none'; style-src 'self'"
+expect /favicon.ico                        200 -
+expect /og.png                             200 -
+expect /apple-touch-icon.png               200 -
 expect /ibkr-ir                            301 -
 expect /ibkr-ir/                           200 "https://olinda.bcb.gov.br"
 expect /ibkr-ir/gerar.html                 200 "https://olinda.bcb.gov.br"
