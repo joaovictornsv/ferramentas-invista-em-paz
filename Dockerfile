@@ -8,4 +8,5 @@ COPY btc-view/web/ /usr/share/nginx/html/btc-view/
 COPY comprar-ou-alugar/index.html comprar-ou-alugar/favicon.svg comprar-ou-alugar/apple-touch-icon.png comprar-ou-alugar/og.png /usr/share/nginx/html/comprar-ou-alugar/
 # estudos/_dados/ (the numbers behind the charts) stays out: .dockerignore drops it.
 COPY estudos/ /usr/share/nginx/html/estudos/
+COPY pdfs/ /usr/share/nginx/html/pdfs/
 EXPOSE 8080

@@ -24,6 +24,7 @@
   --imovel: #257de0;
   --etica: #7a3b5e;
   --brasil: #0f6b74;
+  --pdf: #2e7d4f;
   --shadow: 0 1px 0 rgb(21 32 28 / 0.04), 0 8px 24px -12px rgb(21 32 28 / 0.18);
 }
 
@@ -202,6 +203,24 @@ a { color: inherit; }
 }
 
 .card-by { color: var(--muted); font-size: 15px; }
+
+/* ---------------------------------------------------------------- pdfs */
+
+.pdfs { padding-top: 0; scroll-margin-top: 16px; }
+
+.card--pdf { --tone: var(--pdf); padding-top: 16px; }
+
+/* First page of the PDF, 16:9 like the slides. */
+.card-thumb {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
 
 /* ---------------------------------------------------------------- promise */
 

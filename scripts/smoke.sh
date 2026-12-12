@@ -51,6 +51,10 @@ expect /estudos/brasil-exterior/           200 "default-src 'none'; style-src 's
 expect /estudos/css/estudos.css            200 -
 expect /estudos/img/indices-tir.svg        200 "default-src 'none'"
 expect /estudos/_dados/indices.json        404 -
+expect /pdfs                               301 -
+expect /pdfs/ranking-asia.pdf              200 -
+expect /pdfs/img/ranking-asia.jpg          200 -
+expect /pdfs/nao-existe.pdf                404 -
 expect /nao-existe                         404 -
 
 # The redirect must be relative, so it works behind the proxy.

@@ -12,6 +12,7 @@ Repository: https://github.com/joaovictornsv/ferramentas-invista-em-paz
 | `/comprar-ou-alugar/` | Buy or rent a home | `comprar-ou-alugar/` |
 | `/estudos/etica/` | Study: ethics ranking of 103 companies | `estudos/etica/` |
 | `/estudos/brasil-exterior/` | Study: investing in Brazil or abroad | `estudos/brasil-exterior/` |
+| `/pdfs/*.pdf` | PDFs linked from the landing (rankings) | `pdfs/` |
 
 Every tool runs in the browser. There is no build step: each folder is served as it is.
 
@@ -22,6 +23,7 @@ site/                  landing page (no JS), its icons and og.png (1200x630)
 ibkr-ir/, btc-view/    each with web/ (what is served), tests/ and their own README/TECH_README
 comprar-ou-alugar/     one HTML file plus icons
 estudos/               study pages (static HTML, no JS), estudos.css, img/ (SVG charts, share images)
+pdfs/                  PDFs linked from the landing; pdfs/img/ holds each one's first page (JPEG thumbnail)
 estudos/_dados/        the numbers behind the charts (in git, not in the image)
 scripts/estudos-graficos.mjs  rebuilds estudos/img/*.svg from estudos/_dados/ (run by hand: node scripts/estudos-graficos.mjs)
 nginx/default.conf     one server; each tool's path keeps its own headers
