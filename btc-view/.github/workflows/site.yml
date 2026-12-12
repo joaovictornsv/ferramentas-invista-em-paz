@@ -1,0 +1,40 @@
+name: Site
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# PR runs get their own group: a PR run that starts after its merge reports refs/heads/main
+# and would otherwise cancel the deploy. Runs on main are never cancelled midway.
+concurrency:
+  group: site-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.x"
+      - name: Unit tests
+        run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy to Quave ONE
+        uses: quaveone/quaveone-deploy-action@main
+        with:
+          env-token: ${{ secrets.QUAVEONE_ENV_TOKEN }}
+          env: ${{ vars.QUAVEONE_ENV }}
+          commit-sha: ${{ github.sha }}

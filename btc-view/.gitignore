@@ -1,0 +1,17 @@
+# User exports — never commit real Binance files
+*.csv
+!web/exemplo/**
+!tests/fixtures/**
+
+# Exported / saved pages
+*.html
+!web/*.html
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+node_modules/
+
+# Local planning notes
+PLAN.md

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>btc-view · seu preço médio de bitcoin na Binance e na Bipa</title>
+  <meta name="description" content="Descubra quanto você pagou, em média, pelo seu bitcoin na Binance ou na Bipa, quanto investiu e se está no lucro. Grátis, sem cadastro, e o seu arquivo não sai do seu computador.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#1d3fd6">
+  <link rel="canonical" href="https://btc-view.joaovictornsv.dev/">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="btc-view">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://btc-view.joaovictornsv.dev/">
+  <meta property="og:title" content="Descubra seu preço médio de bitcoin · btc-view">
+  <meta property="og:description" content="Descubra quanto você pagou, em média, pelo seu bitcoin na Binance ou na Bipa, quanto investiu e se está no lucro. Grátis, sem cadastro, e o seu arquivo não sai do seu computador.">
+  <meta property="og:image" content="https://btc-view.joaovictornsv.dev/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="btc-view: Descubra seu preço médio de bitcoin. Compras desenhadas como quadrados em torno de uma faixa amarela, o preço médio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/archivo-latin-wdth-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/landing.js"></script>
+</head>
+<body class="landing">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="28" height="28">btc-view</a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#seguranca">É seguro?</a>
+        <a href="#como-usar">Como usar</a>
+        <a class="nav-cta" href="ver.html">Abrir painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="field">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <h1>Descubra seu preço médio de bitcoin.</h1>
+          <p class="lead">A corretora não mostra quanto você pagou, em média, pelo seu BTC. O btc-view calcula isso a partir do seu extrato da Binance ou da Bipa, junto com quanto você investiu e se está no lucro.</p>
+          <div class="actions">
+            <a class="btn primary" href="ver.html">Ver meu preço médio</a>
+            <a class="btn ghost" href="ver.html#exemplo">Testar com um exemplo</a>
+          </div>
+          <ul class="checks">
+            <li>Grátis e sem cadastro</li>
+            <li>Seu arquivo não sai do seu computador</li>
+            <li>Código aberto</li>
+          </ul>
+        </div>
+
+        <figure class="sample">
+          <figcaption><strong>Exemplo.</strong> Os seus aparecem depois que você envia o arquivo.</figcaption>
+          <svg class="construct" viewBox="0 0 492 300" role="img" aria-labelledby="construct-title">
+            <title id="construct-title">Exemplo: doze compras mensais de bitcoin em 2025, cada uma um quadrado na altura do preço pago, com área proporcional à quantidade. A faixa amarela é o preço médio, R$ 401.429.</title>
+            <line class="g" x1="0" x2="492" y1="233" y2="233"/>
+            <text class="gl" x="0" y="227">350 mil</text>
+            <line class="g" x1="0" x2="492" y1="75" y2="75"/>
+            <text class="gl" x="0" y="69">450 mil</text>
+            <rect class="avg" x="0" y="149" width="492" height="6"/>
+            <rect class="avg" x="0" y="4" width="24" height="6"/>
+            <text class="avg-label" x="32" y="13">preço médio R$ 401.429</text>
+            <g class="buys" transform="translate(52 0)">
+              <rect x="10" y="201" width="23" height="23"><title>jan/25: 0,00165517 BTC a R$ 362.500</title></rect>
+              <rect x="38" y="216" width="40" height="40"><title>fev/25: 0,00517241 BTC a R$ 348.000</title></rect>
+              <rect x="82" y="170" width="24" height="24"><title>mar/25: 0,00183246 BTC a R$ 382.000</title></rect>
+              <rect x="110" y="123" width="39" height="39"><title>abr/25: 0,00491400 BTC a R$ 407.000</title></rect>
+              <rect x="153" y="105" width="26" height="26"><title>mai/25: 0,00212802 BTC a R$ 422.928</title></rect>
+              <rect x="188" y="141" width="28" height="28"><title>jun/25: 0,00250313 BTC a R$ 399.500</title></rect>
+              <rect x="218" y="176" width="40" height="40"><title>jul/25: 0,00509383 BTC a R$ 373.000</title></rect>
+              <rect x="262" y="115" width="24" height="24"><title>ago/25: 0,00191847 BTC a R$ 417.000</title></rect>
+              <rect x="300" y="47" width="21" height="21"><title>set/25: 0,00140845 BTC a R$ 461.500</title></rect>
+              <rect x="330" y="70" width="32" height="32"><title>out/25: 0,00338600 BTC a R$ 443.000</title></rect>
+              <rect x="368" y="96" width="29" height="29"><title>nov/25: 0,00280702 BTC a R$ 427.500</title></rect>
+              <rect x="405" y="49" width="26" height="26"><title>dez/25: 0,00218103 BTC a R$ 458.500</title></rect>
+            </g>
+            <g class="months" aria-hidden="true" transform="translate(52 0)">
+              <text x="22" y="288">jan</text><text x="166" y="288">mai</text><text x="274" y="288">ago</text><text x="418" y="288">dez</text>
+            </g>
+          </svg>
+          <dl class="figures">
+            <div><dt>Seu bitcoin</dt><dd>0,03500000 BTC</dd></div>
+            <div class="key"><dt>Preço médio</dt><dd>R$ 401.429</dd></div>
+            <div><dt>Total investido</dt><dd>R$ 14.050,00</dd></div>
+            <div><dt>Valor hoje</dt><dd>R$ 16.240,00</dd></div>
+            <div><dt>Lucro se vendesse hoje</dt><dd class="pos">+R$ 2.190,00 (+15,6%)</dd></div>
+          </dl>
+        </figure>
+      </div>
+    </div>
+
+    <section class="section" id="seguranca" aria-labelledby="seg-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="seg-title">Antes de começar</h2>
+          <p class="sub">As duas perguntas que todo mundo faz, respondidas em poucas linhas.</p>
+        </header>
+        <div class="trust">
+          <article class="trust-item" aria-labelledby="safe-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <h3 id="safe-title">É seguro?</h3>
+            <p class="answer">Seu arquivo nunca sai do seu computador.</p>
+            <p>As contas são feitas aqui mesmo, no seu navegador. Não existe servidor recebendo seus dados, não tem cadastro e nada fica salvo: fechou a aba, apagou.</p>
+            <p class="tryit"><strong>Teste você mesmo:</strong> abra o painel, desligue a internet (modo avião) e envie o arquivo. Funciona igual, porque nada precisa ser enviado.</p>
+            <details class="more">
+              <summary>Saiba mais</summary>
+              <h4>O que é código aberto?</h4>
+              <p>Todo o código do btc-view é público, como uma receita que qualquer pessoa pode ler. Não tem nada escondido, e qualquer programador pode conferir o que a página faz com o seu arquivo.</p>
+              <p><a href="https://github.com/joaovictornsv/btc-view">Ver o código do btc-view</a></p>
+              <h4>Não sabe ler código? Peça para uma IA conferir.</h4>
+              <p>Copie o texto abaixo e cole no ChatGPT, Claude ou Gemini.</p>
+              <div class="prompt">
+                <pre id="ai-prompt">Analise o código do site btc-view em https://github.com/joaovictornsv/btc-view e me responda em linguagem simples, para quem não é programador:
+1. O arquivo que eu envio sai do meu computador ou é enviado para algum servidor?
+2. O site salva, rastreia ou compartilha algum dado meu?
+3. O site se conecta a algum outro site ou usa scripts de terceiros?
+4. As contas de preço médio e lucro parecem corretas?
+Para cada resposta, mostre em qual arquivo e trecho do código você viu isso.</pre>
+                <button type="button" class="btn small" id="copy-prompt" data-target="ai-prompt" hidden>Copiar</button>
+              </div>
+              <p class="fine">Funciona melhor em assistentes que conseguem abrir links.</p>
+              <h4>Detalhes técnicos</h4>
+              <ul>
+                <li>Sem cookies, sem armazenamento no navegador, sem analytics e sem scripts de terceiros.</li>
+                <li>A página só baixa o próprio código e um arquivo de preços que é igual para todo mundo, então ninguém fica sabendo quais datas importam para você.</li>
+                <li>A política de segurança da página (CSP) proíbe o navegador de se conectar a qualquer outro site.</li>
+              </ul>
+            </details>
+          </article>
+
+          <article class="trust-item" id="confiavel" aria-labelledby="reliable-title">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="3" width="14" height="18"/><path d="M8.5 7h7"/><path d="M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01" stroke-width="2.6"/></svg>
+            <h3 id="reliable-title">Os números são confiáveis?</h3>
+            <p class="answer">É só matemática, e a gente mostra a conta.</p>
+            <p>A Bipa informa quanto você pagou em cada compra, e usamos esse valor. A Binance informa quanto BTC você comprou, mas não por quanto; aí usamos o preço real negociado na Binance naquela mesma hora. Depois é a conta do preço médio: cada compra soma, cada venda tira.</p>
+            <p>No painel, cada número tem um <span class="info-sample" aria-hidden="true">i</span> explicando de onde veio. Nos valores estimados, taxas não entram, então o seu custo real tende a ser um pouco maior. É uma estimativa honesta, não um comprovante.</p>
+            <details class="more">
+              <summary>Saiba mais</summary>
+              <h4>Preço da hora</h4>
+              <p>Quando o extrato não traz o valor em reais, como o da Binance, a transação recebe o preço médio negociado na Binance naquela hora (VWAP, a média ponderada pelo volume). A diferença para o preço do minuto exato fica, em média, abaixo de 0,5%. Spread e taxas não entram.</p>
+              <h4>Preço médio</h4>
+              <p>Compras somam BTC e custo. Vendas tiram BTC pelo preço médio daquele momento e geram lucro ou prejuízo. Saques para a sua carteira só mudam o BTC de lugar.</p>
+              <h4>Desde a última venda</h4>
+              <p>Se você já vendeu, o painel também mostra a rodada atual: o que sobrou da última venda, pelo custo médio daquele momento, mais o que você comprou depois.</p>
+              <h4>Contas conferidas</h4>
+              <p>Os valores são calculados com números decimais exatos, sem erros de arredondamento, e o código tem testes automáticos que conferem as contas a cada mudança.</p>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" id="como-usar" aria-labelledby="use-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="use-title">Como usar</h2>
+          <p class="sub">Três passos. Você só precisa do extrato da Binance ou da Bipa.</p>
+        </header>
+        <ol class="how">
+          <li>
+            <h3>Baixe seu extrato</h3>
+            <p>Na Binance, abra <strong>Carteira → Histórico de transações → Exportar</strong>. Na Bipa, exporte o <strong>extrato</strong> pelo app. Escolha o formato <strong>CSV</strong> e o período desde a sua primeira compra de BTC.</p>
+          </li>
+          <li>
+            <h3>Envie o arquivo aqui</h3>
+            <p>Abra o painel e arraste o arquivo. A corretora é reconhecida pelo formato, e dá para trocar se estiver errada. Se o período veio em vários arquivos, envie todos juntos.</p>
+          </li>
+          <li>
+            <h3>Veja seus números</h3>
+            <p>Preço médio, quanto você investiu, quanto vale hoje e se está no lucro, com gráficos e todas as suas compras.</p>
+          </li>
+        </ol>
+        <div class="how-foot">
+          <div class="actions">
+            <a class="btn primary" href="ver.html">Abrir o painel</a>
+            <a class="btn ghost" href="ver.html#exemplo">Testar com um exemplo</a>
+          </div>
+          <details class="more export-details">
+            <summary>Detalhes da exportação</summary>
+            <ul>
+              <li>Na Binance, em inglês, o caminho é <em>Wallet → Transaction History → Export</em>. Escolha <strong>Histórico de transações</strong> (<em>Transaction History</em>), não outro relatório.</li>
+              <li>Se a Binance limitar o tamanho do período, exporte em partes (por exemplo, um arquivo por ano) e envie todos de uma vez. Linhas repetidas entre arquivos contam uma vez só.</li>
+              <li>A Binance pode levar um tempo para preparar o arquivo. Espere ele ficar pronto e baixe.</li>
+              <li>O nome do arquivo da Binance vem com o fuso, como <code>(UTC-3)</code>. Usamos isso para acertar os horários; dá para trocar no painel. O extrato da Bipa usa o horário de Brasília.</li>
+              <li>Você pode enviar arquivos da Binance e da Bipa juntos. O painel soma tudo e mostra quanto BTC está em cada corretora.</li>
+              <li>O extrato traz todas as movimentações da conta. O btc-view usa só as linhas de BTC.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <h2 id="faq-title">Perguntas frequentes</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Posso usar isso para o imposto de renda?</summary>
+            <p>Não diretamente. Na Binance, o custo é estimado pelo preço de mercado, sem as taxas e o valor exato que você pagou. Na Bipa usamos o valor do extrato, mas o painel não faz apuração de imposto. Use como referência, não como comprovante.</p>
+          </details>
+          <details>
+            <summary>É grátis? Qual é a pegadinha?</summary>
+            <p>É grátis e não tem pegadinha: sem anúncios, sem cadastro e sem coleta de dados. É um projeto independente e de código aberto.</p>
+          </details>
+          <details>
+            <summary>Funciona com outras corretoras?</summary>
+            <p>Por enquanto, Binance e Bipa. Outras corretoras estão nos planos.</p>
+          </details>
+          <details>
+            <summary>Por que meu painel aparece em dólar?</summary>
+            <p>Os preços de mercado vêm da Binance, que negocia BTC em reais desde 13/10/2020. Se o seu histórico tem transações anteriores, não existe preço em reais para elas, e o painel inteiro passa a ser mostrado em dólar para não misturar moedas no mesmo preço médio.</p>
+          </details>
+          <details>
+            <summary>Fiz depósitos de BTC. Como eles entram?</summary>
+            <p>Por padrão, como uma compra ao preço da hora. Se o depósito foi BTC voltando da sua própria carteira, marque "voltou da minha carteira" na tabela de transações: aí ele não muda o seu custo.</p>
+          </details>
+          <details>
+            <summary>O preço de hoje está atualizado?</summary>
+            <p>O arquivo de preços é atualizado uma vez por dia. O painel mostra a data e a hora do preço usado.</p>
+          </details>
+          <details>
+            <summary>Algumas operações aparecem como "não reconhecidas".</summary>
+            <p>O btc-view entende compras, vendas, conversões, depósitos e saques. Outras operações, como aplicações no Simple Earn da Binance ou negociações no mercado spot, ficam de fora e aparecem listadas num aviso logo abaixo do resumo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-brand"><img src="img/favicon.svg" alt="" width="20" height="20">btc-view</p>
+      <div>
+        <p>Código aberto, licença MIT. Os valores são estimativas e não são recomendação de investimento.</p>
+        <p>Não é afiliado à Binance nem à Bipa.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

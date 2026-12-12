@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seu painel · btc-view</title>
+  <meta name="description" content="Envie o extrato da Binance ou da Bipa e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://btc-view.joaovictornsv.dev/ver.html">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="btc-view">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://btc-view.joaovictornsv.dev/ver.html">
+  <meta property="og:title" content="Seu painel de bitcoin · btc-view">
+  <meta property="og:description" content="Envie o extrato da Binance ou da Bipa e veja seu preço médio de bitcoin, quanto investiu e se está no lucro. Tudo acontece no seu navegador.">
+  <meta property="og:image" content="https://btc-view.joaovictornsv.dev/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="btc-view: Descubra seu preço médio de bitcoin. Compras desenhadas como quadrados em torno de uma faixa amarela, o preço médio.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1d3fd6">
+  <link rel="preload" href="fonts/archivo-latin-wdth-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="app">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./"><img src="img/favicon.svg" alt="" width="28" height="28">btc-view</a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="./#seguranca">É seguro?</a>
+        <a href="./#como-usar">Como usar</a>
+        <a href="ver.html" aria-current="page">Painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="main">
+    <!-- 1. Upload -->
+    <section class="field upload-field" id="upload" aria-labelledby="upload-title">
+      <div class="wrap upload">
+      <h1 id="upload-title">Envie seu extrato da Binance ou da Bipa</h1>
+      <p>É o arquivo de <strong>Histórico de transações</strong> da Binance ou o <strong>extrato</strong> da Bipa, em CSV. Reconhecemos a corretora pelo formato do arquivo. Se ele veio dividido em vários arquivos, envie todos de uma vez.</p>
+
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept=".csv,text/csv" multiple>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></svg>
+        <strong>Arraste o arquivo aqui</strong>
+        <span class="muted">ou <u>clique para escolher</u></span>
+      </label>
+
+      <p class="privacy-badge">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"><rect x="5" y="11" width="14" height="10"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <span><strong>Lido só no seu navegador.</strong> Nada é enviado e nada fica salvo: fechou a aba, apagou.</span>
+      </p>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+      <div id="upload-error"></div>
+
+      <div class="row">
+        <button type="button" class="btn ghost" id="example">Testar com um exemplo</button>
+      </div>
+
+      <details class="more where">
+        <summary>Onde encontro esse arquivo?</summary>
+        <h3>Binance</h3>
+        <ol>
+          <li>No site da Binance, abra <strong>Carteira → Histórico de transações</strong> (em inglês, <em>Wallet → Transaction History</em>).</li>
+          <li>Clique em <strong>Exportar</strong>, escolha <strong>CSV</strong> e o período desde a sua primeira compra de BTC.</li>
+          <li>Espere a Binance preparar o arquivo, baixe e arraste aqui.</li>
+        </ol>
+        <p class="muted">Se a Binance limitar o período, exporte em partes (um arquivo por ano, por exemplo) e envie todos juntos.</p>
+        <h3>Bipa</h3>
+        <ol>
+          <li>No app da Bipa, abra o <strong>extrato</strong> e peça a exportação em <strong>CSV</strong>.</li>
+          <li>Escolha os meses desde a sua primeira compra de BTC, baixe e arraste aqui.</li>
+        </ol>
+        <p class="muted"><a href="./#como-usar">Mais detalhes</a></p>
+      </details>
+      </div>
+    </section>
+
+    <!-- 2. Panel -->
+    <div class="wrap panel" id="panel" hidden>
+      <div class="filebar">
+        <span class="files" id="files-summary"></span>
+        <details class="settings" id="settings">
+          <summary>Ajustes</summary>
+          <div class="settings-body">
+            <div id="exchange-slot"></div>
+            <label for="tz">Fuso horário do arquivo</label>
+            <span id="tz-slot"></span>
+            <p class="muted" id="tz-source"></p>
+          </div>
+        </details>
+        <button type="button" class="btn secondary small" id="clear">Apagar e enviar outro</button>
+      </div>
+
+      <div id="alerts"></div>
+
+      <p class="lede" id="lede"></p>
+
+      <div class="toolbar">
+        <div class="group">
+          <div class="segmented" role="group" aria-label="Período" id="view-toggle">
+            <button type="button" data-view="all" aria-pressed="true">Todo o histórico</button>
+            <button type="button" data-view="cycle" aria-pressed="false">Desde a última venda</button>
+          </div>
+          <span id="view-info"></span>
+          <div class="segmented" role="group" aria-label="Moeda" id="cur-toggle">
+            <button type="button" data-cur="BRL" aria-pressed="true">BRL</button>
+            <button type="button" data-cur="USD" aria-pressed="false">USD</button>
+          </div>
+          <span id="cur-info"></span>
+        </div>
+      </div>
+
+      <div class="cards" id="cards"></div>
+
+      <div id="notes"></div>
+
+      <section class="block" id="cycle-block" hidden aria-labelledby="cycle-title">
+        <h2 id="cycle-title">Ciclo atual</h2>
+        <p class="desc" id="cycle-desc"></p>
+        <div class="table-wrap"><table id="cycle-table"></table></div>
+      </section>
+
+      <details class="collapsible" id="cycles-block" hidden>
+        <summary>Ciclos anteriores <span class="muted" id="cycles-count"></span></summary>
+        <div class="table-wrap"><table id="cycles-table"></table></div>
+      </details>
+
+      <section class="block" aria-labelledby="price-title">
+        <h2 id="price-title">Preço do BTC e as suas compras</h2>
+        <p class="takeaway" id="price-takeaway"></p>
+        <p class="desc">Fechamento diário. Cada ponto é uma transação que adicionou BTC, com tamanho pela quantidade. Pontos abaixo do fim da linha (o preço de hoje) estão no lucro.</p>
+        <div class="legend">
+          <span><i class="sw price"></i>Preço do BTC</span>
+          <span><i class="sw dot buy"></i>Suas compras</span>
+          <span><i class="sw dot sell"></i>Suas vendas</span>
+          <span><i class="sw dash"></i>Seu preço médio</span>
+        </div>
+        <div class="chart" id="chart-price"></div>
+      </section>
+
+      <section class="block" aria-labelledby="value-title">
+        <h2 id="value-title">Investido × valor de mercado</h2>
+        <p class="takeaway" id="value-takeaway"></p>
+        <p class="desc">Custo do BTC que você tinha em cada dia, contra quanto ele valia naquele dia.</p>
+        <div class="legend">
+          <span><i class="sw cost"></i>Investido</span>
+          <span><i class="sw price"></i>Valor de mercado</span>
+        </div>
+        <div class="chart" id="chart-value"></div>
+      </section>
+
+      <section class="block" aria-labelledby="tx-title">
+        <h2 id="tx-title">Transações</h2>
+        <p class="desc">Cada operação com BTC, comparada com o preço de hoje.</p>
+        <div class="filters">
+          <label><input type="checkbox" id="only-buys"> Só compras</label>
+          <span id="tx-count"></span>
+        </div>
+        <div class="table-wrap tall"><table id="tx-table"></table></div>
+      </section>
+
+      <section class="block" id="como-calculamos" aria-labelledby="method-title">
+        <h2 id="method-title">Como os números são calculados</h2>
+        <p class="desc">As mesmas regras explicadas nos ícones <span class="info-sample" aria-hidden="true">i</span> ao lado de cada número.</p>
+        <div class="method" id="method"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p id="price-footer">Preços da Binance (BTC/BRL e BTC/USDT), atualizados uma vez por dia.</p>
+      <p>Código aberto, licença MIT. Os valores são estimativas e não são recomendação de investimento.</p>
+    </div>
+  </footer>
+</body>
+</html>

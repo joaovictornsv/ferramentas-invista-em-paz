@@ -1,0 +1,15 @@
+{
+  "name": "btc-view",
+  "private": true,
+  "type": "module",
+  "description": "Painel do seu BTC a partir do histórico de transações da Binance ou do extrato da Bipa, calculado no navegador.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "python3 -m http.server 8080 --directory web",
+    "prices": "node scripts/update-prices.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
