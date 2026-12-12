@@ -10,6 +10,8 @@ Repository: https://github.com/joaovictornsv/ferramentas-invista-em-paz
 | `/ibkr-ir/` | IRPF report from the Interactive Brokers statement | `ibkr-ir/` |
 | `/btc-view/` | Average BTC price from Binance or Bipa | `btc-view/` |
 | `/comprar-ou-alugar/` | Buy or rent a home | `comprar-ou-alugar/` |
+| `/estudos/etica/` | Study: ethics ranking of 103 companies | `estudos/etica/` |
+| `/estudos/brasil-exterior/` | Study: investing in Brazil or abroad | `estudos/brasil-exterior/` |
 
 Every tool runs in the browser. There is no build step: each folder is served as it is.
 
@@ -19,6 +21,9 @@ Every tool runs in the browser. There is no build step: each folder is served as
 site/                  landing page (no JS), its icons and og.png (1200x630)
 ibkr-ir/, btc-view/    each with web/ (what is served), tests/ and their own README/TECH_README
 comprar-ou-alugar/     one HTML file plus icons
+estudos/               study pages (static HTML, no JS), estudos.css, img/ (SVG charts, share images)
+estudos/_dados/        the numbers behind the charts (in git, not in the image)
+scripts/estudos-graficos.mjs  rebuilds estudos/img/*.svg from estudos/_dados/ (run by hand: node scripts/estudos-graficos.mjs)
 nginx/default.conf     one server; each tool's path keeps its own headers
 nginx/snippets/        the CSP and security headers of each tool
 Dockerfile             nginx:1.27-alpine, copies each tool to its path
@@ -42,7 +47,8 @@ Each tool keeps the exact CSP it had as a separate site, set per path in `nginx/
 - landing: no scripts, only its own files;
 - `btc-view`: only its own files, no outside calls;
 - `ibkr-ir`: its own files plus `connect-src https://olinda.bcb.gov.br` (PTAX);
-- `comprar-ou-alugar`: inline CSS/JS plus Google Fonts.
+- `comprar-ou-alugar`: inline CSS/JS plus Google Fonts;
+- `estudos`: same as the landing (no scripts, no inline styles, so charts are SVG files, never `style=""`).
 
 In nginx, an `add_header` inside a `location` drops every header set outside it. That is why each nested
 location includes its tool's snippet again. When you add a location, include the snippet, then run `scripts/smoke.sh`.
