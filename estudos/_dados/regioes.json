@@ -1,0 +1,96 @@
+{
+ "fonte": "resultado_v5.pdf (Estevão), último preço 30/10/2026. Valores digitados a partir do PDF.",
+ "ranking1": [
+  {"regiao": "Brasil", "final": "R$ 5,15 mi", "mult": "16,0x", "tir": 17.1, "tir_usd": null, "real": null, "parado": null, "nota": "ipo"},
+  {"regiao": "EUA", "final": "R$ 38,25 mi", "mult": "118,8x", "tir": 28.3, "tir_usd": 23.5, "real": 21.2, "parado": "R$ 16,72 mi"},
+  {"regiao": "Ásia", "final": "R$ 9,55 mi", "mult": "29,7x", "tir": 20.6, "tir_usd": 15.8, "real": 13.9, "parado": "R$ 5,23 mi"},
+  {"regiao": "Europa", "final": "R$ 15,81 mi", "mult": "49,1x", "tir": 23.4, "tir_usd": 18.6, "real": 16.6, "parado": "R$ 6,95 mi"},
+  {"regiao": "África", "final": "R$ 6,76 mi", "mult": "21,0x", "tir": 18.6, "tir_usd": 13.9, "real": 12.1, "parado": "R$ 6,14 mi"},
+  {"regiao": "Oceania", "final": "R$ 38,19 mi", "mult": "118,6x", "tir": 28.3, "tir_usd": 23.5, "real": 21.2, "parado": "R$ 15,78 mi"},
+  {"regiao": "Ibovespa", "final": "R$ 1,37 mi", "mult": "4,3x", "tir": 9.5, "tir_usd": 4.8, "real": 3.6, "parado": null, "indice": true},
+  {"regiao": "S&P 500", "final": "R$ 4,47 mi", "mult": "13,9x", "tir": 16.3, "tir_usd": 11.6, "real": 10.0, "parado": "R$ 1,97 mi", "indice": true}
+ ],
+ "brasil_pre_ipo": {"final": "R$ 8,84 mi", "mult": "27,5x", "tir": 20.1, "real": 13.5},
+ "ranking2": [
+  {"regiao": "Brasil", "removidas": "Raia Drogasil, WEG, Lojas Renner", "final": "R$ 3,08 mi", "mult": "9,6x", "tir": 14.2, "real": 8.0},
+  {"regiao": "EUA", "removidas": "Monster, O'Reilly, Tractor Supply", "final": "R$ 12,34 mi", "mult": "38,3x", "tir": 22.0, "real": 15.3},
+  {"regiao": "Ásia", "removidas": "TSMC, Fast Retailing, Capcom", "final": "R$ 5,77 mi", "mult": "17,9x", "tir": 17.7, "real": 11.3},
+  {"regiao": "Europa", "removidas": "Lotus Bakeries, ASML, Reply", "final": "R$ 6,61 mi", "mult": "20,5x", "tir": 18.5, "real": 12.0},
+  {"regiao": "África", "removidas": "Naspers, Shoprite, Remgro", "final": "R$ 4,72 mi", "mult": "14,6x", "tir": 16.6, "real": 10.2},
+  {"regiao": "Oceania", "removidas": "Pro Medicus, REA Group, Technology One", "final": "R$ 5,56 mi", "mult": "17,3x", "tir": 17.5, "real": 11.1}
+ ],
+ "acoes": {
+  "Brasil": [
+   {"nome": "Raia Drogasil", "desde": "06/2000", "tir": 28.6, "mult": "114,7x", "pre_ipo": true},
+   {"nome": "WEG", "desde": "01/2000", "tir": 24.2, "mult": "57,5x"},
+   {"nome": "Lojas Renner", "desde": "03/2000", "tir": 18.7, "mult": "20,7x", "pre_ipo": true},
+   {"nome": "Itaú", "desde": "01/2000", "tir": 16.2, "mult": "13,6x"},
+   {"nome": "Porto Seguro", "desde": "11/2004", "tir": 15.8, "mult": "7,5x"},
+   {"nome": "Dimed (Panvel)", "desde": "01/2000", "tir": 14.8, "mult": "10,6x"},
+   {"nome": "Engie Brasil", "desde": "01/2000", "tir": 14.0, "mult": "9,2x"},
+   {"nome": "Vale", "desde": "01/2000", "tir": 13.5, "mult": "8,5x"},
+   {"nome": "Banco do Brasil", "desde": "01/2000", "tir": 13.2, "mult": "8,1x"},
+   {"nome": "Bradesco", "desde": "01/2000", "tir": 10.4, "mult": "5,0x"}
+  ],
+  "EUA": [
+   {"nome": "Monster", "desde": "01/2000", "tir": 39.1, "mult": "776,8x"},
+   {"nome": "O'Reilly", "desde": "01/2000", "tir": 25.8, "mult": "76,0x"},
+   {"nome": "Tractor Supply", "desde": "01/2000", "tir": 25.1, "mult": "66,9x"},
+   {"nome": "Casey's", "desde": "01/2000", "tir": 23.8, "mult": "53,0x"},
+   {"nome": "Costco", "desde": "01/2000", "tir": 22.3, "mult": "40,4x"},
+   {"nome": "Microsoft", "desde": "01/2000", "tir": 22.3, "mult": "40,2x"},
+   {"nome": "TJX", "desde": "01/2000", "tir": 22.2, "mult": "39,8x"},
+   {"nome": "Balchem", "desde": "01/2000", "tir": 21.4, "mult": "34,7x"},
+   {"nome": "Fastenal", "desde": "01/2000", "tir": 20.9, "mult": "31,3x"},
+   {"nome": "Copart", "desde": "01/2000", "tir": 20.4, "mult": "28,8x"}
+  ],
+  "Ásia": [
+   {"nome": "TSMC", "desde": "01/2000", "tir": 27.7, "mult": "106,8x"},
+   {"nome": "Fast Retailing", "desde": "01/2000", "tir": 20.9, "mult": "31,3x"},
+   {"nome": "Capcom", "desde": "01/2001", "tir": 20.5, "mult": "25,2x"},
+   {"nome": "Obic", "desde": "01/2001", "tir": 19.0, "mult": "19,5x"},
+   {"nome": "Wuliangye", "desde": "01/2000", "tir": 18.8, "mult": "21,7x"},
+   {"nome": "HDFC Bank", "desde": "01/2000", "tir": 18.2, "mult": "19,4x"},
+   {"nome": "Keyence", "desde": "01/2001", "tir": 18.2, "mult": "17,0x"},
+   {"nome": "Hoya", "desde": "01/2001", "tir": 17.4, "mult": "15,0x"},
+   {"nome": "Sysmex", "desde": "01/2001", "tir": 14.5, "mult": "9,2x"},
+   {"nome": "Nintendo", "desde": "01/2001", "tir": 13.6, "mult": "7,8x"}
+  ],
+  "Europa": [
+   {"nome": "Lotus Bakeries", "desde": "05/2000", "tir": 31.7, "mult": "198,5x"},
+   {"nome": "ASML", "desde": "01/2000", "tir": 26.5, "mult": "85,8x"},
+   {"nome": "Reply", "desde": "12/2000", "tir": 24.4, "mult": "49,8x"},
+   {"nome": "Ringkjøbing", "desde": "01/2001", "tir": 22.9, "mult": "38,0x"},
+   {"nome": "Hermès", "desde": "01/2000", "tir": 20.4, "mult": "29,1x"},
+   {"nome": "Novo Nordisk", "desde": "01/2001", "tir": 19.3, "mult": "19,9x"},
+   {"nome": "Halma", "desde": "01/2000", "tir": 18.7, "mult": "21,1x"},
+   {"nome": "Lindt", "desde": "01/2000", "tir": 16.6, "mult": "14,5x"},
+   {"nome": "L'Oréal", "desde": "01/2000", "tir": 15.2, "mult": "11,4x"},
+   {"nome": "RELX", "desde": "01/2000", "tir": 12.0, "mult": "6,5x"}
+  ],
+  "África": [
+   {"nome": "Naspers", "desde": "01/2000", "tir": 24.3, "mult": "58,3x"},
+   {"nome": "Shoprite", "desde": "01/2000", "tir": 19.6, "mult": "24,8x"},
+   {"nome": "Remgro", "desde": "01/2000", "tir": 19.5, "mult": "24,4x"},
+   {"nome": "Mr Price", "desde": "01/2000", "tir": 18.9, "mult": "22,2x"},
+   {"nome": "Clicks", "desde": "01/2000", "tir": 17.8, "mult": "18,1x"},
+   {"nome": "FirstRand", "desde": "01/2000", "tir": 17.7, "mult": "17,7x"},
+   {"nome": "Discovery", "desde": "01/2000", "tir": 16.1, "mult": "13,5x"},
+   {"nome": "AVI", "desde": "01/2000", "tir": 15.5, "mult": "11,9x"},
+   {"nome": "Standard Bank", "desde": "01/2000", "tir": 14.9, "mult": "10,8x"},
+   {"nome": "Absa", "desde": "01/2000", "tir": 13.3, "mult": "8,2x"}
+  ],
+  "Oceania": [
+   {"nome": "Pro Medicus", "desde": "11/2000", "tir": 37.4, "mult": "458,9x"},
+   {"nome": "REA Group", "desde": "01/2000", "tir": 36.7, "mult": "513,9x"},
+   {"nome": "Technology One", "desde": "01/2000", "tir": 27.0, "mult": "94,2x"},
+   {"nome": "CSL", "desde": "01/2000", "tir": 19.5, "mult": "24,7x"},
+   {"nome": "Macquarie", "desde": "01/2000", "tir": 19.4, "mult": "23,9x"},
+   {"nome": "Wesfarmers", "desde": "01/2000", "tir": 19.0, "mult": "22,6x"},
+   {"nome": "Computershare", "desde": "01/2000", "tir": 18.0, "mult": "18,9x"},
+   {"nome": "CBA", "desde": "01/2000", "tir": 17.6, "mult": "17,4x"},
+   {"nome": "Cochlear", "desde": "01/2000", "tir": 12.7, "mult": "7,4x"},
+   {"nome": "Sonic Healthcare", "desde": "01/2000", "tir": 11.6, "mult": "6,1x"}
+  ]
+ }
+}

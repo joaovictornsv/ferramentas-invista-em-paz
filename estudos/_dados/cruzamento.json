@@ -1,0 +1,450 @@
+{
+ "nota": "TIR em reais com R$ 1.000 por mês desde jan/2000 (ou desde o início indicado). p3 = parte 3 (último preço 30/10/2026); p2 = parte 2 (28/10/2026).",
+ "rotulos": [
+  "Monster",
+  "Lotus Bakeries",
+  "Vale"
+ ],
+ "empresas": [
+  {
+   "nome": "WEG",
+   "grupo": "B3",
+   "ticker": "WEGE3",
+   "faixa": "atencao",
+   "tir": 24.2,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Itaú",
+   "grupo": "B3",
+   "ticker": "ITUB3",
+   "faixa": "alto",
+   "tir": 16.2,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Porto Seguro",
+   "grupo": "B3",
+   "ticker": "PSSA3",
+   "faixa": "atencao",
+   "tir": 15.8,
+   "desde": "2004",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Panvel",
+   "grupo": "B3",
+   "ticker": "PNVL3",
+   "faixa": "atencao",
+   "tir": 14.8,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Engie Brasil",
+   "grupo": "B3",
+   "ticker": "EGIE3",
+   "faixa": "atencao",
+   "tir": 14.0,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Vale",
+   "grupo": "B3",
+   "ticker": "VALE3",
+   "faixa": "incompativel",
+   "tir": 13.5,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Banco do Brasil",
+   "grupo": "B3",
+   "ticker": "BBAS3",
+   "faixa": "alto",
+   "tir": 13.2,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Lojas Renner",
+   "grupo": "B3",
+   "ticker": "LREN3",
+   "faixa": "alto",
+   "tir": 18.7,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": "pre_ipo"
+  },
+  {
+   "nome": "Raia Drogasil",
+   "grupo": "B3",
+   "ticker": "RADL3",
+   "faixa": "atencao",
+   "tir": 15.3,
+   "desde": "2007",
+   "fonte": "p2",
+   "nota": "ipo"
+  },
+  {
+   "nome": "Fras-le",
+   "grupo": "B3",
+   "ticker": "FRAS3",
+   "faixa": "baixo",
+   "tir": 21.3,
+   "desde": "2014",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Equatorial",
+   "grupo": "B3",
+   "ticker": "EQTL3",
+   "faixa": "atencao",
+   "tir": 19.0,
+   "desde": "2008",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Totvs",
+   "grupo": "B3",
+   "ticker": "TOTS3",
+   "faixa": "baixo",
+   "tir": 13.6,
+   "desde": "2006",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Monster",
+   "grupo": "EUA",
+   "ticker": "MNST",
+   "faixa": "alto",
+   "tir": 39.1,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "O'Reilly",
+   "grupo": "EUA",
+   "ticker": "ORLY",
+   "faixa": "atencao",
+   "tir": 25.8,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Tractor Supply",
+   "grupo": "EUA",
+   "ticker": "TSCO",
+   "faixa": "atencao",
+   "tir": 25.1,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Costco",
+   "grupo": "EUA",
+   "ticker": "COST",
+   "faixa": "atencao",
+   "tir": 22.3,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Balchem",
+   "grupo": "EUA",
+   "ticker": "BCPC",
+   "faixa": "atencao",
+   "tir": 21.4,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Fastenal",
+   "grupo": "EUA",
+   "ticker": "FAST",
+   "faixa": "atencao",
+   "tir": 20.9,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Copart",
+   "grupo": "EUA",
+   "ticker": "CPRT",
+   "faixa": "atencao",
+   "tir": 20.4,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Apple",
+   "grupo": "EUA",
+   "ticker": "AAPL",
+   "faixa": "alto",
+   "tir": 36.1,
+   "desde": "2000",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Mastercard",
+   "grupo": "EUA",
+   "ticker": "MA",
+   "faixa": "alto",
+   "tir": 29.9,
+   "desde": "2006",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Visa",
+   "grupo": "EUA",
+   "ticker": "V",
+   "faixa": "alto",
+   "tir": 28.2,
+   "desde": "2008",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Cintas",
+   "grupo": "EUA",
+   "ticker": "CTAS",
+   "faixa": "atencao",
+   "tir": 22.8,
+   "desde": "2000",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "Arthur J. Gallagher",
+   "grupo": "EUA",
+   "ticker": "AJG",
+   "faixa": "baixo",
+   "tir": 19.4,
+   "desde": "2000",
+   "fonte": "p2",
+   "nota": null
+  },
+  {
+   "nome": "TSMC",
+   "grupo": "Ásia",
+   "ticker": "TSM",
+   "faixa": "atencao",
+   "tir": 27.7,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Fast Retailing",
+   "grupo": "Ásia",
+   "ticker": "9983",
+   "faixa": "alto",
+   "tir": 20.9,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Capcom",
+   "grupo": "Ásia",
+   "ticker": "9697",
+   "faixa": "atencao",
+   "tir": 20.5,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Obic",
+   "grupo": "Ásia",
+   "ticker": "4684",
+   "faixa": "baixo",
+   "tir": 19.0,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Wuliangye",
+   "grupo": "Ásia",
+   "ticker": "000858",
+   "faixa": "alto",
+   "tir": 18.8,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "HDFC Bank",
+   "grupo": "Ásia",
+   "ticker": "HDFCBANK",
+   "faixa": "atencao",
+   "tir": 18.2,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Keyence",
+   "grupo": "Ásia",
+   "ticker": "6861",
+   "faixa": "atencao",
+   "tir": 18.2,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Hoya",
+   "grupo": "Ásia",
+   "ticker": "7741",
+   "faixa": "atencao",
+   "tir": 17.4,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Sysmex",
+   "grupo": "Ásia",
+   "ticker": "6869",
+   "faixa": "atencao",
+   "tir": 14.5,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Nintendo",
+   "grupo": "Ásia",
+   "ticker": "7974",
+   "faixa": "atencao",
+   "tir": 13.6,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Lotus Bakeries",
+   "grupo": "Europa",
+   "ticker": "LOTB",
+   "faixa": "baixo",
+   "tir": 31.7,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "ASML",
+   "grupo": "Europa",
+   "ticker": "ASML",
+   "faixa": "atencao",
+   "tir": 26.5,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Reply",
+   "grupo": "Europa",
+   "ticker": "REY",
+   "faixa": "baixo",
+   "tir": 24.4,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Ringkjøbing Landbobank",
+   "grupo": "Europa",
+   "ticker": "RILBA",
+   "faixa": "atencao",
+   "tir": 22.9,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Hermès",
+   "grupo": "Europa",
+   "ticker": "RMS",
+   "faixa": "atencao",
+   "tir": 20.4,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Novo Nordisk",
+   "grupo": "Europa",
+   "ticker": "NVO",
+   "faixa": "atencao",
+   "tir": 19.3,
+   "desde": "2001",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Halma",
+   "grupo": "Europa",
+   "ticker": "HLMA",
+   "faixa": "baixo",
+   "tir": 18.7,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "Lindt",
+   "grupo": "Europa",
+   "ticker": "LISN",
+   "faixa": "atencao",
+   "tir": 16.6,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "L'Oréal",
+   "grupo": "Europa",
+   "ticker": "OR",
+   "faixa": "atencao",
+   "tir": 15.2,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  },
+  {
+   "nome": "RELX",
+   "grupo": "Europa",
+   "ticker": "REL",
+   "faixa": "atencao",
+   "tir": 12.0,
+   "desde": "2000",
+   "fonte": "p3",
+   "nota": null
+  }
+ ]
+}

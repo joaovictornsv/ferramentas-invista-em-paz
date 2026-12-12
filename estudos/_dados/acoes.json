@@ -1,0 +1,631 @@
+{
+ "avaliacao": "2026-10-28",
+ "carteiras": {
+  "2000": {
+   "BR": {
+    "investido": 322000.0,
+    "final": 4381400,
+    "multiplo": 13.61,
+    "tir_brl": 0.161968,
+    "tir_usd": 0.115428,
+    "tir_real": 0.098543,
+    "cambio_fixo": null
+   },
+   "EUA": {
+    "investido": 322000.0,
+    "final": 28602187,
+    "multiplo": 88.83,
+    "tir_brl": 0.266811,
+    "tir_usd": 0.219502,
+    "tir_real": 0.196985,
+    "cambio_fixo": 12976023
+   },
+   "IBOV": {
+    "investido": 322000.0,
+    "final": 1395057,
+    "multiplo": 4.33,
+    "tir_brl": 0.095977,
+    "tir_usd": 0.049523,
+    "tir_real": 0.036671,
+    "cambio_fixo": null
+   },
+   "SP500": {
+    "investido": 322000.0,
+    "final": 4503265,
+    "multiplo": 13.99,
+    "tir_brl": 0.163514,
+    "tir_usd": 0.11697,
+    "tir_real": 0.099993,
+    "cambio_fixo": 2010545
+   }
+  },
+  "2010": {
+   "BR": {
+    "investido": 202000.0,
+    "final": 944726,
+    "multiplo": 4.68,
+    "tir_brl": 0.165197,
+    "tir_usd": 0.094572,
+    "tir_real": 0.10414,
+    "cambio_fixo": null
+   },
+   "EUA": {
+    "investido": 202000.0,
+    "final": 3896965,
+    "multiplo": 19.29,
+    "tir_brl": 0.305095,
+    "tir_usd": 0.221491,
+    "tir_real": 0.236049,
+    "cambio_fixo": 1648121
+   },
+   "IBOV": {
+    "investido": 202000.0,
+    "final": 449496,
+    "multiplo": 2.23,
+    "tir_brl": 0.089149,
+    "tir_usd": 0.026577,
+    "tir_real": 0.032533,
+    "cambio_fixo": null
+   },
+   "SP500": {
+    "investido": 202000.0,
+    "final": 1690341,
+    "multiplo": 8.37,
+    "tir_brl": 0.222894,
+    "tir_usd": 0.146674,
+    "tir_real": 0.158518,
+    "cambio_fixo": 795553
+   }
+  },
+  "2020": {
+   "BR": {
+    "investido": 82000.0,
+    "final": 124617,
+    "multiplo": 1.52,
+    "tir_brl": 0.123285,
+    "tir_usd": 0.118344,
+    "tir_real": 0.068179,
+    "cambio_fixo": null
+   },
+   "EUA": {
+    "investido": 82000.0,
+    "final": 154498,
+    "multiplo": 1.88,
+    "tir_brl": 0.186516,
+    "tir_usd": 0.181262,
+    "tir_real": 0.127809,
+    "cambio_fixo": 151414
+   },
+   "IBOV": {
+    "investido": 82000.0,
+    "final": 116330,
+    "multiplo": 1.42,
+    "tir_brl": 0.103064,
+    "tir_usd": 0.098224,
+    "tir_real": 0.049108,
+    "cambio_fixo": null
+   },
+   "SP500": {
+    "investido": 82000.0,
+    "final": 148391,
+    "multiplo": 1.81,
+    "tir_brl": 0.174635,
+    "tir_usd": 0.169439,
+    "tir_real": 0.116604,
+    "cambio_fixo": 145676
+   }
+  }
+ },
+ "acoes": {
+  "2000": {
+   "WEGE3": {
+    "pais": "BR",
+    "inicio": "01/2007",
+    "investido": 238000.0,
+    "final": 2718533,
+    "multiplo": 11.42,
+    "tir_brl": 0.211278
+   },
+   "FRAS3": {
+    "pais": "BR",
+    "inicio": "01/2014",
+    "investido": 154000.0,
+    "final": 672037,
+    "multiplo": 4.36,
+    "tir_brl": 0.212788
+   },
+   "ITUB3": {
+    "pais": "BR",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 4472665,
+    "multiplo": 13.89,
+    "tir_brl": 0.16313
+   },
+   "PSSA3": {
+    "pais": "BR",
+    "inicio": "11/2004",
+    "investido": 264000.0,
+    "final": 2065096,
+    "multiplo": 7.82,
+    "tir_brl": 0.161456
+   },
+   "RADL3": {
+    "pais": "BR",
+    "inicio": "07/2007",
+    "investido": 232000.0,
+    "final": 1231290,
+    "multiplo": 5.31,
+    "tir_brl": 0.153082
+   },
+   "EGIE3": {
+    "pais": "BR",
+    "inicio": "03/2002",
+    "investido": 296000.0,
+    "final": 1788847,
+    "multiplo": 6.04,
+    "tir_brl": 0.126369
+   },
+   "EQTL3": {
+    "pais": "BR",
+    "inicio": "04/2008",
+    "investido": 223000.0,
+    "final": 1672112,
+    "multiplo": 7.5,
+    "tir_brl": 0.19025
+   },
+   "TOTS3": {
+    "pais": "BR",
+    "inicio": "03/2006",
+    "investido": 248000.0,
+    "final": 1204619,
+    "multiplo": 4.86,
+    "tir_brl": 0.13552
+   },
+   "COST": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 12434409,
+    "multiplo": 38.62,
+    "tir_brl": 0.220301
+   },
+   "ORLY": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 24740041,
+    "multiplo": 76.83,
+    "tir_brl": 0.25869
+   },
+   "FAST": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 9858591,
+    "multiplo": 30.62,
+    "tir_brl": 0.207364
+   },
+   "CPRT": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 8784926,
+    "multiplo": 27.28,
+    "tir_brl": 0.200934
+   },
+   "V": {
+    "pais": "EUA",
+    "inicio": "03/2008",
+    "investido": 224000.0,
+    "final": 4886720,
+    "multiplo": 21.82,
+    "tir_brl": 0.281969
+   },
+   "MA": {
+    "pais": "EUA",
+    "inicio": "05/2006",
+    "investido": 246000.0,
+    "final": 9632576,
+    "multiplo": 39.16,
+    "tir_brl": 0.298997
+   },
+   "TSM": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 35067806,
+    "multiplo": 108.91,
+    "tir_brl": 0.278244
+   },
+   "ASML": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 33528344,
+    "multiplo": 104.13,
+    "tir_brl": 0.275723
+   },
+   "CTAS": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 14269919,
+    "multiplo": 44.32,
+    "tir_brl": 0.227975
+   },
+   "AJG": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 7698070,
+    "multiplo": 23.91,
+    "tir_brl": 0.193564
+   },
+   "BCPC": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 10786794,
+    "multiplo": 33.5,
+    "tir_brl": 0.21238
+   },
+   "NVO": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 7383360,
+    "multiplo": 22.93,
+    "tir_brl": 0.191232
+   },
+   "AAPL": {
+    "pais": "EUA",
+    "inicio": "01/2000",
+    "investido": 322000.0,
+    "final": 150391760,
+    "multiplo": 467.06,
+    "tir_brl": 0.361099
+   }
+  },
+  "2010": {
+   "WEGE3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 1704954,
+    "multiplo": 8.44,
+    "tir_brl": 0.223742
+   },
+   "FRAS3": {
+    "pais": "BR",
+    "inicio": "01/2014",
+    "investido": 154000.0,
+    "final": 672037,
+    "multiplo": 4.36,
+    "tir_brl": 0.212788
+   },
+   "ITUB3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 949082,
+    "multiplo": 4.7,
+    "tir_brl": 0.165657
+   },
+   "PSSA3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 952327,
+    "multiplo": 4.71,
+    "tir_brl": 0.165999
+   },
+   "RADL3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 547168,
+    "multiplo": 2.71,
+    "tir_brl": 0.109694
+   },
+   "EGIE3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 461988,
+    "multiplo": 2.29,
+    "tir_brl": 0.092036
+   },
+   "EQTL3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 1234420,
+    "multiplo": 6.11,
+    "tir_brl": 0.191835
+   },
+   "TOTS3": {
+    "pais": "BR",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 553950,
+    "multiplo": 2.74,
+    "tir_brl": 0.110969
+   },
+   "COST": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 3323863,
+    "multiplo": 16.45,
+    "tir_brl": 0.289417
+   },
+   "ORLY": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 3548749,
+    "multiplo": 17.57,
+    "tir_brl": 0.295866
+   },
+   "FAST": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 2013406,
+    "multiplo": 9.97,
+    "tir_brl": 0.240111
+   },
+   "CPRT": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 1986414,
+    "multiplo": 9.83,
+    "tir_brl": 0.238784
+   },
+   "V": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 3206895,
+    "multiplo": 15.88,
+    "tir_brl": 0.28589
+   },
+   "MA": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 3610017,
+    "multiplo": 17.87,
+    "tir_brl": 0.297553
+   },
+   "TSM": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 9621521,
+    "multiplo": 47.63,
+    "tir_brl": 0.39508
+   },
+   "ASML": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 7616875,
+    "multiplo": 37.71,
+    "tir_brl": 0.371627
+   },
+   "CTAS": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 5454103,
+    "multiplo": 27.0,
+    "tir_brl": 0.338352
+   },
+   "AJG": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 2389303,
+    "multiplo": 11.83,
+    "tir_brl": 0.256943
+   },
+   "BCPC": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 1122985,
+    "multiplo": 5.56,
+    "tir_brl": 0.18244
+   },
+   "NVO": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 926771,
+    "multiplo": 4.59,
+    "tir_brl": 0.163275
+   },
+   "AAPL": {
+    "pais": "EUA",
+    "inicio": "01/2010",
+    "investido": 202000.0,
+    "final": 5839648,
+    "multiplo": 28.91,
+    "tir_brl": 0.345135
+   }
+  },
+  "2020": {
+   "WEGE3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 116356,
+    "multiplo": 1.42,
+    "tir_brl": 0.10313
+   },
+   "FRAS3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 159336,
+    "multiplo": 1.94,
+    "tir_brl": 0.195608
+   },
+   "ITUB3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 197908,
+    "multiplo": 2.41,
+    "tir_brl": 0.259778
+   },
+   "PSSA3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 162241,
+    "multiplo": 1.98,
+    "tir_brl": 0.200938
+   },
+   "RADL3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 62328,
+    "multiplo": 0.76,
+    "tir_brl": -0.081923
+   },
+   "EGIE3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 91894,
+    "multiplo": 1.12,
+    "tir_brl": 0.033674
+   },
+   "EQTL3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 108895,
+    "multiplo": 1.33,
+    "tir_brl": 0.083654
+   },
+   "TOTS3": {
+    "pais": "BR",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 97977,
+    "multiplo": 1.19,
+    "tir_brl": 0.052569
+   },
+   "COST": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 157320,
+    "multiplo": 1.92,
+    "tir_brl": 0.191852
+   },
+   "ORLY": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 148812,
+    "multiplo": 1.81,
+    "tir_brl": 0.175469
+   },
+   "FAST": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 160053,
+    "multiplo": 1.95,
+    "tir_brl": 0.196933
+   },
+   "CPRT": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 69344,
+    "multiplo": 0.85,
+    "tir_brl": -0.049893
+   },
+   "V": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 139380,
+    "multiplo": 1.7,
+    "tir_brl": 0.156199
+   },
+   "MA": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 130147,
+    "multiplo": 1.59,
+    "tir_brl": 0.136046
+   },
+   "TSM": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 341610,
+    "multiplo": 4.17,
+    "tir_brl": 0.424545
+   },
+   "ASML": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 225245,
+    "multiplo": 2.75,
+    "tir_brl": 0.298354
+   },
+   "CTAS": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 157183,
+    "multiplo": 1.92,
+    "tir_brl": 0.191596
+   },
+   "AJG": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 127333,
+    "multiplo": 1.55,
+    "tir_brl": 0.129622
+   },
+   "BCPC": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 103800,
+    "multiplo": 1.27,
+    "tir_brl": 0.069562
+   },
+   "NVO": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 66012,
+    "multiplo": 0.81,
+    "tir_brl": -0.064646
+   },
+   "AAPL": {
+    "pais": "EUA",
+    "inicio": "01/2020",
+    "investido": 82000.0,
+    "final": 182232,
+    "multiplo": 2.22,
+    "tir_brl": 0.235293
+   }
+  }
+ }
+}

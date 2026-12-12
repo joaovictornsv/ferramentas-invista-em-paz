@@ -1,0 +1,112 @@
+{
+ "avaliacao": "2026-10-28",
+ "janelas": {
+  "2000": {
+   "inicio": "01/2000",
+   "meses": 322,
+   "investido": 322000.0,
+   "investido_ipca": 737667,
+   "fx_inicio": 1.8024,
+   "fx_fim": 5.342,
+   "fx_medio": 2.75,
+   "sp_cambio_fixo": 2010545,
+   "ibov": {
+    "final": 1395057,
+    "multiplo": 4.33,
+    "tir_brl": 0.095977,
+    "tir_usd": 0.049523,
+    "tir_real": 0.036671
+   },
+   "sp": {
+    "final": 4503265,
+    "multiplo": 13.99,
+    "tir_brl": 0.163514,
+    "tir_usd": 0.11697,
+    "tir_real": 0.099993
+   },
+   "sp_preco": {
+    "final": 3230602,
+    "multiplo": 10.03,
+    "tir_brl": 0.144721,
+    "tir_usd": 0.098211,
+    "tir_real": 0.082364
+   }
+  },
+  "2010": {
+   "inicio": "01/2010",
+   "meses": 202,
+   "investido": 202000.0,
+   "investido_ipca": 325813,
+   "fx_inicio": 1.8748,
+   "fx_fim": 5.342,
+   "fx_medio": 3.18,
+   "sp_cambio_fixo": 795553,
+   "ibov": {
+    "final": 449496,
+    "multiplo": 2.23,
+    "tir_brl": 0.089149,
+    "tir_usd": 0.026577,
+    "tir_real": 0.032533
+   },
+   "sp": {
+    "final": 1690341,
+    "multiplo": 8.37,
+    "tir_brl": 0.222894,
+    "tir_usd": 0.146674,
+    "tir_real": 0.158518
+   },
+   "sp_preco": {
+    "final": 1353691,
+    "multiplo": 6.7,
+    "tir_brl": 0.20097,
+    "tir_usd": 0.12683,
+    "tir_real": 0.13785
+   }
+  },
+  "2020": {
+   "inicio": "01/2020",
+   "meses": 82,
+   "investido": 82000.0,
+   "investido_ipca": 97455,
+   "fx_inicio": 4.2695,
+   "fx_fim": 5.342,
+   "fx_medio": 5.26,
+   "sp_cambio_fixo": 145676,
+   "ibov": {
+    "final": 116330,
+    "multiplo": 1.42,
+    "tir_brl": 0.103064,
+    "tir_usd": 0.098224,
+    "tir_real": 0.049108
+   },
+   "sp": {
+    "final": 148391,
+    "multiplo": 1.81,
+    "tir_brl": 0.174635,
+    "tir_usd": 0.169439,
+    "tir_real": 0.116604
+   },
+   "sp_preco": {
+    "final": 140578,
+    "multiplo": 1.71,
+    "tir_brl": 0.158716,
+    "tir_usd": 0.153599,
+    "tir_real": 0.101592
+   }
+  }
+ },
+ "sens_30_09": {
+  "2000": {
+   "ibov": 0.101551,
+   "sp": 0.161785
+  },
+  "2010": {
+   "ibov": 0.09897,
+   "sp": 0.220274
+  },
+  "2020": {
+   "ibov": 0.131083,
+   "sp": 0.165742
+  }
+ }
+}
