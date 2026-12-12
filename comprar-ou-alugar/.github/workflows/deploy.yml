@@ -1,0 +1,26 @@
+name: Deploy
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Deploys run one at a time and are never cancelled midway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Deploy to Quave ONE
+        uses: quaveone/quaveone-deploy-action@main
+        with:
+          env-token: ${{ secrets.QUAVEONE_ENV_TOKEN }}
+          env: ${{ vars.QUAVEONE_ENV }}
+          commit-sha: ${{ github.sha }}
